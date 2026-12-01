@@ -225,3 +225,5 @@ __marimo__/
 !cl_st1_ph0_adilson/**/*.log
 !cl_st1_ph1_adilson/env
 !cl_st1_ph1_adilson/**/*.log
+!cl_st1_ph2_adilson/env
+!cl_st1_ph2_adilson/**/*.log

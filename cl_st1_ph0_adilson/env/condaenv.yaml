@@ -23,7 +23,7 @@ dependencies:
 #  - boto3
 #  - cffconvert
 #  - dash
-#  - demoji
+  - demoji
   - deno
 #  - folium
 #  - gensim
@@ -36,6 +36,7 @@ dependencies:
   - jupyterlab
 #  - jupyterlab-variableinspector
 #  - jupytext
+  - langdetect
   - lxml
   - matplotlib
   - nltk
@@ -43,7 +44,7 @@ dependencies:
   - openai
   - openpyxl
   - pandas
-  - pandas-stubs
+  - pandas-stubs # Only useful when 'mypy' is present or the IDE requires it
 #  - pandoc
   - plotly
   - pyarrow
@@ -58,10 +59,10 @@ dependencies:
   - requests
   - scikit-learn
   - scipy
-  - scipy-stubs
+  - scipy-stubs # Only useful when 'mypy' is present or the IDE requires it
   - seaborn
   - selenium
-#  - spacy
+  - spacy
 #  - spyder
 #  - statsmodels
   - tabulate
