@@ -1,325 +1,312 @@
-# **9xx aggregate/summary tags** from section **P** mapped with each specific tag/variable that they summarise
+# Spanish 9xx aggregate/summary tags
+
+Mappings below refer to section R of `tagset_es.md`. Codes use `v` followed by the category number padded to three digits.
 
 ## Opened
 
-| summary_variable                             | code | variable                                                                            | code |
-|----------------------------------------------|:-----|-------------------------------------------------------------------------------------|:-----|
-| 900 todos_artigos                            | v900 | 1 artigos definidos                                                                 | v001 |
-| 900 todos_artigos                            | v900 | 2 artigos indefinidos                                                               | v002 |
-| 901 todos_pronomes                           | v901 | 9 pronomes pessoais retos                                                           | v009 |
-| 901 todos_pronomes                           | v901 | 10 pronomes pessoais oblíquos átonos                                                | v010 |
-| 901 todos_pronomes                           | v901 | 11 pronomes pessoais oblíquos tônicos                                               | v011 |
-| 901 todos_pronomes                           | v901 | 12 pronomes de objeto direto                                                        | v012 |
-| 901 todos_pronomes                           | v901 | 13 pronomes de objeto indireto                                                      | v013 |
-| 901 todos_pronomes                           | v901 | 14 pronomes reflexivos                                                              | v014 |
-| 901 todos_pronomes                           | v901 | 15 pronomes possessivos                                                             | v015 |
-| 901 todos_pronomes                           | v901 | 16 pronomes demonstrativos                                                          | v016 |
-| 901 todos_pronomes                           | v901 | 17 pronomes indefinidos                                                             | v017 |
-| 901 todos_pronomes                           | v901 | 18 pronomes relativos                                                               | v018 |
-| 901 todos_pronomes                           | v901 | 19 pronomes interrogativos e exclamativos                                           | v019 |
-| 901 todos_pronomes                           | v901 | 20 formas pronominais neutras                                                       | v020 |
-| 901 todos_pronomes                           | v901 | 21 pronomes relativos precedidos de preposição                                      | v021 |
-| 901 todos_pronomes                           | v901 | 22 quantificadores pronominais ou determinativos                                    | v022 |
-| 901 todos_pronomes                           | v901 | 23 pronomes pessoais em posição de sujeito                                          | v023 |
-| 901 todos_pronomes                           | v901 | 24 pronomes de primeira pessoa em posição de sujeito                                | v024 |
-| 901 todos_pronomes                           | v901 | 25 pronomes de segunda pessoa em posição de sujeito                                 | v025 |
-| 901 todos_pronomes                           | v901 | 26 pronomes de terceira pessoa em posição de sujeito                                | v026 |
-| 902 todos_substantivos                       | v902 | 27 substantivos próprios                                                            | v027 |
-| 902 todos_substantivos                       | v902 | 28 substantivos comuns                                                              | v028 |
-| 902 todos_substantivos                       | v902 | 29 substantivos abstratos                                                           | v029 |
-| 902 todos_substantivos                       | v902 | 30 substantivos concretos                                                           | v030 |
-| 902 todos_substantivos                       | v902 | 31 substantivos animados                                                            | v031 |
-| 902 todos_substantivos                       | v902 | 32 substantivos coletivos                                                           | v032 |
-| 902 todos_substantivos                       | v902 | 33 substantivos de quantidade                                                       | v033 |
-| 902 todos_substantivos                       | v902 | 34 substantivos cognitivos                                                          | v034 |
-| 902 todos_substantivos                       | v902 | 35 substantivos de processo                                                         | v035 |
-| 902 todos_substantivos                       | v902 | 36 substantivos técnicos                                                            | v036 |
-| 902 todos_substantivos                       | v902 | 37 nominalizações                                                                   | v037 |
-| 902 todos_substantivos                       | v902 | 38 substantivos de lugar                                                            | v038 |
-| 902 todos_substantivos                       | v902 | 39 substantivos institucionais                                                      | v039 |
-| 902 todos_substantivos                       | v902 | 40 substantivos em posição de sujeito                                               | v040 |
-| 902 todos_substantivos                       | v902 | 41 nominalizações em posição de sujeito                                             | v041 |
-| 903 todos_adjetivos                          | v903 | 42 adjetivos qualificativos atributivos                                             | v042 |
-| 903 todos_adjetivos                          | v903 | 43 adjetivos qualificativos predicativos                                            | v043 |
-| 903 todos_adjetivos                          | v903 | 44 adjetivos relacionais                                                            | v044 |
-| 903 todos_adjetivos                          | v903 | 45 adjetivos avaliativos                                                            | v045 |
-| 903 todos_adjetivos                          | v903 | 46 adjetivos de tamanho                                                             | v046 |
-| 903 todos_adjetivos                          | v903 | 47 adjetivos de idade e tempo                                                       | v047 |
-| 903 todos_adjetivos                          | v903 | 48 adjetivos de cor                                                                 | v048 |
-| 903 todos_adjetivos                          | v903 | 49 adjetivos de nacionalidade e origem                                              | v049 |
-| 903 todos_adjetivos                          | v903 | 50 adjetivos atributivos pré-nominais                                               | v050 |
-| 903 todos_adjetivos                          | v903 | 51 adjetivos atributivos pós-nominais                                               | v051 |
-| 903 todos_adjetivos                          | v903 | 52 adjetivos superlativos                                                           | v052 |
-| 903 todos_adjetivos                          | v903 | 53 adjetivos tópicos ou temáticos                                                   | v053 |
-| 903 todos_adjetivos                          | v903 | 54 adjetivos exceto avaliativos                                                     | v054 |
-| 904 todos_verbos                             | v904 | 55 verbos lexicais                                                                  | v055 |
-| 904 todos_verbos                             | v904 | 56 verbos auxiliares                                                                | v056 |
-| 904 todos_verbos                             | v904 | 57 verbos copulativos                                                               | v057 |
-| 904 todos_verbos                             | v904 | 58 verbos de comunicação                                                            | v058 |
-| 904 todos_verbos                             | v904 | 59 verbos cognitivos/mentais                                                        | v059 |
-| 904 todos_verbos                             | v904 | 60 verbos de percepção                                                              | v060 |
-| 904 todos_verbos                             | v904 | 61 verbos de movimento                                                              | v061 |
-| 904 todos_verbos                             | v904 | 62 verbos causativos                                                                | v062 |
-| 904 todos_verbos                             | v904 | 63 verbos existenciais                                                              | v063 |
-| 904 todos_verbos                             | v904 | 64 verbos aspectuais                                                                | v064 |
-| 904 todos_verbos                             | v904 | 65 verbos modais e semimodais                                                       | v065 |
-| 904 todos_verbos                             | v904 | 66 verbos de ação/atividade                                                         | v066 |
-| 904 todos_verbos                             | v904 | 67 verbos de ocorrência                                                             | v067 |
-| 904 todos_verbos                             | v904 | 68 verbos de facilitação                                                            | v068 |
-| 904 todos_verbos                             | v904 | 69 verbos privados                                                                  | v069 |
-| 904 todos_verbos                             | v904 | 70 verbos públicos                                                                  | v070 |
-| 904 todos_verbos                             | v904 | 71 verbos persuasivos/suasivos                                                      | v071 |
-| 904 todos_verbos                             | v904 | 72 verbos de desejo/volição                                                         | v072 |
-| 904 todos_verbos                             | v904 | 73 verbos de probabilidade/aparência                                                | v073 |
-| 905 todos_adverbios                          | v905 | 106 advérbios de tempo                                                              | v106 |
-| 905 todos_adverbios                          | v905 | 107 advérbios de lugar                                                              | v107 |
-| 905 todos_adverbios                          | v905 | 108 advérbios de modo                                                               | v108 |
-| 905 todos_adverbios                          | v905 | 109 advérbios de quantidade/intensidade                                             | v109 |
-| 905 todos_adverbios                          | v905 | 110 advérbios de afirmação                                                          | v110 |
-| 905 todos_adverbios                          | v905 | 111 advérbios de negação                                                            | v111 |
-| 905 todos_adverbios                          | v905 | 112 advérbios de dúvida/probabilidade                                               | v112 |
-| 905 todos_adverbios                          | v905 | 113 advérbios focalizadores                                                         | v113 |
-| 905 todos_adverbios                          | v905 | 114 advérbios intensificadores/amplificadores                                       | v114 |
-| 905 todos_adverbios                          | v905 | 115 advérbios atitudinais                                                           | v115 |
-| 905 todos_adverbios                          | v905 | 116 advérbios epistêmicos/factivos                                                  | v116 |
-| 905 todos_adverbios                          | v905 | 117 advérbios de mitigação/hedges                                                   | v117 |
-| 905 todos_adverbios                          | v905 | 118 advérbio de negação `não`                                                       | v118 |
-| 905 todos_adverbios                          | v905 | 119 advérbios negativos exceto `não`                                                | v119 |
-| 905 todos_adverbios                          | v905 | 120 advérbios de probabilidade                                                      | v120 |
-| 905 todos_adverbios                          | v905 | 121 advérbios factivos/de certeza                                                   | v121 |
-| 905 todos_adverbios                          | v905 | 122 advérbios não factuais/evidenciais                                              | v122 |
-| 905 todos_adverbios                          | v905 | 123 advérbios suavizadores/downtoners                                               | v123 |
-| 905 todos_adverbios                          | v905 | 124 advérbios enfatizadores                                                         | v124 |
-| 905 todos_adverbios                          | v905 | 125 advérbios comparativos                                                          | v125 |
-| 905 todos_adverbios                          | v905 | 126 advérbios compostos ou locuções adverbiais                                      | v126 |
-| 906 todas_preposicoes                        | v906 | 127 todas as preposições simples                                                    | v127 |
-| 906 todas_preposicoes                        | v906 | 128 locuções prepositivas                                                           | v128 |
-| 906 todas_preposicoes                        | v906 | 129 contrações preposicionais                                                       | v129 |
-| 906 todas_preposicoes                        | v906 | 130 regência/preposição não padrão ou variável                                      | v130 |
-| 907 todas_conjuncoes                         | v907 | 131 conjunções coordenativas aditivas                                               | v131 |
-| 907 todas_conjuncoes                         | v907 | 132 conjunções coordenativas alternativas                                           | v132 |
-| 907 todas_conjuncoes                         | v907 | 133 conjunções coordenativas adversativas                                           | v133 |
-| 907 todas_conjuncoes                         | v907 | 134 conjunções subordinativas causais                                               | v134 |
-| 907 todas_conjuncoes                         | v907 | 135 conjunções subordinativas condicionais                                          | v135 |
-| 907 todas_conjuncoes                         | v907 | 136 conjunções subordinativas concessivas                                           | v136 |
-| 907 todas_conjuncoes                         | v907 | 137 conjunções subordinativas temporais                                             | v137 |
-| 907 todas_conjuncoes                         | v907 | 138 conjunções subordinativas consecutivas                                          | v138 |
-| 907 todas_conjuncoes                         | v907 | 139 conjunções subordinativas finais                                                | v139 |
-| 907 todas_conjuncoes                         | v907 | 140 conjunções subordinativas comparativas                                          | v140 |
-| 907 todas_conjuncoes                         | v907 | 141 conjunções subordinativas integrantes                                           | v141 |
-| 907 todas_conjuncoes                         | v907 | 142 conjunções coordenativas conclusivas                                            | v142 |
-| 907 todas_conjuncoes                         | v907 | 143 coordenação frasal                                                              | v143 |
-| 907 todas_conjuncoes                         | v907 | 144 coordenação oracional                                                           | v144 |
-| 907 todas_conjuncoes                         | v907 | 145 conjunções subordinativas conformativas                                         | v145 |
-| 907 todas_conjuncoes                         | v907 | 146 conjunções subordinativas proporcionais                                         | v146 |
-| 908 todas_passivas                           | v908 | 95 voz passiva analítica                                                            | v095 |
-| 908 todas_passivas                           | v908 | 96 voz passiva sintética/pronominal                                                 | v096 |
-| 908 todas_passivas                           | v908 | 103 passiva analítica com agente                                                    | v103 |
-| 908 todas_passivas                           | v908 | 104 passiva analítica sem agente                                                    | v104 |
-| 909 todas_relativas                          | v909 | 147 orações relativas                                                               | v147 |
-| 909 todas_relativas                          | v909 | 158 construções relativas resumptivas                                               | v158 |
-| 909 todas_relativas                          | v909 | 162 orações relativas com lacuna de sujeito                                         | v162 |
-| 909 todas_relativas                          | v909 | 163 orações relativas com lacuna de objeto                                          | v163 |
-| 909 todas_relativas                          | v909 | 164 orações relativas com preposição deslocada ou omitida                           | v164 |
-| 910 todos_marcadores_discursivos             | v910 | 201 marcadores de abertura                                                          | v201 |
-| 910 todos_marcadores_discursivos             | v910 | 202 marcadores de reformulação                                                      | v202 |
-| 910 todos_marcadores_discursivos             | v910 | 203 marcadores de consequência                                                      | v203 |
-| 910 todos_marcadores_discursivos             | v910 | 204 marcadores de acordo/confirmação                                                | v204 |
-| 910 todos_marcadores_discursivos             | v910 | 205 marcadores apelativos                                                           | v205 |
-| 910 todos_marcadores_discursivos             | v910 | 206 marcadores de fechamento                                                        | v206 |
-| 910 todos_marcadores_discursivos             | v910 | 207 partículas discursivas/conversacionais                                          | v207 |
-| 911 todos_tracos_conversacionais             | v911 | 208 interjeições                                                                    | v208 |
-| 911 todos_tracos_conversacionais             | v911 | 209 vocativos                                                                       | v209 |
-| 911 todos_tracos_conversacionais             | v911 | 210 muletilhas                                                                      | v210 |
-| 911 todos_tracos_conversacionais             | v911 | 211 hesitações                                                                      | v211 |
-| 911 todos_tracos_conversacionais             | v911 | 212 repetições                                                                      | v212 |
-| 911 todos_tracos_conversacionais             | v911 | 213 reformulações                                                                   | v213 |
-| 911 todos_tracos_conversacionais             | v911 | 214 risos                                                                           | v214 |
-| 911 todos_tracos_conversacionais             | v911 | 215 sobreposições/interrupções                                                      | v215 |
-| 911 todos_tracos_conversacionais             | v911 | 216 perguntas de confirmação                                                        | v216 |
-| 912 todos_tracos_digitais                    | v912 | 217 formas reduzidas e abreviações comuns                                           | v217 |
-| 912 todos_tracos_digitais                    | v912 | 218 grafias expressivas ou alongadas                                                | v218 |
-| 912 todos_tracos_digitais                    | v912 | 219 gírias e expressões avaliativas                                                 | v219 |
-| 912 todos_tracos_digitais                    | v912 | 220 empréstimos e termos de redes sociais                                           | v220 |
-| 912 todos_tracos_digitais                    | v912 | 221 expressões avaliativas recentes                                                 | v221 |
-| 912 todos_tracos_digitais                    | v912 | 222 hashtags e marcadores de tópico digital                                         | v222 |
-| 912 todos_tracos_digitais                    | v912 | 223 emojis e emoticons com função discursiva ou avaliativa                          | v223 |
-| 912 todos_tracos_digitais                    | v912 | 224 sufixos e formações produtivas digitais                                         | v224 |
-| 912 todos_tracos_digitais                    | v912 | 225 alternância de código                                                           | v225 |
-| 912 todos_tracos_digitais                    | v912 | 226 marcadores de oralidade em escrita digital                                      | v226 |
-| 912 todos_tracos_digitais                    | v912 | 230 expressões digitais multimodais ou performativas                                | v230 |
-| 913 todas_oracoes_com_que                    | v913 | 148 orações completivas com que                                                     | v148 |
-| 913 todas_oracoes_com_que                    | v913 | 167 orações completivas com `que` controladas por verbo dicendi/comunicação         | v167 |
-| 913 todas_oracoes_com_que                    | v913 | 168 orações completivas com `que` controladas por verbo cognitivo/mental            | v168 |
-| 913 todas_oracoes_com_que                    | v913 | 169 orações completivas com `que` controladas por verbo de desejo/volição           | v169 |
-| 913 todas_oracoes_com_que                    | v913 | 170 orações completivas com `que` controladas por verbo de probabilidade/aparência  | v170 |
-| 913 todas_oracoes_com_que                    | v913 | 171 orações completivas com `que` controladas por adjetivo avaliativo               | v171 |
-| 913 todas_oracoes_com_que                    | v913 | 172 orações completivas com `que` controladas por adjetivo de certeza               | v172 |
-| 913 todas_oracoes_com_que                    | v913 | 173 orações completivas com `que` controladas por adjetivo de probabilidade         | v173 |
-| 913 todas_oracoes_com_que                    | v913 | 174 orações completivas com `que` controladas por substantivo factual               | v174 |
-| 913 todas_oracoes_com_que                    | v913 | 175 orações completivas com `que` controladas por substantivo não factual           | v175 |
-| 913 todas_oracoes_com_que                    | v913 | 176 orações completivas com `que` controladas por substantivo de atitude            | v176 |
-| 913 todas_oracoes_com_que                    | v913 | 177 orações completivas com `que` controladas por substantivo de probabilidade      | v177 |
-| 913 todas_oracoes_com_que                    | v913 | 178 orações completivas com `que` no indicativo                                     | v178 |
-| 913 todas_oracoes_com_que                    | v913 | 179 orações completivas com `que` no subjuntivo                                     | v179 |
-| 913 todas_oracoes_com_que                    | v913 | 180 orações completivas com `que` controladas por advérbio ou expressão adverbial   | v180 |
-| 913 todas_oracoes_com_que                    | v913 | 181 orações completivas com `que` controladas por preposição ou locução prepositiva | v181 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 150 orações de infinitivo                                                           | v150 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 182 infinitivo controlado por verbo de desejo/volição                               | v182 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 183 infinitivo controlado por verbo cognitivo/mental                                | v183 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 184 infinitivo controlado por verbo causativo                                       | v184 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 185 infinitivo controlado por verbo modal ou semimodal                              | v185 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 186 infinitivo controlado por verbo de probabilidade/aparência                      | v186 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 187 infinitivo controlado por adjetivo avaliativo                                   | v187 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 188 infinitivo controlado por adjetivo de facilidade/dificuldade                    | v188 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 189 infinitivo controlado por adjetivo de certeza/probabilidade                     | v189 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 190 infinitivo controlado por adjetivo atitudinal ou afetivo                        | v190 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 191 infinitivo controlado por substantivo                                           | v191 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 192 infinitivo introduzido por preposição                                           | v192 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 193 infinitivo controlado por substantivo factual ou não factual                    | v193 |
-| 914 todas_oracoes_de_infinitivo              | v914 | 194 infinitivo controlado por substantivo de atitude                                | v194 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 167 orações completivas com `que` controladas por verbo dicendi/comunicação         | v167 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 168 orações completivas com `que` controladas por verbo cognitivo/mental            | v168 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 169 orações completivas com `que` controladas por verbo de desejo/volição           | v169 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 170 orações completivas com `que` controladas por verbo de probabilidade/aparência  | v170 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 171 orações completivas com `que` controladas por adjetivo avaliativo               | v171 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 172 orações completivas com `que` controladas por adjetivo de certeza               | v172 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 173 orações completivas com `que` controladas por adjetivo de probabilidade         | v173 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 174 orações completivas com `que` controladas por substantivo factual               | v174 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 175 orações completivas com `que` controladas por substantivo não factual           | v175 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 176 orações completivas com `que` controladas por substantivo de atitude            | v176 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 177 orações completivas com `que` controladas por substantivo de probabilidade      | v177 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 178 orações completivas com `que` no indicativo                                     | v178 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 179 orações completivas com `que` no subjuntivo                                     | v179 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 180 orações completivas com `que` controladas por advérbio ou expressão adverbial   | v180 |
-| 915 todas_oracoes_de_posicionamento          | v915 | 181 orações completivas com `que` controladas por preposição ou locução prepositiva | v181 |
-| 916 todos_modais                             | v916 | 65 verbos modais e semimodais                                                       | v065 |
-| 916 todos_modais                             | v916 | 74 modais de possibilidade                                                          | v074 |
-| 916 todos_modais                             | v916 | 75 modais de obrigação                                                              | v075 |
-| 916 todos_modais                             | v916 | 76 modais de necessidade                                                            | v076 |
-| 916 todos_modais                             | v916 | 77 modais de capacidade                                                             | v077 |
-| 916 todos_modais                             | v916 | 78 modais de evidencialidade/aparência                                              | v078 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 112 advérbios de dúvida/probabilidade                                               | v112 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 114 advérbios intensificadores/amplificadores                                       | v114 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 115 advérbios atitudinais                                                           | v115 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 116 advérbios epistêmicos/factivos                                                  | v116 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 117 advérbios de mitigação/hedges                                                   | v117 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 120 advérbios de probabilidade                                                      | v120 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 121 advérbios factivos/de certeza                                                   | v121 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 122 advérbios não factuais/evidenciais                                              | v122 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 123 advérbios suavizadores/downtoners                                               | v123 |
-| 917 todos_adverbios_de_posicionamento_e_grau | v917 | 124 advérbios enfatizadores                                                         | v124 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 98 verbo no infinitivo                                                              | v098 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 99 infinitivo pessoal                                                               | v099 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 100 verbo no gerúndio                                                               | v100 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 101 particípio passado                                                              | v101 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 150 orações de infinitivo                                                           | v150 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 151 orações de gerúndio                                                             | v151 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 152 orações de particípio                                                           | v152 |
-| 918 todas_formas_verbais_nao_finitas         | v918 | 165 orações reduzidas de particípio pós-nominais                                    | v165 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 12 pronomes de objeto direto                                                        | v012 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 13 pronomes de objeto indireto                                                      | v013 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 130 regência/preposição não padrão ou variável                                      | v130 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 154 elipse de sujeito/pro-drop                                                      | v154 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 157 construções de tópico-comentário/deslocamento à esquerda                        | v157 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 158 construções relativas resumptivas                                               | v158 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 159 ordem não canônica de constituintes                                             | v159 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 198 próclise em início de frase                                                     | v198 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 199 alternância entre clítico e pronome pleno                                       | v199 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 227 formas não padrão de concordância relevantes para PB                            | v227 |
-| 919 todos_fenomenos_variaveis_pb             | v919 | 228 formas não padrão de regência ou complemento verbal                             | v228 |
+| summary_variable                               | code | variable                                                                       | code |
+|------------------------------------------------|------|--------------------------------------------------------------------------------|------|
+| 900 todos_artículos                            | v900 | 1 artículos definidos                                                          | v001 |
+| 900 todos_artículos                            | v900 | 2 artículos indefinidos                                                        | v002 |
+| 901 todos_pronombres                           | v901 | 10 pronombres personales tónicos                                               | v010 |
+| 901 todos_pronombres                           | v901 | 11 pronombres de complemento directo                                           | v011 |
+| 901 todos_pronombres                           | v901 | 12 pronombres de complemento indirecto                                         | v012 |
+| 901 todos_pronombres                           | v901 | 13 pronombres reflexivos                                                       | v013 |
+| 901 todos_pronombres                           | v901 | 14 pronombres posesivos                                                        | v014 |
+| 901 todos_pronombres                           | v901 | 15 pronombres demostrativos                                                    | v015 |
+| 901 todos_pronombres                           | v901 | 16 pronombres indefinidos                                                      | v016 |
+| 901 todos_pronombres                           | v901 | 17 pronombres relativos                                                        | v017 |
+| 901 todos_pronombres                           | v901 | 18 pronombres interrogativos y exclamativos                                    | v018 |
+| 901 todos_pronombres                           | v901 | 19 formas pronominales neutras                                                 | v019 |
+| 901 todos_pronombres                           | v901 | 108 pronombres relativos precedidos de preposición                             | v108 |
+| 901 todos_pronombres                           | v901 | 109 cuantificadores pronominales o determinativos                              | v109 |
+| 901 todos_pronombres                           | v901 | 110 pronombres personales en posición de sujeto                                | v110 |
+| 901 todos_pronombres                           | v901 | 111 pronombres de primera persona en posición de sujeto                        | v111 |
+| 901 todos_pronombres                           | v901 | 112 pronombres de segunda persona en posición de sujeto                        | v112 |
+| 901 todos_pronombres                           | v901 | 113 pronombres de tercera persona en posición de sujeto                        | v113 |
+| 902 todos_sustantivos                          | v902 | 20 sustantivos propios                                                         | v020 |
+| 902 todos_sustantivos                          | v902 | 21 sustantivos comunes                                                         | v021 |
+| 902 todos_sustantivos                          | v902 | 22 sustantivos abstractos                                                      | v022 |
+| 902 todos_sustantivos                          | v902 | 23 sustantivos animados                                                        | v023 |
+| 902 todos_sustantivos                          | v902 | 24 sustantivos colectivos                                                      | v024 |
+| 902 todos_sustantivos                          | v902 | 25 sustantivos de cantidad                                                     | v025 |
+| 902 todos_sustantivos                          | v902 | 26 sustantivos cognitivos                                                      | v026 |
+| 902 todos_sustantivos                          | v902 | 27 sustantivos de proceso                                                      | v027 |
+| 902 todos_sustantivos                          | v902 | 28 sustantivos técnicos                                                        | v028 |
+| 902 todos_sustantivos                          | v902 | 29 nominalizaciones                                                            | v029 |
+| 902 todos_sustantivos                          | v902 | 114 sustantivos concretos                                                      | v114 |
+| 902 todos_sustantivos                          | v902 | 115 sustantivos de lugar                                                       | v115 |
+| 902 todos_sustantivos                          | v902 | 116 sustantivos institucionales                                                | v116 |
+| 902 todos_sustantivos                          | v902 | 117 sustantivos en posición de sujeto                                          | v117 |
+| 902 todos_sustantivos                          | v902 | 118 nominalizaciones en posición de sujeto                                     | v118 |
+| 903 todos_adjetivos                            | v903 | 30 adjetivos calificativos atributivos                                         | v030 |
+| 903 todos_adjetivos                            | v903 | 31 adjetivos calificativos predicativos                                        | v031 |
+| 903 todos_adjetivos                            | v903 | 32 adjetivos relacionales                                                      | v032 |
+| 903 todos_adjetivos                            | v903 | 33 adjetivos evaluativos                                                       | v033 |
+| 903 todos_adjetivos                            | v903 | 34 adjetivos de tamaño                                                         | v034 |
+| 903 todos_adjetivos                            | v903 | 35 adjetivos de edad y tiempo                                                  | v035 |
+| 903 todos_adjetivos                            | v903 | 36 adjetivos de color                                                          | v036 |
+| 903 todos_adjetivos                            | v903 | 37 adjetivos de nacionalidad                                                   | v037 |
+| 903 todos_adjetivos                            | v903 | 119 adjetivos atributivos prenominales                                         | v119 |
+| 903 todos_adjetivos                            | v903 | 120 adjetivos atributivos posnominales                                         | v120 |
+| 903 todos_adjetivos                            | v903 | 121 adjetivos superlativos                                                     | v121 |
+| 903 todos_adjetivos                            | v903 | 122 adjetivos temáticos                                                        | v122 |
+| 903 todos_adjetivos                            | v903 | 123 adjetivos no evaluativos                                                   | v123 |
+| 904 todos_verbos                               | v904 | 38 verbos léxicos                                                              | v038 |
+| 904 todos_verbos                               | v904 | 39 verbos auxiliares                                                           | v039 |
+| 904 todos_verbos                               | v904 | 40 verbos copulativos                                                          | v040 |
+| 904 todos_verbos                               | v904 | 41 verbos de comunicación                                                      | v041 |
+| 904 todos_verbos                               | v904 | 42 verbos cognitivos                                                           | v042 |
+| 904 todos_verbos                               | v904 | 43 verbos de percepción                                                        | v043 |
+| 904 todos_verbos                               | v904 | 44 verbos de movimiento                                                        | v044 |
+| 904 todos_verbos                               | v904 | 45 verbos causativos                                                           | v045 |
+| 904 todos_verbos                               | v904 | 46 verbos existenciales                                                        | v046 |
+| 904 todos_verbos                               | v904 | 47 verbos aspectuales                                                          | v047 |
+| 904 todos_verbos                               | v904 | 48 verbos modales perifrásticos                                                | v048 |
+| 904 todos_verbos                               | v904 | 124 verbos de acción o actividad                                               | v124 |
+| 904 todos_verbos                               | v904 | 125 verbos de ocurrencia                                                       | v125 |
+| 904 todos_verbos                               | v904 | 126 verbos de facilitación                                                     | v126 |
+| 904 todos_verbos                               | v904 | 127 verbos privados o mentales                                                 | v127 |
+| 904 todos_verbos                               | v904 | 128 verbos públicos                                                            | v128 |
+| 904 todos_verbos                               | v904 | 129 verbos persuasivos o suasivos                                              | v129 |
+| 904 todos_verbos                               | v904 | 130 verbos de deseo o volición                                                 | v130 |
+| 904 todos_verbos                               | v904 | 131 verbos de probabilidad o apariencia                                        | v131 |
+| 905 todos_adverbios                            | v905 | 64 adverbios de tiempo                                                         | v064 |
+| 905 todos_adverbios                            | v905 | 65 adverbios de lugar                                                          | v065 |
+| 905 todos_adverbios                            | v905 | 66 adverbios de modo                                                           | v066 |
+| 905 todos_adverbios                            | v905 | 67 adverbios de cantidad                                                       | v067 |
+| 905 todos_adverbios                            | v905 | 68 adverbios de afirmación                                                     | v068 |
+| 905 todos_adverbios                            | v905 | 69 adverbios de negación                                                       | v069 |
+| 905 todos_adverbios                            | v905 | 70 adverbios de duda                                                           | v070 |
+| 905 todos_adverbios                            | v905 | 71 adverbios focalizadores                                                     | v071 |
+| 905 todos_adverbios                            | v905 | 72 adverbios intensificadores                                                  | v072 |
+| 905 todos_adverbios                            | v905 | 145 adverbios actitudinales                                                    | v145 |
+| 905 todos_adverbios                            | v905 | 146 adverbios y locuciones de certeza o factualidad                            | v146 |
+| 905 todos_adverbios                            | v905 | 147 adverbios y expresiones de mitigación                                      | v147 |
+| 905 todos_adverbios                            | v905 | 148 adverbio de negación `no`                                                  | v148 |
+| 905 todos_adverbios                            | v905 | 149 adverbios y expresiones negativas excepto `no`                             | v149 |
+| 905 todos_adverbios                            | v905 | 150 adverbios y expresiones de probabilidad                                    | v150 |
+| 905 todos_adverbios                            | v905 | 151 adverbios y expresiones evidenciales o no factuales                        | v151 |
+| 905 todos_adverbios                            | v905 | 152 adverbios y expresiones atenuadoras                                        | v152 |
+| 905 todos_adverbios                            | v905 | 153 adverbios y expresiones enfatizadoras                                      | v153 |
+| 905 todos_adverbios                            | v905 | 154 adverbios comparativos                                                     | v154 |
+| 905 todos_adverbios                            | v905 | 155 locuciones adverbiales                                                     | v155 |
+| 906 todas_preposiciones                        | v906 | 4 contracciones                                                                | v004 |
+| 906 todas_preposiciones                        | v906 | 73 todas las preposiciones                                                     | v073 |
+| 906 todas_preposiciones                        | v906 | 74 locuciones preposicionales                                                  | v074 |
+| 906 todas_preposiciones                        | v906 | 156 preposiciones simples                                                      | v156 |
+| 906 todas_preposiciones                        | v906 | 157 regencia o preposición variable o no estándar                              | v157 |
+| 907 todas_conjunciones                         | v907 | 75 conjunciones coordinantes copulativas                                       | v075 |
+| 907 todas_conjunciones                         | v907 | 76 conjunciones coordinantes disyuntivas                                       | v076 |
+| 907 todas_conjunciones                         | v907 | 77 conjunciones coordinantes adversativas                                      | v077 |
+| 907 todas_conjunciones                         | v907 | 78 conjunciones subordinantes causales                                         | v078 |
+| 907 todas_conjunciones                         | v907 | 79 conjunciones subordinantes condicionales                                    | v079 |
+| 907 todas_conjunciones                         | v907 | 80 conjunciones subordinantes concesivas                                       | v080 |
+| 907 todas_conjunciones                         | v907 | 81 conjunciones subordinantes temporales                                       | v081 |
+| 907 todas_conjunciones                         | v907 | 82 conjunciones subordinantes consecutivas                                     | v082 |
+| 907 todas_conjunciones                         | v907 | 83 conjunciones subordinantes finales                                          | v083 |
+| 907 todas_conjunciones                         | v907 | 158 conjunciones y expresiones comparativas                                    | v158 |
+| 907 todas_conjunciones                         | v907 | 159 conjunciones completivas                                                   | v159 |
+| 907 todas_conjunciones                         | v907 | 160 conectores conclusivos                                                     | v160 |
+| 907 todas_conjunciones                         | v907 | 161 coordinación de constituyentes                                             | v161 |
+| 907 todas_conjunciones                         | v907 | 162 coordinación de oraciones                                                  | v162 |
+| 907 todas_conjunciones                         | v907 | 163 conjunciones y expresiones conformativas                                   | v163 |
+| 907 todas_conjunciones                         | v907 | 164 conjunciones y expresiones proporcionales                                  | v164 |
+| 908 todas_pasivas                              | v908 | 62 voz pasiva perifrástica                                                     | v062 |
+| 908 todas_pasivas                              | v908 | 63 pasiva refleja                                                              | v063 |
+| 908 todas_pasivas                              | v908 | 142 pasiva perifrástica con agente                                             | v142 |
+| 908 todas_pasivas                              | v908 | 143 pasiva perifrástica sin agente                                             | v143 |
+| 909 todas_relativas                            | v909 | 84 oraciones relativas                                                         | v084 |
+| 909 todas_relativas                            | v909 | 169 relativas resumptivas                                                      | v169 |
+| 909 todas_relativas                            | v909 | 173 relativas con hueco de sujeto                                              | v173 |
+| 909 todas_relativas                            | v909 | 174 relativas con hueco de objeto                                              | v174 |
+| 909 todas_relativas                            | v909 | 175 relativas con preposición                                                  | v175 |
+| 910 todos_marcadores_discursivos               | v910 | 93 marcadores de apertura                                                      | v093 |
+| 910 todos_marcadores_discursivos               | v910 | 94 marcadores de reformulación                                                 | v094 |
+| 910 todos_marcadores_discursivos               | v910 | 95 marcadores de consecuencia                                                  | v095 |
+| 910 todos_marcadores_discursivos               | v910 | 96 marcadores de acuerdo                                                       | v096 |
+| 910 todos_marcadores_discursivos               | v910 | 97 marcadores apelativos                                                       | v097 |
+| 910 todos_marcadores_discursivos               | v910 | 98 marcadores de cierre                                                        | v098 |
+| 910 todos_marcadores_discursivos               | v910 | 223 partículas discursivas o conversacionales                                  | v223 |
+| 911 todos_rasgos_conversacionales              | v911 | 99 interjecciones                                                              | v099 |
+| 911 todos_rasgos_conversacionales              | v911 | 100 vocativos                                                                  | v100 |
+| 911 todos_rasgos_conversacionales              | v911 | 101 muletillas                                                                 | v101 |
+| 911 todos_rasgos_conversacionales              | v911 | 102 hesitaciones                                                               | v102 |
+| 911 todos_rasgos_conversacionales              | v911 | 103 repeticiones                                                               | v103 |
+| 911 todos_rasgos_conversacionales              | v911 | 104 reformulaciones                                                            | v104 |
+| 911 todos_rasgos_conversacionales              | v911 | 105 risas                                                                      | v105 |
+| 911 todos_rasgos_conversacionales              | v911 | 106 solapamientos                                                              | v106 |
+| 911 todos_rasgos_conversacionales              | v911 | 107 preguntas de confirmación                                                  | v107 |
+| 912 todos_rasgos_digitales                     | v912 | 212 abreviaciones y formas reducidas                                           | v212 |
+| 912 todos_rasgos_digitales                     | v912 | 213 grafías expresivas o alargadas                                             | v213 |
+| 912 todos_rasgos_digitales                     | v912 | 214 jerga y expresiones evaluativas                                            | v214 |
+| 912 todos_rasgos_digitales                     | v912 | 215 préstamos y términos de redes sociales                                     | v215 |
+| 912 todos_rasgos_digitales                     | v912 | 216 expresiones evaluativas recientes                                          | v216 |
+| 912 todos_rasgos_digitales                     | v912 | 217 hashtags y marcadores de tema digital                                      | v217 |
+| 912 todos_rasgos_digitales                     | v912 | 218 emojis y emoticonos con función discursiva o evaluativa                    | v218 |
+| 912 todos_rasgos_digitales                     | v912 | 219 sufijos y formaciones productivas                                          | v219 |
+| 912 todos_rasgos_digitales                     | v912 | 220 alternancia de código                                                      | v220 |
+| 912 todos_rasgos_digitales                     | v912 | 221 marcadores de oralidad en escritura digital                                | v221 |
+| 912 todos_rasgos_digitales                     | v912 | 222 expresiones digitales multimodales o performativas                         | v222 |
+| 913 todas_oraciones_con_que                    | v913 | 85 oraciones completivas con que                                               | v085 |
+| 913 todas_oraciones_con_que                    | v913 | 178 completivas con `que` regidas por verbo de comunicación                    | v178 |
+| 913 todas_oraciones_con_que                    | v913 | 179 completivas con `que` regidas por verbo cognitivo o mental                 | v179 |
+| 913 todas_oraciones_con_que                    | v913 | 180 completivas con `que` regidas por verbo de deseo o volición                | v180 |
+| 913 todas_oraciones_con_que                    | v913 | 181 completivas con `que` regidas por verbo de probabilidad o apariencia       | v181 |
+| 913 todas_oraciones_con_que                    | v913 | 182 completivas con `que` regidas por adjetivo evaluativo                      | v182 |
+| 913 todas_oraciones_con_que                    | v913 | 183 completivas con `que` regidas por adjetivo de certeza                      | v183 |
+| 913 todas_oraciones_con_que                    | v913 | 184 completivas con `que` regidas por adjetivo de probabilidad                 | v184 |
+| 913 todas_oraciones_con_que                    | v913 | 185 completivas con `que` regidas por sustantivo factual                       | v185 |
+| 913 todas_oraciones_con_que                    | v913 | 186 completivas con `que` regidas por sustantivo no factual                    | v186 |
+| 913 todas_oraciones_con_que                    | v913 | 187 completivas con `que` regidas por sustantivo de actitud                    | v187 |
+| 913 todas_oraciones_con_que                    | v913 | 188 completivas con `que` regidas por sustantivo de probabilidad               | v188 |
+| 913 todas_oraciones_con_que                    | v913 | 189 completivas con `que` en indicativo                                        | v189 |
+| 913 todas_oraciones_con_que                    | v913 | 190 completivas con `que` en subjuntivo                                        | v190 |
+| 913 todas_oraciones_con_que                    | v913 | 191 construcciones con `que` introducidas por expresión adverbial              | v191 |
+| 913 todas_oraciones_con_que                    | v913 | 192 subordinadas con `que` introducidas por preposición o locución prepositiva | v192 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 87 oraciones de infinitivo                                                     | v087 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 193 infinitivo regido por verbo de deseo o volición                            | v193 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 194 infinitivo regido por verbo cognitivo o mental                             | v194 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 195 infinitivo regido por verbo causativo                                      | v195 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 196 infinitivo regido por verbo modal o semimodal                              | v196 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 197 infinitivo regido por verbo de probabilidad o apariencia                   | v197 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 198 infinitivo regido por adjetivo evaluativo                                  | v198 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 199 infinitivo regido por adjetivo de facilidad o dificultad                   | v199 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 200 infinitivo regido por adjetivo de certeza o probabilidad                   | v200 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 201 infinitivo regido por adjetivo actitudinal o afectivo                      | v201 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 202 infinitivo regido por sustantivo                                           | v202 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 203 infinitivo introducido por preposición                                     | v203 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 204 infinitivo regido por sustantivo factual o no factual                      | v204 |
+| 914 todas_oraciones_de_infinitivo              | v914 | 205 infinitivo regido por sustantivo de actitud                                | v205 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 178 completivas con `que` regidas por verbo de comunicación                    | v178 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 179 completivas con `que` regidas por verbo cognitivo o mental                 | v179 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 180 completivas con `que` regidas por verbo de deseo o volición                | v180 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 181 completivas con `que` regidas por verbo de probabilidad o apariencia       | v181 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 182 completivas con `que` regidas por adjetivo evaluativo                      | v182 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 183 completivas con `que` regidas por adjetivo de certeza                      | v183 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 184 completivas con `que` regidas por adjetivo de probabilidad                 | v184 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 185 completivas con `que` regidas por sustantivo factual                       | v185 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 186 completivas con `que` regidas por sustantivo no factual                    | v186 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 187 completivas con `que` regidas por sustantivo de actitud                    | v187 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 188 completivas con `que` regidas por sustantivo de probabilidad               | v188 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 189 completivas con `que` en indicativo                                        | v189 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 190 completivas con `que` en subjuntivo                                        | v190 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 191 construcciones con `que` introducidas por expresión adverbial              | v191 |
+| 915 todas_oraciones_de_posicionamiento         | v915 | 192 subordinadas con `que` introducidas por preposición o locución prepositiva | v192 |
+| 916 todos_modales                              | v916 | 48 verbos modales perifrásticos                                                | v048 |
+| 916 todos_modales                              | v916 | 132 modales de posibilidad                                                     | v132 |
+| 916 todos_modales                              | v916 | 133 modales de obligación                                                      | v133 |
+| 916 todos_modales                              | v916 | 134 modales de necesidad                                                       | v134 |
+| 916 todos_modales                              | v916 | 135 modales de capacidad                                                       | v135 |
+| 916 todos_modales                              | v916 | 136 modales de evidencialidad o apariencia                                     | v136 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 67 adverbios de cantidad                                                       | v067 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 70 adverbios de duda                                                           | v070 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 72 adverbios intensificadores                                                  | v072 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 145 adverbios actitudinales                                                    | v145 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 146 adverbios y locuciones de certeza o factualidad                            | v146 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 147 adverbios y expresiones de mitigación                                      | v147 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 150 adverbios y expresiones de probabilidad                                    | v150 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 151 adverbios y expresiones evidenciales o no factuales                        | v151 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 152 adverbios y expresiones atenuadoras                                        | v152 |
+| 917 todos_adverbios_de_posicionamiento_y_grado | v917 | 153 adverbios y expresiones enfatizadoras                                      | v153 |
+| 918 todas_formas_verbales_no_finitas           | v918 | 87 oraciones de infinitivo                                                     | v087 |
+| 918 todas_formas_verbales_no_finitas           | v918 | 88 oraciones de gerundio                                                       | v088 |
+| 918 todas_formas_verbales_no_finitas           | v918 | 89 oraciones de participio                                                     | v089 |
+| 918 todas_formas_verbales_no_finitas           | v918 | 138 formas verbales de infinitivo                                              | v138 |
+| 918 todas_formas_verbales_no_finitas           | v918 | 139 formas verbales de gerundio                                                | v139 |
+| 918 todas_formas_verbales_no_finitas           | v918 | 140 formas verbales de participio                                              | v140 |
+| 918 todas_formas_verbales_no_finitas           | v918 | 176 participios posnominales reducidos                                         | v176 |
+| 919 todos_fenómenos_variables_es               | v919 | 11 pronombres de complemento directo                                           | v011 |
+| 919 todos_fenómenos_variables_es               | v919 | 12 pronombres de complemento indirecto                                         | v012 |
+| 919 todos_fenómenos_variables_es               | v919 | 157 regencia o preposición variable o no estándar                              | v157 |
+| 919 todos_fenómenos_variables_es               | v919 | 166 elipsis de sujeto o sujeto tácito                                          | v166 |
+| 919 todos_fenómenos_variables_es               | v919 | 168 tópico-comentario o desplazamiento a la izquierda                          | v168 |
+| 919 todos_fenómenos_variables_es               | v919 | 169 relativas resumptivas                                                      | v169 |
+| 919 todos_fenómenos_variables_es               | v919 | 170 orden no canónico de constituyentes                                        | v170 |
+| 919 todos_fenómenos_variables_es               | v919 | 209 formas no estándar de concordancia                                         | v209 |
+| 919 todos_fenómenos_variables_es               | v919 | 210 formas no estándar de regencia o complemento verbal                        | v210 |
 
 ## Summarised
 
-| summary_variable_code | variable_code                                          |
-|-----------------------|--------------------------------------------------------|
-| v900                  | v001-v002                                              |
-| v901                  | v009-v026                                              |
-| v902                  | v027-v041                                              |
-| v903                  | v042-v054                                              |
-| v904                  | v055-v073                                              |
-| v905                  | v106-v126                                              |
-| v906                  | v127-v130                                              |
-| v907                  | v131-v146                                              |
-| v908                  | v095-v096, v103-v104                                   |
-| v909                  | v147, v158, v162-v164                                  |
-| v910                  | v201-v207                                              |
-| v911                  | v208-v216                                              |
-| v912                  | v217-v226, v230                                        |
-| v913                  | v148, v167-v181                                        |
-| v914                  | v150, v182-v194                                        |
-| v915                  | v167-v181                                              |
-| v916                  | v065, v074-v078                                        |
-| v917                  | v112, v114-v117, v120-v124                             |
-| v918                  | v098-v101, v150-v152, v165                             |
-| v919                  | v012-v013, v130, v154, v157-v159, v198-v199, v227-v228 |
+| summary_variable_code | variable_code                               |
+|-----------------------|---------------------------------------------|
+| v900                  | v001–v002                                   |
+| v901                  | v010–v019, v108–v113                        |
+| v902                  | v020–v029, v114–v118                        |
+| v903                  | v030–v037, v119–v123                        |
+| v904                  | v038–v048, v124–v131                        |
+| v905                  | v064–v072, v145–v155                        |
+| v906                  | v004, v073–v074, v156–v157                  |
+| v907                  | v075–v083, v158–v164                        |
+| v908                  | v062–v063, v142–v143                        |
+| v909                  | v084, v169, v173–v175                       |
+| v910                  | v093–v098, v223                             |
+| v911                  | v099–v107                                   |
+| v912                  | v212–v222                                   |
+| v913                  | v085, v178–v192                             |
+| v914                  | v087, v193–v205                             |
+| v915                  | v178–v192                                   |
+| v916                  | v048, v132–v136                             |
+| v917                  | v067, v070, v072, v145–v147, v150–v153      |
+| v918                  | v087–v089, v138–v140, v176                  |
+| v919                  | v011–v012, v157, v166, v168–v170, v209–v210 |
 
 ## Overlapping summary variables
 
-There are several overlaps among the `v900`–`v919` summary variables. Most summaries are independent, but some specific variables are included in **more than one summary variable**.
-
-Here are all overlap cases.
+The following table lists shared component codes, not every possible overlap between occurrences.
 
 | specific variable | included in summary variables |
 |-------------------|-------------------------------|
-| `v012`            | `v901`, `v919`                |
-| `v013`            | `v901`, `v919`                |
-| `v065`            | `v904`, `v916`                |
-| `v112`            | `v905`, `v917`                |
-| `v114`            | `v905`, `v917`                |
-| `v115`            | `v905`, `v917`                |
-| `v116`            | `v905`, `v917`                |
-| `v117`            | `v905`, `v917`                |
-| `v120`            | `v905`, `v917`                |
-| `v121`            | `v905`, `v917`                |
-| `v122`            | `v905`, `v917`                |
-| `v123`            | `v905`, `v917`                |
-| `v124`            | `v905`, `v917`                |
-| `v130`            | `v906`, `v919`                |
-| `v150`            | `v914`, `v918`                |
-| `v158`            | `v909`, `v919`                |
-| `v167`            | `v913`, `v915`                |
-| `v168`            | `v913`, `v915`                |
-| `v169`            | `v913`, `v915`                |
-| `v170`            | `v913`, `v915`                |
-| `v171`            | `v913`, `v915`                |
-| `v172`            | `v913`, `v915`                |
-| `v173`            | `v913`, `v915`                |
-| `v174`            | `v913`, `v915`                |
-| `v175`            | `v913`, `v915`                |
-| `v176`            | `v913`, `v915`                |
-| `v177`            | `v913`, `v915`                |
-| `v178`            | `v913`, `v915`                |
-| `v179`            | `v913`, `v915`                |
-| `v180`            | `v913`, `v915`                |
-| `v181`            | `v913`, `v915`                |
+| v011              | v901, v919                    |
+| v012              | v901, v919                    |
+| v048              | v904, v916                    |
+| v067              | v905, v917                    |
+| v070              | v905, v917                    |
+| v072              | v905, v917                    |
+| v087              | v914, v918                    |
+| v145              | v905, v917                    |
+| v146              | v905, v917                    |
+| v147              | v905, v917                    |
+| v150              | v905, v917                    |
+| v151              | v905, v917                    |
+| v152              | v905, v917                    |
+| v153              | v905, v917                    |
+| v157              | v906, v919                    |
+| v169              | v909, v919                    |
+| v178              | v913, v915                    |
+| v179              | v913, v915                    |
+| v180              | v913, v915                    |
+| v181              | v913, v915                    |
+| v182              | v913, v915                    |
+| v183              | v913, v915                    |
+| v184              | v913, v915                    |
+| v185              | v913, v915                    |
+| v186              | v913, v915                    |
+| v187              | v913, v915                    |
+| v188              | v913, v915                    |
+| v189              | v913, v915                    |
+| v190              | v913, v915                    |
+| v191              | v913, v915                    |
+| v192              | v913, v915                    |
 
 ### By summary-variable pair
 
-Another way to see it:
-
-| summary pair    | overlapping variables            |
-|-----------------|----------------------------------|
-| `v901` / `v919` | `v012`, `v013`                   |
-| `v904` / `v916` | `v065`                           |
-| `v905` / `v917` | `v112`, `v114-v117`, `v120-v124` |
-| `v906` / `v919` | `v130`                           |
-| `v909` / `v919` | `v158`                           |
-| `v913` / `v915` | `v167-v181`                      |
-| `v914` / `v918` | `v150`                           |
+| summary pair | overlapping variables                  |
+|--------------|----------------------------------------|
+| v901 / v919  | v011–v012                              |
+| v904 / v916  | v048                                   |
+| v905 / v917  | v067, v070, v072, v145–v147, v150–v153 |
+| v906 / v919  | v157                                   |
+| v909 / v919  | v169                                   |
+| v913 / v915  | v178–v192                              |
+| v914 / v918  | v087                                   |
 
 ### Interpretation
 
-These overlaps are not necessarily mistakes. They reflect different levels of aggregation.
+These mappings describe category membership, not a deduplicated counting algorithm. Component categories can overlap within an aggregate, and occurrences can overlap across aggregates even when their component codes differ. Do not sum aggregates as if they were mutually exclusive; a counting and deduplication policy must be defined separately.
 
-For example:
+`v915` follows the Portuguese reference and maps the same `que` subtypes as `v913` except the general category `v085`; this membership does not imply that every occurrence necessarily expresses stance. `v914` and `v918` share `v087`.
 
-- `v901` = all pronouns;
-- `v919` = variable/nonstandard PB phenomena;
-- `v012` and `v013` can belong to both, because they are pronoun-related and also relevant to variation.
+`v919` includes the broad direct and indirect object pronoun categories `v011`–`v012` as variation-related categories, not as claims that every occurrence is variable or nonstandard. Subject omission, topicalisation and noncanonical order are not inherently nonstandard. The mapping reflects the stated aggregate definition; other categories with nonstandard examples, such as `v175` and `v177`, are not automatically included.
 
-Similarly:
-
-- `v913` = all `que` complement clauses;
-- `v915` = all positioning/stance/complementation clauses;
-- `v167-v181` are exactly the `que` complement subtypes that also function as stance/complementation features.
+`v900` follows the explicit definition of defined and indefinite articles, so it excludes the neutral article `v003`. `v901` includes `v109`, whose determinative uses are broader than pronouns, following the reference report. Modal categories `v132`–`v136` are included in `v916`; they are not duplicated in `v904`, following the reference report.
