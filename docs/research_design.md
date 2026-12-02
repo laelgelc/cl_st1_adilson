@@ -102,6 +102,12 @@ python llm_denoise.py \
 
 The Spanish tagset revision and its summary-variable report are complete. Source validation and compilation of the three target subcorpora remain to be carried out. The existing Phase 1 pipeline is documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`.
 
+The initial read-only inventory of both collections confirmed the expected file counts and recorded integrity, encoding, length profiles and duplicate candidates in `cl_st1_ph1_adilson/inventory_output/`. It identified two UTF-8 decoding failures and 716 files with review flags. Automated flags identify material for review, not grounds for automatic exclusion. Review all flagged cases and a reproducible sample from each source; record eligibility decisions and reasons separately from the original files.
+
+All 6,021 sources now have provisional working copies in `cl_st1_ph1_adilson/candidates/`, classified for eligibility or rejection using the rules documented in the Phase 1 pipeline. These placements are review aids rather than final decisions; in particular, unusual characters require inspection before concluding that encoding is incorrect.
+
+Confirm provenance, collection and transcription practices, permissions, dialogue suitability and the treatment of speaker labels and transcription annotations with the researcher. Filename-derived identifiers are tentative until their meanings are verified. These matters cannot be established by the inventory alone. Once decisions are recorded, assess whether at least 4,000 didactic and 2,000 spontaneous texts remain eligible; only then design the seeded selection and split, considering source-group separation and balance where metadata permits.
+
 The aggregate mappings describe category membership, not a deduplicated counting procedure: categories and occurrences may overlap, and variation is not necessarily non-standard. A counting and deduplication policy remains to be defined before interpreting aggregate frequencies.
 
 ## Phase 2: Traditional Multi-Dimensional Analysis
