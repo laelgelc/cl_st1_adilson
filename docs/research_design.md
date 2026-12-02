@@ -16,7 +16,7 @@ Once the data sources are validated (integrity, UTF-8 encoding, non-empty conten
 - **didactic_2**: 2000 texts
 - **spontaneous**: 2000 texts
 
-As a preparation for the second phase, the LLM Tagging tagset for Spanish (`cl_st1_ph2_adilson/gelc_llm_taggers/tagset_es.md`) should be revised having the tagset for Brazilian Portuguese (`cl_st1_ph2_adilson/gelc_llm_taggers/tagset_ptbr.md`) as a model.
+As preparation for the second phase, the Spanish LLM tagging tagset (`cl_st1_ph2_adilson/gelc_llm_taggers/tagset_es.md`) has been revised using the Brazilian Portuguese tagset (`cl_st1_ph2_adilson/gelc_llm_taggers/tagset_ptbr.md`) as a model, adapting categories to Spanish rather than translating them mechanically. It includes stance, variable and explicitly marked non-standard forms, digital features, and `900`–`919` aggregate categories. Their component mappings and overlaps are documented in `cl_st1_ph2_adilson/gelc_llm_taggers/tagset_es_summary_variables.md`.
 
 The second phase, **Traditional Multi-Dimensional Analysis**, `cl_st1_ph2_adilson`, consists of applying the Traditional Multi-Dimensional Analysis (TMDA, Biber, 1988) approach in two stages:
 
@@ -100,6 +100,11 @@ python llm_denoise.py \
 
 ## Phase 1: Target Corpus Compilation
 
+The Spanish tagset revision and its summary-variable report are complete. Source validation and compilation of the three target subcorpora remain to be carried out. The existing Phase 1 pipeline is documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`.
+
+The aggregate mappings describe category membership, not a deduplicated counting procedure: categories and occurrences may overlap, and variation is not necessarily non-standard. A counting and deduplication policy remains to be defined before interpreting aggregate frequencies.
 
 ## Phase 2: Traditional Multi-Dimensional Analysis
+
+The planned analysis will derive dimensions from `didactic_1` and `spontaneous`, then place `didactic_2` on those dimensions through additive analysis. The existing `cl_st1_ph2_adilson/cl_st1_ph2_adilson_pipeline.md` describes an inherited Portuguese composition workflow; it must be adapted and validated for this Spanish dialogue study before use.
 
