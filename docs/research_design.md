@@ -96,7 +96,7 @@ python llm_denoise.py \
 3. The README.md document should provide a comprehensive overview of the project and its phases, including the research design, data processing pipelines, and any other relevant information.
 4. As the stages in a certain phase progress, the research design, the corresponding data processing pipeline and README.md should be updated accordingly.
 5. All programmes in the data processing pipelines should be written in Python.
-6. All paths in the programmes and manifests should be relative to the project (repository) root directory to make them machine-independent and suitable for cloud computing.
+6. All paths in programmes and manifests should be relative to the project (repository) root directory to make them machine-independent and suitable for cloud computing.
 
 ## Phase 1: Target Corpus Compilation
 
