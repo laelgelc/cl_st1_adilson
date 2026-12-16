@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import select_dialogs
+from cl_st1_ph1_adilson import select_dialogs
 
 
 class SelectDialogsTest(unittest.TestCase):

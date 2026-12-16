@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import repair_unusual_characters as repair
+from cl_st1_ph1_adilson import repair_unusual_characters as repair
 
 
 class RepairTests(unittest.TestCase):

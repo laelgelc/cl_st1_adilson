@@ -8,7 +8,7 @@ import unittest
 
 from openpyxl import load_workbook
 
-import inventory_dialogs as inventory
+from cl_st1_ph1_adilson import inventory_dialogs as inventory
 
 
 class InventoryTests(unittest.TestCase):

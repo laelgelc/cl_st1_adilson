@@ -1,6 +1,6 @@
 import unittest
 
-import move_duplicates
+from cl_st1_ph1_adilson import move_duplicates
 
 
 class MoveDuplicatesTest(unittest.TestCase):

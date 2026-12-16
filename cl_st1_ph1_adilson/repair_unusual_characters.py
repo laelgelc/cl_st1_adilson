@@ -7,7 +7,10 @@ import hashlib
 import json
 from pathlib import Path
 
-from inventory_dialogs import ROOT, DEFAULT_SOURCE, DEFAULT_OUTPUT, EXPECTED
+if __package__:
+    from .inventory_dialogs import ROOT, DEFAULT_SOURCE, DEFAULT_OUTPUT, EXPECTED
+else:
+    from inventory_dialogs import ROOT, DEFAULT_SOURCE, DEFAULT_OUTPUT, EXPECTED
 
 
 BOM = b'\xef\xbb\xbf'

@@ -7,7 +7,10 @@ import json
 import os
 from pathlib import Path
 
-import inventory_dialogs as inventory
+if __package__:
+    from . import inventory_dialogs as inventory
+else:
+    import inventory_dialogs as inventory
 
 
 def plan(rows):

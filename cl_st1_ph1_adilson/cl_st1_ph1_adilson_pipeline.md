@@ -12,6 +12,12 @@ After encoding repairs and duplicate removal, the latest `inventory_output/repor
 
 Install the XLSX export dependency with `python -m pip install -r cl_st1_ph1_adilson/requirements.txt`.
 
+Run the Phase 1 tests from the repository root:
+
+```shell
+python -m unittest discover -s cl_st1_ph1_adilson/tests
+```
+
 ```shell
 python cl_st1_ph1_adilson/inventory_dialogs.py --output cl_st1_ph1_adilson/inventory_output --seed phase1 --sample-size 100
 ```
