@@ -18,4 +18,4 @@ The output directory must be inside the repository, outside the source tree, and
 
 `flagged.tsv` and `flagged.xlsx` contain the same flagged records in tabular form. Lists and objects are JSON-encoded in cells; missing or null values are blank. The TSV is UTF-8 and uses standard quoted fields for tabs and newlines.
 
-The initial inventory found 4,004 didactic and 2,017 spontaneous files, matching expectations. It flagged 716 files, including two invalid UTF-8 files, 18 short texts, 264 exact-duplicate and 290 normalized-duplicate candidate files, and 416 files with unusual characters; categories overlap. There were 6,019 UTF-8 BOMs. See the report and manifest for details; these observations do not imply exclusion.
+
