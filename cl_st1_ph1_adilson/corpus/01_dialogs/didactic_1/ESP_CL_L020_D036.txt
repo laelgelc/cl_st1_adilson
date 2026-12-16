@@ -1,0 +1,10 @@
+﻿
+Buenas tardes, ¿tienen mesa reservada? 
+
+Sí, tenemos una mesa reservada a nombre de Lola López. 
+
+Sí, es ésta. 
+
+Tenemos carta o menú. 
+
+Preferimos el menú.

@@ -1,0 +1,22 @@
+﻿
+Buenos días. Quería pedir hora para el médico de cabecera. 
+
+¿Cómo se llama? 
+
+Manuel Martínez. 
+
+¿Quién es su médico? 
+
+Mi médico es el Doctor Ramírez. 
+
+¿Cuál es su número de asegurado? 
+
+28/375648 
+
+¿Tiene historia clínica? ¿Qué número es? 
+
+No, no tengo historia clínica. Vengo por primera vez. 
+
+Le voy a dar cita hoy a las cinco de la tarde. 
+
+Muy bien, muchas gracias.

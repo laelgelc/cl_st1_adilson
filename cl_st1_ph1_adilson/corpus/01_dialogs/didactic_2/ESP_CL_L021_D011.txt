@@ -1,0 +1,20 @@
+﻿
+¿Me puede decir qué vuelos hay para Río de Janeiro? 
+
+A las cero horas treinta minutos y a la una y diez de la madrugada. 
+
+¿Y me puede decir qué compañías vuelan a Río? 
+
+Varig, a las cero horas treinta minutos, e Iberia, a la una y diez de la madrugada. 
+
+¿Me puede decir cuánto cuesta el vuelo más barato? 
+
+Mil cien euros. 
+
+¿Es el precio del billete cerrado? 
+
+Sí, el billete cerrado es más barato, pero no admite cambio. 
+
+Entonces, ¿hay problemas para cambiar el vuelo? 
+
+No es posible cambiar el vuelo con un billete cerrado.

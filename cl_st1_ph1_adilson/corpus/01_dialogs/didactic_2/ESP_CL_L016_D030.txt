@@ -1,0 +1,14 @@
+﻿
+Buenas noches. Soy Ana Morales y tengo una reserva a mi nombre. 
+
+Buenas noches, señora. Ana Morales me ha dicho, ¿verdad? 
+
+Sí, aquí tiene la confirmación de la reserva, una habitación doble. 
+
+Hmm... Lo siento, pero no tengo registrada su reserva. ¿Cuándo la hizo? 
+
+¿Cómo? ¡No puede ser! La hice hace más de un mes. ¿No puede controlar otra vez? 
+
+Sí, sí, lo estoy haciendo, pero no está registrada. Pero no se preocupe, porque tenemos habitaciones libres. Seguro que ha sido un problema del sistema de reservas. Lo siento mucho. ¿Puede completar el formulario? 
+
+De acuerdo.

@@ -10,7 +10,7 @@ The project is organised in phases. The first phase, **Target Corpus Compilation
 
 - **Spontaneous Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_espontaneos`) is expected to contain 1960 dialogues that occur naturally in everyday conversations. The goal was to capture the language used in real-life situations and interactions.
 
-Once the data sources are validated (integrity, UTF-8 encoding, non-empty content, etc.), the target corpus will be organised into three subcorpora:
+The target corpus is organised into three subcorpora:
 
 - **didactic_1**: 1953 texts
 - **didactic_2**: 1953 texts
@@ -100,11 +100,11 @@ python llm_denoise.py \
 
 ## Phase 1: Target Corpus Compilation
 
-The Spanish tagset revision and its summary-variable report are complete. Source validation and compilation of the three target subcorpora remain to be carried out. The existing Phase 1 pipeline is documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`.
+The Spanish tagset revision and its summary-variable report are complete. The three target subcorpora have been compiled as documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`.
 
-The latest inventory in `cl_st1_ph1_adilson/inventory_output/` records 3,907 didactic and 1,960 spontaneous files, matching expectations after duplicate removal; the moves are recorded in `cl_st1_ph1_adilson/duplicate_moves.tsv`. Its only flags are 17 short texts, which the researcher reviewed and considered acceptable. No duplicate, UTF-8 or unusual-character flags remain. The reproducible review sample contains 100 files per source. Review the sample and record remaining eligibility decisions and reasons separately from the original files; automated flags are not grounds for automatic exclusion.
+The latest inventory in `cl_st1_ph1_adilson/inventory_output/` records 3,907 didactic and 1,960 spontaneous files, matching expectations after duplicate removal; the moves are recorded in `cl_st1_ph1_adilson/duplicate_moves.tsv`. Its only flags are 17 short texts, which the researcher reviewed and considered acceptable. No duplicate, UTF-8 or unusual-character flags remain. The researcher considers all current source texts eligible.
 
-Confirm provenance, collection and transcription practices, permissions, dialogue suitability and the treatment of speaker labels and transcription annotations with the researcher. Filename-derived identifiers are tentative until their meanings are verified. These matters cannot be established by the inventory alone. Once decisions are recorded, assess whether at least 3,906 didactic and 1,953 spontaneous texts remain eligible; the current counts leave margins of one and seven respectively. Only then design the seeded selection and split, considering source-group separation and balance where metadata permits.
+Using seed `20261216`, random selection assigned 1,953 didactic texts to each didactic subcorpus without overlap and 1,953 spontaneous texts to the spontaneous subcorpus. One didactic and seven spontaneous texts were not selected. The selection manifest in `cl_st1_ph1_adilson/corpus/01_dialogs/` records all assignments and checksums; source texts remain unchanged. The selection is not stratified by related source groups or other metadata. Provenance, collection and transcription practices, permissions and the treatment of speaker labels remain considerations for subsequent use; filename-derived identifiers are tentative until verified.
 
 The aggregate mappings describe category membership, not a deduplicated counting procedure: categories and occurrences may overlap, and variation is not necessarily non-standard. A counting and deduplication policy remains to be defined before interpreting aggregate frequencies.
 

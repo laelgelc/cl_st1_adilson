@@ -1,0 +1,14 @@
+﻿
+Hola, estoy haciendo una encuesta sobre las vacaciones. ¿Puedes responderme algunas preguntas? 
+
+Claro. 
+
+¿Me puedes decir tu nombre y si ya has salido de vacaciones este año? 
+
+Carolina, Carolina Íñiguez. Mis vacaciones las pasé en Costa Rica. Acabo de volver. ¡Una maravilla! ¡Lo pasé muy bien! 
+
+¿Cuánto tiempo estuviste? 
+
+Tres semanas. Muy poco tiempo para un país tan interesante, pero solo tenía tres semanas. Ya sueño con volver a Costa Rica el año que viene. 
+
+Muchas gracias, Carolina.
