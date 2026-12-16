@@ -2,7 +2,7 @@
 
 Run commands from the repository root; all input and output paths are relative to it.
 
-## Subcorpus selection
+## 1. Subcorpus selection
 
 Selection belongs to Phase 2. From the repository root:
 
@@ -12,7 +12,7 @@ python cl_st1_ph2_adilson/select_dialogues.py
 
 The selector samples sorted source paths from `cl_st1_ph1_adilson/corpus/00_sources/` with seed `20261216`, copying 1,953 texts each to `didactic_1`, `didactic_2` and `spontaneous` in `cl_st1_ph2_adilson/corpus/01_dialogues/`; the didactic selections do not overlap. One didactic and seven spontaneous texts were unselected, and sources remain unchanged. `cl_st1_ph2_adilson/corpus/01_dialogues/manifest.json` records each source, SHA-256 checksum and repository-relative destination or null if unselected. The selector refuses to overwrite an existing output directory. Selection was not stratified by related source groups or other metadata; provenance and permissions remain considerations for subsequent use.
 
-## 1. Tag the target corpus with the GELC LLM Tagger
+## 2. Tag the target corpus with the GELC LLM Tagger
 
 Run from the phase directory. Install the SDK for the provider: `python -m pip install openai` for GPT or `python -m pip install google-genai` for Gemini. Set `OPENAI_API_KEY` or `GEMINI_API_KEY` securely in the environment (or in the untracked `env/.env` file); never put credentials in commands, logs or the repository. Confirm permissions to send the texts to the selected provider first. The default model is `gpt-6.2-sol`, for which temperature is not sent. Gemini remains available using `--model gemini-4-neon`; verify its availability and settings before use.
 
@@ -105,7 +105,7 @@ The reusable launcher accepts any command after `--`; `bash run_python_ec2.sh --
 
 The tagging wrapper creates a unique manifest for the current run and requires all discovered files to be accounted for without failures; it does not verify the expected corpus size or tagging quality. Without the wrapper, the launcher relies on the tagging program's exit status; inspect its run manifest yourself. In either case, existing nonempty outputs are skipped without checking their configuration. Resume only with the same input, model, prompt and tagset. Monitor `tagging_ec2.log` and the run manifest, and inspect failures before resuming. Completion does not establish text preservation or linguistic correctness. `--request-delay-seconds` applies only with one worker.
 
-## 2. Compute the Normed Document Feature Matrix
+## 3. Compute the Normed Document Feature Matrix
 
 This phase uses one corpus, not the previous study's score-based subcorpora. From the phase directory:
 
@@ -121,7 +121,7 @@ python compute_dfm_normalizado.py \
 
 The current run produced 3,806 rows and 253 feature columns, with no zero denominators. It reported unknown codes `45.1` and `1067` once each; review the original annotations and resolve these before relying on the matrix. Successful counting does not establish linguistic accuracy or text preservation. Check annotation quality, commentary and malformed groups, and validate SAS compatibility before analysis. Recursive input uses basenames as identifiers; avoid duplicate basenames.
 
-## 3. Run SAS
+## 4. Run SAS
 
 Run `sas/cl_st2_ph1_ednalvo.sas` in SAS OnDemand for Academics after confirming permission to upload the data. Check `sasusername`, `whereisit` and `myfolder` in its setup section. The input filename is specified in the `%import_dfm` call; upload `sas/composicoes_admissao_gpt_normalizado.tsv` into the project directory (`&whereisit/&myfolder`). The ZIP block uses a literal path in `addcntzip`: check it for your SAS account and keep it outside the project directory. Create both directories in the SAS workspace before running.
 
@@ -131,7 +131,7 @@ The adapted script expects `filename`, `wcount` and 253 feature columns, without
 
 Boxplots summarise factor-score distributions across the corpus; they are descriptive and not a substitute for group tests. SAS execution and the resulting model remain unverified.
 
-## 4. Generate Markdown example extracts
+## 5. Generate Markdown example extracts
 
 After retrieving and checking this phase's SAS scores and loadtable, place them in `sas/output_cl_st2_ph1_ednalvo/` as `cl_st2_ph1_ednalvo_scores_only.csv` and `loadtable_for_interpretation.csv`. From the phase directory, with `pandas` installed:
 
@@ -143,7 +143,7 @@ Use `--scores-file`, `--loadtable-file`, `--reviewed-file`, `--corpus-dir` or `-
 
 Review warnings about invalid scores, missing or ambiguous mappings and missing texts; selection can yield fewer than the quota. Only candidates examined before a quota is filled are checked for mapping and text issues. A generated-file manifest protects edited or untracked files from overwriting; use a fresh output directory if there are conflicting existing files. Inspect the examples and factor solution before interpretation.
 
-## 5. Generate Markdown ANOVA table
+## 6. Generate Markdown ANOVA table
 
 ```shell script
 python anova_table_md.py
