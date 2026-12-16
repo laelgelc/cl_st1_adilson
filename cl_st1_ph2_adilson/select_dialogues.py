@@ -1,6 +1,6 @@
-"""Select the phase 1 corpus using seed 20261216 and sorted source paths.
+"""Select the phase 2 corpus using seed 20261216 and sorted source paths.
 
-Run from any directory: python cl_st1_ph1_adilson/select_dialogs.py
+Run from the repository root: python cl_st1_ph2_adilson/select_dialogues.py
 The JSON manifest records all eligible files, including unselected files.
 Source and destination paths are POSIX paths relative to the repository root.
 """
@@ -18,6 +18,8 @@ GROUPS = {'dialogos_didacticos': ('didactic_1', 'didactic_2'),
           'dialogos_espontaneos': ('spontaneous',)}
 CORPUS = Path(__file__).resolve().parent / 'corpus'
 REPO_ROOT = CORPUS.parent.parent
+DEFAULT_SOURCES = REPO_ROOT / 'cl_st1_ph1_adilson' / 'corpus' / '00_sources'
+DEFAULT_OUTPUT = CORPUS / '01_dialogues'
 
 
 def reject_symlink_components(path):
@@ -103,4 +105,4 @@ def select(sources, output, count=COUNT, seed=SEED):
 
 
 if __name__ == '__main__':
-    select(CORPUS / '00_sources', CORPUS / '01_dialogs')
+    select(DEFAULT_SOURCES, DEFAULT_OUTPUT)

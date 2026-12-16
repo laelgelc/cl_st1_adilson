@@ -100,15 +100,15 @@ python llm_denoise.py \
 
 ## Phase 1: Target Corpus Compilation
 
-The Spanish tagset revision and its summary-variable report are complete. The three target subcorpora have been compiled as documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`.
+The Spanish tagset revision and its summary-variable report are complete. Source preparation is documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`; subcorpus selection belongs to Phase 2.
 
 The latest inventory in `cl_st1_ph1_adilson/inventory_output/` records 3,907 didactic and 1,960 spontaneous files, matching expectations after duplicate removal; the moves are recorded in `cl_st1_ph1_adilson/duplicate_moves.tsv`. Its only flags are 17 short texts, which the researcher reviewed and considered acceptable. No duplicate, UTF-8 or unusual-character flags remain. The researcher considers all current source texts eligible.
-
-Using seed `20261216`, random selection assigned 1,953 didactic texts to each didactic subcorpus without overlap and 1,953 spontaneous texts to the spontaneous subcorpus. One didactic and seven spontaneous texts were not selected. The selection manifest in `cl_st1_ph1_adilson/corpus/01_dialogs/` records all assignments and checksums; source texts remain unchanged. The selection is not stratified by related source groups or other metadata. Provenance, collection and transcription practices, permissions and the treatment of speaker labels remain considerations for subsequent use; filename-derived identifiers are tentative until verified.
 
 The aggregate mappings describe category membership, not a deduplicated counting procedure: categories and occurrences may overlap, and variation is not necessarily non-standard. A counting and deduplication policy remains to be defined before interpreting aggregate frequencies.
 
 ## Phase 2: Traditional Multi-Dimensional Analysis
+
+Selection uses `cl_st1_ph2_adilson/select_dialogues.py`, with output in `cl_st1_ph2_adilson/corpus/01_dialogues/`. Using seed `20261216`, selection assigned 1,953 didactic texts to each didactic subcorpus without overlap and 1,953 spontaneous texts to the spontaneous subcorpus. One didactic and seven spontaneous texts were not selected. The manifest in `cl_st1_ph2_adilson/corpus/01_dialogues/` records all assignments and checksums; source texts remain unchanged. Selection was not stratified by related source groups or other metadata. Provenance, collection and transcription practices, permissions and the treatment of speaker labels remain considerations for subsequent use; filename-derived identifiers are tentative until verified.
 
 The planned analysis will derive dimensions from `didactic_1` and `spontaneous`, then place `didactic_2` on those dimensions through additive analysis. The existing `cl_st1_ph2_adilson/cl_st1_ph2_adilson_pipeline.md` describes an inherited Portuguese composition workflow; it must be adapted and validated for this Spanish dialogue study before use.
 

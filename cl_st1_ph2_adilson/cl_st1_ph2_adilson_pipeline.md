@@ -6,6 +6,18 @@ Run the commands from the project phase directory, e.g.:
 cl_st1_ph2_adilson/
 ```
 
+## Subcorpus selection
+
+Selection belongs to Phase 2. From the repository root:
+
+```shell
+python cl_st1_ph2_adilson/select_dialogues.py
+```
+
+The selector samples sorted source paths from `cl_st1_ph1_adilson/corpus/00_sources/` with seed `20261216`, copying 1,953 texts each to `didactic_1`, `didactic_2` and `spontaneous` in `cl_st1_ph2_adilson/corpus/01_dialogues/`; the didactic selections do not overlap. One didactic and seven spontaneous texts were unselected, and sources remain unchanged. `cl_st1_ph2_adilson/corpus/01_dialogues/manifest.json` records each source, SHA-256 checksum and repository-relative destination or null if unselected. The selector refuses to overwrite an existing output directory. Selection was not stratified by related source groups or other metadata; provenance and permissions remain considerations for subsequent use.
+
+The following inherited Portuguese composition workflow must be adapted and validated before use with the Spanish dialogue corpus.
+
 ## 1. Tag the target corpus with the GELC LLM Tagger
 
 Run from the phase directory. Install the SDK for the provider: `python -m pip install openai` for GPT or `python -m pip install google-genai` for Gemini. Set `OPENAI_API_KEY` or `GEMINI_API_KEY` securely in the environment (or in the untracked `env/.env` file); never put credentials in commands, logs or the repository. Confirm permissions to send the texts to the selected provider first. The default model is `gpt-6.2-sol`, for which temperature is not sent. Gemini remains available using `--model gemini-4-neon`; verify its availability and settings before use.

@@ -3,10 +3,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cl_st1_ph1_adilson import select_dialogs
+from cl_st1_ph2_adilson import select_dialogues as select_dialogs
 
 
 class SelectDialogsTest(unittest.TestCase):
+    def test_default_paths(self):
+        self.assertEqual(select_dialogs.DEFAULT_SOURCES,
+                         select_dialogs.REPO_ROOT / 'cl_st1_ph1_adilson/corpus/00_sources')
+        self.assertEqual(select_dialogs.DEFAULT_OUTPUT,
+                         select_dialogs.REPO_ROOT / 'cl_st1_ph2_adilson/corpus/01_dialogues')
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(dir=select_dialogs.REPO_ROOT)
         self.addCleanup(self.tmp.cleanup)

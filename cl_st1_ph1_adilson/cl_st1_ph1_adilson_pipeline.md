@@ -44,12 +44,8 @@ Historical command (do not rerun; it moves source files and refuses to run while
 python cl_st1_ph1_adilson/move_duplicates.py
 ```
 
-### Subcorpus selection
+### Handoff to Phase 2
 
-```shell
-python cl_st1_ph1_adilson/select_dialogs.py
-```
-
-The selector samples sorted source paths with seed `20261216`, copying 1,953 texts to each of `corpus/01_dialogs/didactic_1`, `didactic_2` and `spontaneous`. The didactic selections do not overlap. One didactic and seven spontaneous texts remain unselected; all sources remain unchanged. `corpus/01_dialogs/manifest.json` records every source, its SHA-256 checksum and its destination or null if unselected. Manifest paths are relative to the repository root. The selector refuses to overwrite an existing output directory. Selection is not stratified by related source groups or other metadata; provenance and permissions remain considerations for subsequent use.
+Subcorpus selection belongs to the [Phase 2 pipeline](../cl_st1_ph2_adilson/cl_st1_ph2_adilson_pipeline.md), using the Phase 1 sources and producing results in `cl_st1_ph2_adilson/corpus/01_dialogues/`.
 
 
