@@ -12,37 +12,35 @@ python cl_st1_ph2_adilson/select_dialogues.py
 
 The selector samples sorted source paths from `cl_st1_ph1_adilson/corpus/00_sources/` with seed `20261216`, copying 1,953 texts each to `didactic_1`, `didactic_2` and `spontaneous` in `cl_st1_ph2_adilson/corpus/01_dialogues/`; the didactic selections do not overlap. One didactic and seven spontaneous texts were unselected, and sources remain unchanged. `cl_st1_ph2_adilson/corpus/01_dialogues/manifest.json` records each source, SHA-256 checksum and repository-relative destination or null if unselected. The selector refuses to overwrite an existing output directory. Selection was not stratified by related source groups or other metadata; provenance and permissions remain considerations for subsequent use.
 
-The following inherited Portuguese composition workflow must be adapted and validated before use with the Spanish dialogue corpus.
-
 ## 1. Tag the target corpus with the GELC LLM Tagger
 
 Run from the phase directory. Install the SDK for the provider: `python -m pip install openai` for GPT or `python -m pip install google-genai` for Gemini. Set `OPENAI_API_KEY` or `GEMINI_API_KEY` securely in the environment (or in the untracked `env/.env` file); never put credentials in commands, logs or the repository. Confirm permissions to send the texts to the selected provider first. The default model is `gpt-6.2-sol`, for which temperature is not sent. Gemini remains available using `--model gemini-4-neon`; verify its availability and settings before use.
 
-Each run writes annotations, an append-only log and latest and timestamped JSON run manifests in its output directory. Successful nonempty outputs are skipped on subsequent runs; this does not check whether inputs, model, prompt or tagset changed. Use a fresh directory for a different configuration or `--reprocess` to overwrite deliberately. Do not run simultaneous jobs against the same output directory. These files and logs may contain sensitive information and must be access-controlled.
+Each run writes tagged outputs, an append-only log and latest and timestamped JSON run manifests in its output directory. Successful nonempty outputs are skipped on subsequent runs; this does not check whether inputs, model, prompt or tagset changed. Use a fresh directory for a different configuration or `--reprocess` to overwrite deliberately. Do not run simultaneous jobs against the same output directory. These files and logs may contain sensitive information and must be access-controlled.
 
 ### Test run
 
 This is a live, billable API run over the first five naturally sorted files, not a representative quality evaluation. Inspect its outputs and assess a documented, manually checked sample before proceeding to the full corpus.
 
 ```shell
-python anote_composicoes.py \
-  --input-dir corpus/01_composicoes \
-  --output-dir corpus/03_composicoes_anotadas_gpt_teste \
+python tag_dialogues.py \
+  --input-dir corpus/01_dialogues \
+  --output-dir corpus/03_dialogues_tagged_gpt_teste \
   --model gpt-6.2-sol \
   --prompt gelc_llm_taggers/llm_tagging_prompt.md \
-  --tagset gelc_llm_taggers/tagset_ptbr.md \
+  --tagset gelc_llm_taggers/tagset_es.md \
   --test-mode
 ```
 
 Optional Gemini test, with separate results:
 
 ```shell
-python anote_composicoes.py \
-  --input-dir corpus/01_composicoes \
-  --output-dir corpus/03_composicoes_anotadas_gemini_teste \
+python tag_dialogues.py \
+  --input-dir corpus/01_dialogues \
+  --output-dir corpus/03_dialogues_tagged_gemini_teste \
   --model gemini-4-neon \
   --prompt gelc_llm_taggers/llm_tagging_prompt.md \
-  --tagset gelc_llm_taggers/tagset_ptbr.md \
+  --tagset gelc_llm_taggers/tagset_es.md \
   --test-mode \
   --test-limit 10
 ```
@@ -52,12 +50,12 @@ python anote_composicoes.py \
 After the pilot is accepted, run locally with a fresh production directory:
 
 ```shell
-python anote_composicoes.py \
-  --input-dir corpus/01_composicoes \
-  --output-dir corpus/03_composicoes_anotadas_gpt \
+python tag_dialogues.py \
+  --input-dir corpus/01_dialogues \
+  --output-dir corpus/03_dialogues_tagged_gpt \
   --model gpt-6.2-sol \
   --prompt gelc_llm_taggers/llm_tagging_prompt.md \
-  --tagset gelc_llm_taggers/tagset_ptbr.md
+  --tagset gelc_llm_taggers/tagset_es.md
 ```
 
 ### Production mode on an EC2 instance
@@ -75,37 +73,37 @@ tmuxinator start -p .tmuxinator.yml
 
 Before starting, review `env/.tmuxinator.yml`: it switches to `main` and pulls, activates `my_env`, and creates and pushes the fixed branch `feature/ec2_job_1`. Set the environment and a unique branch name for the run, ensure the working tree is safe to switch, and verify the pull and branch creation succeeded. The configuration's `root: ../` is intended to place the session in the phase directory; verify with `pwd` and `git branch --show-current` in the workspace pane. Configure `sns_topic_arn` in `run_python_ec2.conf`, ensure the provider API key is available in the pane, and check that the corpus and dependencies are present on EC2.
 
-Run **one** of the following commands in the workspace pane. Both use the adjacent launcher configuration file. With the annotation wrapper:
+Run **one** of the following commands in the workspace pane. Both use the adjacent launcher configuration file. With the tagging wrapper:
 
 ```shell
 bash run_python_ec2.sh -- \
-  python -u run_checked_annotation.py --manifest-dir corpus/03_composicoes_anotadas_gpt --require-full -- \
-  --input-dir corpus/01_composicoes \
-  --output-dir corpus/03_composicoes_anotadas_gpt \
+  python -u run_checked_annotation.py --manifest-dir corpus/03_dialogues_tagged_gpt --require-full -- \
+  --input-dir corpus/01_dialogues \
+  --output-dir corpus/03_dialogues_tagged_gpt \
   --model gpt-6.2-sol \
   --prompt gelc_llm_taggers/llm_tagging_prompt.md \
-  --tagset gelc_llm_taggers/tagset_ptbr.md \
-  --workers 10 > annotation_ec2.log 2>&1
+  --tagset gelc_llm_taggers/tagset_es.md \
+  --workers 10 > tagging_ec2.log 2>&1
 ```
 
-Alternatively, run annotation directly without the wrapper:
+Alternatively, run tagging directly without the wrapper:
 
 ```shell
 bash run_python_ec2.sh -- \
-  python -u anote_composicoes.py \
-  --input-dir corpus/01_composicoes \
-  --output-dir corpus/03_composicoes_anotadas_gpt \
+  python -u tag_dialogues.py \
+  --input-dir corpus/01_dialogues \
+  --output-dir corpus/03_dialogues_tagged_gpt \
   --model gpt-6.2-sol \
   --prompt gelc_llm_taggers/llm_tagging_prompt.md \
-  --tagset gelc_llm_taggers/tagset_ptbr.md \
-  --workers 10 > annotation_ec2.log 2>&1
+  --tagset gelc_llm_taggers/tagset_es.md \
+  --workers 10 > tagging_ec2.log 2>&1
 ```
 
-Detach with `Ctrl-b`, then `d`; reconnect with `tmux attach -t gelc`. In another pane, monitor with `tail -f annotation_ec2.log`. The session survives an SSH disconnect, but not an instance stop or reboot. The log redirection truncates the launcher log on each launch; archive it or choose a new log name before resuming.
+Detach with `Ctrl-b`, then `d`; reconnect with `tmux attach -t gelc`. In another pane, monitor with `tail -f tagging_ec2.log`. The session survives an SSH disconnect, but not an instance stop or reboot. The log redirection truncates the launcher log on each launch; archive it or choose a new log name before resuming.
 
 The reusable launcher accepts any command after `--`; `bash run_python_ec2.sh --help` describes optional Conda activation and other settings. It attempts SNS notification before requesting a stop on success **or failure**; notification failure does not prevent stopping. Add `--no-stop-on-failure` before `--` to leave the instance running after a failure (charges continue). Without an SNS topic configured in the file or on the command line no notification is sent. Invalid launcher arguments and dry runs do not stop the instance. Notification or stop requests can fail; inspect logs and verify the actual EC2 state independently. Abrupt machine failure or `SIGKILL` cannot be trapped. Stopping loses instance-store data; EBS persists and continues to incur charges.
 
-The annotation wrapper creates a unique manifest for the current run and requires all discovered files to be accounted for without failures; it does not verify the expected corpus size or annotation quality. Without the wrapper, the launcher relies on the annotation program's exit status; inspect its run manifest yourself. In either case, existing nonempty outputs are skipped without checking their configuration. Resume only with the same input, model, prompt and tagset. Monitor `annotation_ec2.log` and the run manifest, and inspect failures before resuming. Completion does not establish text preservation or linguistic correctness. `--request-delay-seconds` applies only with one worker.
+The tagging wrapper creates a unique manifest for the current run and requires all discovered files to be accounted for without failures; it does not verify the expected corpus size or tagging quality. Without the wrapper, the launcher relies on the tagging program's exit status; inspect its run manifest yourself. In either case, existing nonempty outputs are skipped without checking their configuration. Resume only with the same input, model, prompt and tagset. Monitor `tagging_ec2.log` and the run manifest, and inspect failures before resuming. Completion does not establish text preservation or linguistic correctness. `--request-delay-seconds` applies only with one worker.
 
 ## 2. Compute the Normed Document Feature Matrix
 
