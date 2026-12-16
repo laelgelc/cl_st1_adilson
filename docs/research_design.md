@@ -6,15 +6,15 @@ This project in the field of Corpus Linguistics aims to investigate the differen
 
 The project is organised in phases. The first phase, **Target Corpus Compilation**, `cl_st1_ph1_adilson`, involves exploring and validating two data sources:
 
-- **Didactic Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_didacticos`) is expected to contain 4001 dialogues that are specifically designed for teaching purposes. The goal was to ensure that the dialogues are representative of the language used in educational settings.
+- **Didactic Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_didacticos`) is expected to contain 3907 dialogues that are specifically designed for teaching purposes. The goal was to ensure that the dialogues are representative of the language used in educational settings.
 
-- **Spontaneous Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_espontaneos`) is expected to contain 2001 dialogues that occur naturally in everyday conversations. The goal was to capture the language used in real-life situations and interactions.
+- **Spontaneous Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_espontaneos`) is expected to contain 1960 dialogues that occur naturally in everyday conversations. The goal was to capture the language used in real-life situations and interactions.
 
 Once the data sources are validated (integrity, UTF-8 encoding, non-empty content, etc.), the target corpus will be organised into three subcorpora:
 
-- **didactic_1**: 2000 texts
-- **didactic_2**: 2000 texts
-- **spontaneous**: 2000 texts
+- **didactic_1**: 1953 texts
+- **didactic_2**: 1953 texts
+- **spontaneous**: 1953 texts
 
 As preparation for the second phase, the Spanish LLM tagging tagset (`cl_st1_ph2_adilson/gelc_llm_taggers/tagset_es.md`) has been revised using the Brazilian Portuguese tagset (`cl_st1_ph2_adilson/gelc_llm_taggers/tagset_ptbr.md`) as a model, adapting categories to Spanish rather than translating them mechanically. It includes stance, variable and explicitly marked non-standard forms, digital features, and `900`–`919` aggregate categories. Their component mappings and overlaps are documented in `cl_st1_ph2_adilson/gelc_llm_taggers/tagset_es_summary_variables.md`.
 
@@ -102,9 +102,9 @@ python llm_denoise.py \
 
 The Spanish tagset revision and its summary-variable report are complete. Source validation and compilation of the three target subcorpora remain to be carried out. The existing Phase 1 pipeline is documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`.
 
-The latest read-only inventory recorded 4,001 didactic and 2,001 spontaneous source files, matching expectations. The report in `cl_st1_ph1_adilson/inventory_output/` identifies 281 files with review flags: 232 exact duplicates, 264 normalized duplicates and 17 short texts; these categories overlap. It records no UTF-8 decoding failures or unusual-character flags. Automated flags identify material for review, not grounds for automatic exclusion. Review all flagged cases and a reproducible sample from each source; record eligibility decisions and reasons separately from the original files. The earlier candidate and inspection directories, registers and preparation programmes were deleted.
+The saved inventory in `cl_st1_ph1_adilson/inventory_output/` predates duplicate removal and recorded 4,001 didactic and 2,001 spontaneous files, including 281 flagged files. The researcher reviewed the short texts and considered them acceptable. Duplicate removal left 3,907 didactic and 1,960 spontaneous texts; the moves are recorded in `cl_st1_ph1_adilson/duplicate_moves.tsv`. A new inventory is needed to reflect the current sources. Automated flags identify material for review, not grounds for automatic exclusion. Review remaining flagged cases and a reproducible sample from each source; record eligibility decisions and reasons separately from the original files.
 
-Confirm provenance, collection and transcription practices, permissions, dialogue suitability and the treatment of speaker labels and transcription annotations with the researcher. Filename-derived identifiers are tentative until their meanings are verified. These matters cannot be established by the inventory alone. Once decisions are recorded, assess whether at least 4,000 didactic and 2,000 spontaneous texts remain eligible; the revised expected counts leave a margin of only one in each source. Only then design the seeded selection and split, considering source-group separation and balance where metadata permits.
+Confirm provenance, collection and transcription practices, permissions, dialogue suitability and the treatment of speaker labels and transcription annotations with the researcher. Filename-derived identifiers are tentative until their meanings are verified. These matters cannot be established by the inventory alone. Once decisions are recorded, assess whether at least 3,906 didactic and 1,953 spontaneous texts remain eligible; the current counts leave margins of one and seven respectively. Only then design the seeded selection and split, considering source-group separation and balance where metadata permits.
 
 The aggregate mappings describe category membership, not a deduplicated counting procedure: categories and occurrences may overlap, and variation is not necessarily non-standard. A counting and deduplication policy remains to be defined before interpreting aggregate frequencies.
 
