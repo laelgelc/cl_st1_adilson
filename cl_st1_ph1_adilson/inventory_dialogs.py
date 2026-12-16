@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = Path('cl_st1_ph1_adilson/corpus/00_sources')
 DEFAULT_OUTPUT = Path('cl_st1_ph1_adilson/inventory_output')
 NAME = re.compile(r'^([A-Za-z]+)_([A-Za-z]+)_([A-Za-z]\d+)_([A-Za-z]\d+)$')
-EXPECTED = {'dialogos_didacticos': 4002, 'dialogos_espontaneos': 2017}
+EXPECTED = {'dialogos_didacticos': 4001, 'dialogos_espontaneos': 2001}
 SHORT_WORD_THRESHOLD = 10
 FLAGGED_COLUMNS = ('path', 'filename', 'source_group', 'filename_identifiers_unverified',
                    'eligibility', 'size_bytes', 'sha256', 'utf8_valid', 'utf8_error', 'bom',

@@ -6,9 +6,9 @@ This project in the field of Corpus Linguistics aims to investigate the differen
 
 The project is organised in phases. The first phase, **Target Corpus Compilation**, `cl_st1_ph1_adilson`, involves exploring and validating two data sources:
 
-- **Didactic Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_didacticos`) consists of 4002 dialogues that are specifically designed for teaching purposes. The goal was to ensure that the dialogues are representative of the language used in educational settings.
+- **Didactic Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_didacticos`) is expected to contain 4001 dialogues that are specifically designed for teaching purposes. The goal was to ensure that the dialogues are representative of the language used in educational settings.
 
-- **Spontaneous Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_espontaneos`) consists of 2017 dialogues that occur naturally in everyday conversations. The goal was to capture the language used in real-life situations and interactions.
+- **Spontaneous Dialogues**: This data source (`cl_st1_ph1_adilson/corpus/00_sources/dialogos_espontaneos`) is expected to contain 2001 dialogues that occur naturally in everyday conversations. The goal was to capture the language used in real-life situations and interactions.
 
 Once the data sources are validated (integrity, UTF-8 encoding, non-empty content, etc.), the target corpus will be organised into three subcorpora:
 
@@ -102,9 +102,9 @@ python llm_denoise.py \
 
 The Spanish tagset revision and its summary-variable report are complete. Source validation and compilation of the three target subcorpora remain to be carried out. The existing Phase 1 pipeline is documented in `cl_st1_ph1_adilson/cl_st1_ph1_adilson_pipeline.md`.
 
-The latest read-only inventory recorded 4,002 didactic and 2,017 spontaneous source files, matching the expected counts, including 714 files with review flags and no UTF-8 decoding failures. The earlier didactic count of 4,004 included two DOCX files that have since been moved outside the source tree. The saved report is in `cl_st1_ph1_adilson/inventory_output/`. Automated flags identify material for review, not grounds for automatic exclusion. Review all flagged cases and a reproducible sample from each source; record eligibility decisions and reasons separately from the original files.
+The previous read-only inventory recorded 4,002 didactic and 2,017 spontaneous source files, including 714 files with review flags and no UTF-8 decoding failures. The expected counts have since been revised to 4,001 and 2,001 respectively; the saved report in `cl_st1_ph1_adilson/inventory_output/` predates this revision. Automated flags identify material for review, not grounds for automatic exclusion. Review all flagged cases and a reproducible sample from each source; record eligibility decisions and reasons separately from the original files.
 
-Confirm provenance, collection and transcription practices, permissions, dialogue suitability and the treatment of speaker labels and transcription annotations with the researcher. Filename-derived identifiers are tentative until their meanings are verified. These matters cannot be established by the inventory alone. Once decisions are recorded, assess whether at least 4,000 didactic and 2,000 spontaneous texts remain eligible; the didactic source leaves a margin of only two. Only then design the seeded selection and split, considering source-group separation and balance where metadata permits.
+Confirm provenance, collection and transcription practices, permissions, dialogue suitability and the treatment of speaker labels and transcription annotations with the researcher. Filename-derived identifiers are tentative until their meanings are verified. These matters cannot be established by the inventory alone. Once decisions are recorded, assess whether at least 4,000 didactic and 2,000 spontaneous texts remain eligible; the revised expected counts leave a margin of only one in each source. Only then design the seeded selection and split, considering source-group separation and balance where metadata permits.
 
 The aggregate mappings describe category membership, not a deduplicated counting procedure: categories and occurrences may overlap, and variation is not necessarily non-standard. A counting and deduplication policy remains to be defined before interpreting aggregate frequencies.
 
