@@ -47,5 +47,3 @@ python cl_st1_ph1_adilson/move_duplicates.py
 ### Handoff to Phase 2
 
 Subcorpus selection belongs to the [Phase 2 pipeline](../cl_st1_ph2_adilson/cl_st1_ph2_adilson_pipeline.md), using the Phase 1 sources and producing results in `cl_st1_ph2_adilson/corpus/01_dialogues/`.
-
-

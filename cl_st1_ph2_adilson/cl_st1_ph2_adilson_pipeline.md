@@ -1,10 +1,6 @@
 # Corpus Linguistics - Study 1 - Phase 2 - Adilson
 
-Run the commands from the project phase directory, e.g.:
-
-```text
-cl_st1_ph2_adilson/
-```
+Run commands from the repository root; all input and output paths are relative to it.
 
 ## Subcorpus selection
 
