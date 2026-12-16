@@ -1,14 +1,14 @@
 ﻿
-Â¡Hola! Â¿CÃ³mo te llamas? 
+¡Hola! ¿Cómo te llamas? 
 
 Laila. 
 
-Â¿Y de dÃ³nde eres? 
+¿Y de dónde eres? 
 
 Soy de Colombia. 
 
-Â¿DÃ³nde vives? 
+¿Dónde vives? 
 
-Vivo en BogotÃ¡ Â¿Y tÃº? 
+Vivo en Bogotá ¿Y tú? 
 
-Yo soy Ayaz. Soy alemÃ¡n y vivo en BerlÃ­n.
+Yo soy Ayaz. Soy alemán y vivo en Berlín.

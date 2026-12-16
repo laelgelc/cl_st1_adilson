@@ -1,0 +1,22 @@
+﻿
+Buenas tardes, ¿tienen mesa reservada? 
+
+Sí, tenemos una mesa reservada a nombre de Lola López. 
+
+Sí, es ésta. 
+
+Tenemos carta o menú. 
+
+Preferimos el menú. 
+
+¿Qué tienen de menú del día? 
+
+De primero: sopa de fideos, judías verdes o gazpacho. De segundo: filete a la plancha o merluza en salsa. 
+
+¿Qué es el gazpacho? 
+
+Es una sopa fría típica de Andalucía. 
+
+De segundo, ¿qué nos recomienda? 
+
+La merluza está hoy muy buena, es fresca.

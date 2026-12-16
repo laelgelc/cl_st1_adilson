@@ -1,10 +1,10 @@
 ﻿
-SÃ­? Â¿Digame? 
+Sí? ¿Digame? 
 
-Buenas tardes. Â¿EstÃ¡ Susana? 
+Buenas tardes. ¿Está Susana? 
 
-Â¿Susana? No. AquÃ­ no vive ninguna Susana. 
+¿Susana? No. Aquí no vive ninguna Susana. 
 
-Â¿No? Entonces, perdÃ³neme. 
+¿No? Entonces, perdóneme. 
 
 No, no. Por nada.

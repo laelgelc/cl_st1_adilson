@@ -1,17 +1,17 @@
 ﻿
-Hola, querrÃ­a unos pantalones vaqueros. 
+Hola, querría unos pantalones vaqueros. 
 
-Â¿De quÃ© talla? 
+¿De qué talla? 
 
 De la 38, por favor. 
 
-AquÃ­ tienes. 
+Aquí tienes. 
 
-Â¿CuÃ¡nto valen? 
+¿Cuánto valen? 
 
-Pues... estos cuestan 35â‚¬. 
+Pues... estos cuestan 35€. 
 
-Â¡Uf!, son un poco caros. Â¿Tiene otros mÃ¡s baratos? 
+¡Uf!, son un poco caros. ¿Tiene otros más baratos? 
 
 En este momento, no. 
 
@@ -19,6 +19,6 @@ Bueno, me los llevo. Tenga.
 
 Gracias. 
 
-AdiÃ³s. 
+Adiós. 
 
-AdiÃ³s, buenos dÃ­as.
+Adiós, buenos días.

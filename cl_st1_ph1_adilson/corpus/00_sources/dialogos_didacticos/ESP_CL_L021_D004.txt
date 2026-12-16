@@ -1,12 +1,12 @@
 ﻿
-Â¿Algo mÃ¡s? 
+¿Algo más? 
 
-Yo necesito: un paquete de algodÃ³n, una caja de aspirinas y un envase de esparadrapo. 
+Yo necesito: un paquete de algodón, una caja de aspirinas y un envase de esparadrapo. 
 
-SÃ­, aquÃ­ tienes: un paquete de algodÃ³n, una caja de aspirinas y un envase de esparadrapo. 
+Sí, aquí tienes: un paquete de algodón, una caja de aspirinas y un envase de esparadrapo. 
 
-Â¿CuÃ¡nto es, por favor? 
+¿Cuánto es, por favor? 
 
-Â¿Lo cobro todo junto? 
+¿Lo cobro todo junto? 
 
 No, cada uno paga su cuenta.

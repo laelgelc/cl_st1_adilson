@@ -1,14 +1,14 @@
 ﻿
-Â¡Hola! Â¿QuÃ© deseaba? 
+¡Hola! ¿Qué deseaba? 
 
-QuerÃ­a una docena de huevos. 
+Quería una docena de huevos. 
 
-Â¿Algo mÃ¡s? 
+¿Algo más? 
 
-SÃ­, una botella de leche. 
+Sí, una botella de leche. 
 
-AquÃ­ tiene. Â¿Algo mÃ¡s? 
+Aquí tiene. ¿Algo más? 
 
-No, nada mÃ¡s. Â¿CuÃ¡nto es todo? 
+No, nada más. ¿Cuánto es todo? 
 
 Son... 3,5 euros.

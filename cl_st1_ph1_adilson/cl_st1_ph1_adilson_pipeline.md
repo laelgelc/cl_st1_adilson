@@ -18,4 +18,14 @@ The output directory must be inside the repository, outside the source tree, and
 
 `flagged.tsv` and `flagged.xlsx` contain the same flagged records in tabular form. Lists and objects are JSON-encoded in cells; missing or null values are blank. The TSV is UTF-8 and uses standard quoted fields for tabs and newlines.
 
+### Encoding repair proposals
+
+```shell
+python cl_st1_ph1_adilson/repair_unusual_characters.py
+```
+
+The script reads the flagged inventory and checks each source checksum before creating `encoding_repairs/`. It strictly reverses Latin-1 or Windows-1252 misdecoding per file, preserving the original BOM. It stops before creating output if a file has changed, cannot be reversed, or produces conflicting results. Choose a new `--output` directory for another run; existing output is never overwritten.
+
+`copies/` contains 416 proposed repairs, `repairs.jsonl` records paths, methods, checksums and pending review status, and `changes.diff` shows the text changes. The originals and existing inventory remain unchanged. Strict reversibility is not proof of correct wording: review the changes against authoritative sources where possible, record decisions separately, and rerun validation and duplicate detection on the reviewed corpus before deciding eligibility. Other mojibake may exist outside the flagged set.
+
 
