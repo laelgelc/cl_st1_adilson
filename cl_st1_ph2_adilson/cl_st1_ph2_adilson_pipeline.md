@@ -96,27 +96,39 @@ The tagging wrapper creates a unique manifest for the current run and requires a
 
 ## 3. Compute the Normed Document Feature Matrix
 
-This phase uses one corpus, not the previous study's score-based subcorpora. From the phase directory:
+From the phase directory, compute one matrix for each tagged subcorpus:
 
 ```shell
-python compute_dfm_normalizado.py \
-  --input-dir corpus/03_composicoes_anotadas_gpt \
-  --output-dir sas/composicoes_admissao_gpt_normalizado.tsv \
-  --tagset gelc_llm_taggers/tagset_ptbr.md \
+python compute_dfm_normalised.py \
+  --input-dir corpus/03_dialogues_tagged_gpt/didactic_1 \
+  --output-dir sas/didactic_1_counts.tsv \
+  --tagset gelc_llm_taggers/tagset_es.md \
+  --extensions .txt
+
+python compute_dfm_normalised.py \
+  --input-dir corpus/03_dialogues_tagged_gpt/didactic_2 \
+  --output-dir sas/didactic_2_counts.tsv \
+  --tagset gelc_llm_taggers/tagset_es.md \
+  --extensions .txt
+
+python compute_dfm_normalised.py \
+  --input-dir corpus/03_dialogues_tagged_gpt/spontaneous \
+  --output-dir sas/spontaneous.tsv \
+  --tagset gelc_llm_taggers/tagset_es.md \
   --extensions .txt
 ```
 
-`--output-dir` specifies a TSV **file**, which is overwritten if it exists. Add `--raw-count` and choose a different output filename for raw counts. The matrix has one row per file, `filename`, `wcount` and one column per tagset code, without a subcorpus column. Frequencies are tag occurrences per 1,000 numeric annotation groups; `wcount` is the number of such groups, not a whitespace word count. Repeated tags count repeatedly, and summary codes are counted only when explicitly annotated. Empty braces and `{FO:...}` notes are ignored. Unknown numeric codes are reported and omitted from feature columns, but their groups still count in `wcount`; zero denominators produce zeros with a warning. Comments are not parsed separately: ordinary prose does not count as a feature, but numeric brace groups in commentary would count. Other nonnumeric or malformed groups are ignored.
+`--output-dir` specifies a TSV **file**, which is overwritten if it exists. Add `--raw-count` and choose a different output filename for raw counts. Each matrix has one row per input file, with `filename`, `subcorpus`, `wcount`, and one feature column per tagset code; the subcorpus value is the input directory name. Frequencies are tag occurrences per 1,000 numeric annotation groups; `wcount` is the number of such groups, not a whitespace word count. Repeated tags count repeatedly, and summary codes are counted only when explicitly annotated. Empty braces and `{FO:...}` notes are ignored. Unknown numeric codes are reported and omitted from feature columns, but their groups still count in `wcount`; zero denominators produce zeros with a warning. Comments are not parsed separately: ordinary prose does not count as a feature, but numeric brace groups in commentary would count. Other nonnumeric or malformed groups are ignored.
 
-The current run produced 3,806 rows and 253 feature columns, with no zero denominators. It reported unknown codes `45.1` and `1067` once each; review the original annotations and resolve these before relying on the matrix. Successful counting does not establish linguistic accuracy or text preservation. Check annotation quality, commentary and malformed groups, and validate SAS compatibility before analysis. Recursive input uses basenames as identifiers; avoid duplicate basenames.
+The tagged corpus has three subcorpora with 1,953 files each. Successful counting does not establish linguistic accuracy or text preservation. Check annotation quality, commentary and malformed groups, and validate compatibility with downstream analyses before relying on the matrices.
 
 ## 4. Run SAS
 
-Run `sas/cl_st2_ph1_ednalvo.sas` in SAS OnDemand for Academics after confirming permission to upload the data. Check `sasusername`, `whereisit` and `myfolder` in its setup section. The input filename is specified in the `%import_dfm` call; upload `sas/composicoes_admissao_gpt_normalizado.tsv` into the project directory (`&whereisit/&myfolder`). The ZIP block uses a literal path in `addcntzip`: check it for your SAS account and keep it outside the project directory. Create both directories in the SAS workspace before running.
+**The inherited SAS program is not compatible with the three matrices above as currently written.** Its import and downstream code expect the previous single TSV without a `subcorpus` column. Do not upload one of these matrices and run the program unchanged; adapt `%import_dfm`, account for the added column, and decide how the separate subcorpora should be analysed first. Confirm permission to upload the data before using SAS OnDemand for Academics.
 
 **The inherited ZIP block deletes top-level PNG, HTML, TSV and CSV files in the project directory after attempting to archive them**, including the input TSV; it does not delete the SAS script. The cleanup does not verify that archiving succeeded, so keep a separate copy of the input and download and inspect the ZIP and SAS log. Existing outputs from the previous project are not phase results.
 
-The adapted script expects `filename`, `wcount` and 253 feature columns, without `subcorpus`. Confirm in SAS that 3,806 records and unique, full 72-character filenames were imported and that the matrix values align with the headers. Check the log, factorability, retained variables, loadings, correlations, scores and plots before interpretation. The script retains the outlier bypass and hard-coded nine-factor selection; extraction is currently set to nine to match it, not because nine has been validated as optimal. Changing the factor count requires revising the selection logic. Review unknown tags, annotation quality and the scoring method before relying on results.
+The inherited script's old input schema was `filename`, `wcount` and 253 feature columns, without `subcorpus`; those expectations and its prior 3,806-record validation do not apply to the new outputs. After adapting it, confirm that records and columns import as intended and align with the TSV headers. Check the log, factorability, retained variables, loadings, correlations, scores and plots before interpretation. The script retains the outlier bypass and hard-coded nine-factor selection; extraction is currently set to nine to match it, not because nine has been validated as optimal. Changing the factor count requires revising the selection logic. Review unknown tags, annotation quality and the scoring method before relying on results.
 
 Boxplots summarise factor-score distributions across the corpus; they are descriptive and not a substitute for group tests. SAS execution and the resulting model remain unverified.
 

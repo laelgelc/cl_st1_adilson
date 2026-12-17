@@ -15,7 +15,7 @@ The programme reads:
 
 It writes a TSV matrix with:
 
-    filename    wcount    v001    v002    v007_1    ...    v919
+    filename    subcorpus    wcount    v001    v002    v007_1    ...    v919
 
 The wcount column counts purely numerical brace groups, including groups with
 unknown tags. It is the denominator for normalised frequencies, not necessarily
@@ -261,14 +261,27 @@ def format_number(value: float) -> str:
 
 def build_row(
     file_path: Path,
+    input_dir: Path,
     tags: list[str],
     counts: Counter[str],
     annotated_token_count: int,
     raw_count: bool,
+    recursive: bool,
 ) -> dict[str, str]:
     """Build one DFM output row."""
+    input_dir_name = input_dir.name or input_dir.resolve().name
+    if recursive:
+        relative_parent = file_path.parent.relative_to(input_dir)
+        if str(relative_parent) == ".":
+            subcorpus = input_dir_name
+        else:
+            subcorpus = str(relative_parent).replace("\\", "/")
+    else:
+        subcorpus = input_dir_name
+
     row: dict[str, str] = {
         "filename": file_path.name,
+        "subcorpus": subcorpus,
         "wcount": str(annotated_token_count),
     }
 
@@ -330,7 +343,7 @@ def main() -> int:
             )
 
         variable_names = [tag_to_variable(tag) for tag in tags]
-        fieldnames = ["filename", "wcount", *variable_names]
+        fieldnames = ["filename", "subcorpus", "wcount", *variable_names]
 
         rows: list[dict[str, str]] = []
         all_unknown_counts: Counter[str] = Counter()
@@ -355,10 +368,12 @@ def main() -> int:
             rows.append(
                 build_row(
                     file_path=file_path,
+                    input_dir=input_dir,
                     tags=tags,
                     counts=counts,
                     annotated_token_count=annotated_token_count,
                     raw_count=raw_count,
+                    recursive=recursive,
                 )
             )
 
@@ -369,6 +384,7 @@ def main() -> int:
         print(f"Mode: {mode}")
         print(f"Input files processed: {len(input_files)}")
         print(f"Variables from tagset: {len(tags)}")
+        print(f"Subcorpus: {input_dir.name or input_dir.resolve().name}")
 
         if files_with_zero_tokens:
             print(
