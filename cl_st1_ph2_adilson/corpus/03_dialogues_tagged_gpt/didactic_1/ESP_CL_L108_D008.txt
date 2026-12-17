@@ -1,0 +1,12 @@
+Secretaria: ¡Buenas {903, 30, 33, 119} tardes {902, 21, 165}!  
+Estudiante: ¡Buenas {903, 30, 33, 119} tardes {902, 21, 165}, señorita {902, 21, 23, 911, 100}!  
+Secretaria: ¿Cuál {901, 18, 171} es {904, 40, 49, 141} su {6} nombre {902, 21, 117}?  
+Estudiante: Mi {6} nombre {902, 21, 117} es {904, 40, 49, 141} Leslie {902, 20} Adams {902, 20}.  
+Secretaria: ¿De {906, 73, 156} dónde {905, 65, 171} es {904, 40, 49, 141} usted {901, 10, 110, 112}?  
+Estudiante: Soy {904, 40, 49, 141, 919, 166} de {906, 73, 156} Canadá {902, 20, 115}.  
+Secretaria: ¿Cuál {901, 18, 171} es {904, 40, 49, 141} su {6} estado {902, 21, 22, 117} civil {903, 32, 120, 123}?  
+Estudiante: Soy {904, 40, 49, 141, 919, 166} soltera {903, 31}.  
+Secretaria: Es {904, 40, 49, 141, 919, 166} todo {901, 16, 109}, muchas {7, 109} gracias {902, 21, 22, 165}.  
+Estudiante: De {906, 73, 156} nada {901, 16, 165}.  
+Secretaria: ¡Hasta {906, 73, 156} mañanal {905, 64, 165, 910, 98}  
+Estudiante: ¡Hasta {906, 73, 156} luego {905, 64, 165, 910, 98}!

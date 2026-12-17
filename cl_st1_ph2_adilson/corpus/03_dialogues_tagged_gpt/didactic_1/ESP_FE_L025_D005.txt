@@ -1,0 +1,31 @@
+Las etiquetas de las construcciones se colocan en la palabra que las introduce o en su núcleo. Los nombres propios compuestos y las locuciones se etiquetan como una unidad. Los rótulos de hablante se conservan sin etiquetar.
+
+Agente de Viajes: ¡Buenas {30, 33, 119, 903, 165} tardes {21, 22, 902}! ¿En {73, 156, 906} qué {18, 901, 171} puedo {48, 49, 132, 141, 166, 904, 916, 919} ayudarle {38, 45, 126, 138, 11, 901, 87, 196, 207, 904, 914, 918}?
+
+Turista: Me {12, 206, 901} puede {48, 49, 132, 141, 166, 904, 916, 919} dar {38, 124, 138, 87, 196, 904, 914, 918} algunas {7, 109} informaciones {21, 22, 29, 902} sobre {73, 156, 906} los {1, 900} vuelos {21, 902} de {73, 156, 906} São Paulo {20, 115, 902} a {73, 156, 906} Manaus {20, 115, 902}.
+
+Agente de Viajes: Un {2, 900, 165} momento {21, 22, 902}, por favor {155, 223, 905, 910}. ¿Cuánto {9, 171} tiempo {21, 22, 902} se {91, 206, 901} va {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} quedar {38, 138, 904, 918} allá {65, 905}?
+
+Turista: Dos {8.1, 92, 165, 167} semanas {21, 22, 902}.
+
+Agente de Viajes:  
+¿Viaje {21, 902, 92, 165, 167, 172} redondo {30, 120, 123, 903}?
+
+Turista: Sí {68, 92, 165, 167, 905}, por favor {155, 223, 905, 910}.
+
+Agente de Viajes: Hay {46, 49, 90, 141, 904} vuelos {21, 902} todos {7, 109} los {1, 900} jueves {21, 22, 902} a {73, 156, 906} las {1, 900} 6:00 {8.1}.
+
+Turista: ¡Perfecto {31, 33, 903, 92, 96, 165, 167, 910}! ¿Cuánto {9, 171} tiempo {21, 22, 902} dura {38, 49, 141, 904} el {1, 900} vuelo {21, 117, 902}?
+
+Agente de Viajes: Tres {8.1, 92, 165, 167} horas {21, 22, 902} y {75, 161, 907} media {8.4, 167}.
+
+Turista: ¿Es {40, 49, 141, 166, 172, 904, 919} un {2, 900} vuelo {21, 902} con {73, 156, 906} escalas {21, 902}?
+
+Agente de Viajes:  
+No {69, 92, 148, 165, 167, 905}. Es {40, 49, 141, 166, 904, 919} un {2, 900} vuelo {21, 902} directo {30, 120, 123, 903}.
+
+Turista: ¿Puedo {48, 49, 132, 141, 166, 172, 904, 916, 919} reservarlo {38, 124, 138, 11, 901, 87, 196, 207, 904, 914, 918} ahorita {64, 905}?
+
+Agente de Viajes: Sí {68, 92, 165, 167, 905}, ¿para {73, 156, 906, 165, 167, 171} cuántas {9} personas {21, 23, 114, 902}?
+
+Turista: Dos {8.1, 92, 165, 167} adultos {21, 23, 114, 902}.

@@ -1,0 +1,9 @@
+Jorge {20, 902}: ¡Qué {9, 165} calor {21, 902}! ¿Por {73, 156, 906} qué {18, 155, 171, 901, 905} no {69, 148, 905} vamos {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} tomar {38, 124, 138, 904, 918} un {2, 900} helado {21, 114, 902}, Mónica {20, 100, 902, 911}?
+
+Mónica {20, 902}: ¿Helado {21, 92, 114, 165, 167, 172, 902}? Ni {149, 155, 165, 905} hablar {38, 41, 128, 138, 904, 918}. Cada {109} vez {21, 902} que {81, 907} tomo {38, 49, 124, 141, 166, 904, 919} algo {16, 901} frío {30, 120, 123, 903} me {12, 206, 901} duelen {38, 49, 141, 904} mucho {67, 905} las {1, 900} muelas {21, 114, 117, 902}.
+
+Jorge {20, 902}: Tienes {48, 49, 133, 141, 166, 904, 916, 919} que ir {38, 44, 87, 138, 196, 904, 914, 918} al {4, 906} dentista {21, 23, 902} y {75, 161, 907} ver {38, 43, 87, 138, 196, 904, 914, 918} qué {18, 86, 901} es {40, 49, 141, 166, 904, 919}.
+
+Mónica {20, 902}: Di {99, 223, 910, 911}, tengo {38, 49, 141, 166, 904, 919} turno {21, 902} el {1, 900} jueves {21, 902}
+
+*Nota:* En «Tienes que ir», **que** forma parte de la perífrasis de obligación y no introduce una completiva. Se conserva «Di» tal como aparece en el original y se interpreta como partícula conversacional.

@@ -1,0 +1,9 @@
+A: y {75, 907} ¿cómo {66, 171, 905} está {40, 49, 141, 904} todo {16, 109, 901} por {73, 156, 906} allá {65, 905}, bien {66, 92, 107, 165, 167, 905, 911}?  
+B: bien {66, 92, 165, 167, 905}, estamos {40, 49, 141, 166, 904, 919} bien {66, 905}  
+A: ¿cómo {66, 171, 905} le {12, 206, 901} va {38, 49, 141, 904} Fernando {20, 100, 902, 911} en {73, 156, 906} el {1, 900} trabajo {21, 115, 902}, bien {66, 92, 107, 165, 167, 905, 911}?  
+B: ay {99, 911} posible {31, 903} tenemos {38, 49, 141, 166, 904, 919} un {2, 900} préstamo {21, 902}  
+A: ajam {96, 99, 910, 911} pues {95, 160, 223, 907, 910} muchos {7, 109} gastos {21, 902, 92, 165, 167}  
+B: pues {93, 223, 910} --- no {69, 148, 905} tenemos {38, 49, 141, 166, 904, 919} ni {75, 149, 161, 907} para {73, 156, 906} muchos {7, 109} gastos {21, 902} ni {75, 149, 161, 907} para {73, 156, 906} poquito {16, 109, 219, 901, 912} como {}  
+A: ujum {96, 99, 910, 911}
+
+Las llaves vacías indican que el turno se interrumpe tras «como» y no hay contexto suficiente para determinar su función.

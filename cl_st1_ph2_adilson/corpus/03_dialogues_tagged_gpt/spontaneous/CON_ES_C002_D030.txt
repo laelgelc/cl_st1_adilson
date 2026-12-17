@@ -1,0 +1,16 @@
+Las etiquetas de construcciones y locuciones se colocan en su primer elemento o en el nexo que las introduce. Se conservan las marcas de transcripción; las de ruido y habla de fondo quedan sin etiqueta porque el repertorio no tiene una categoría específica para ellas.
+
+```text
+A: cómo {18, 171, 901} se {91, 206, 901} va {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} morir {38, 138, 904, 918} .
+A: ah {99, 911} ?
+B: ahora {64, 905} si {79, 907} vienes {38, 44, 49, 141, 166, 904, 919} este {5} año {21, 902} siquiera {71, 905} , pues {101, 165, 167, 223, 910, 911} .
+A: vamos {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} tratar {38, 138, 904, 918} , papito {21, 23, 100, 219, 902, 911, 912} , pero {77, 162, 907} es {40, 49, 141, 211, 904} que {85, 159, 189, 907, 913} no {69, 148, 905} he {39, 50, 141, 166, 904, 919} podido {48, 50, 135, 140, 904, 916, 918} juntar {38, 87, 124, 138, 196, 904, 914, 918} la {1, 900} plata {21, 114, 902} que {17, 84, 174, 901, 909} necesito {38, 49, 134, 141, 166, 904, 916, 919} para {73, 156, 906} poder {48, 87, 135, 138, 203, 904, 914, 916, 918} hacer {38, 87, 124, 138, 196, 904, 914, 918} eso {15, 19, 901} , pues {101, 223, 910, 911} .
+A: eso {15, 19, 901} es {40, 49, 141, 904} caro {31, 33, 903}, papá {21, 23, 100, 902, 911} .
+B: &=noise total {95, 160, 907, 910} con {73, 156, 906} mil {8.1} dólares {21, 902} tienes {38, 49, 141, 166, 904, 919} el {1, 900} pasaje {21, 902}, ida {21, 902} y {75, 161, 907} vuelta {21, 902} .
+A: claro {68, 92, 96, 165, 167, 905, 910}, pues {101, 223, 910, 911}, y {75, 907} +...
+B: te {12, 206, 208, 901} los {11, 206, 901} presto {38, 49, 124, 141, 904}, yo {10, 110, 111, 170, 901, 919}.
+A: &=laughter {105, 911}.
+B: &=noise &=background:speech .
+A: &=laugh {105, 911} tú {10, 110, 112, 901} me {12, 206, 208, 901} los {11, 206, 901} prestas {38, 49, 124, 141, 904}.
+B: &=noise.
+```

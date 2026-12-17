@@ -1,0 +1,21 @@
+Las etiquetas de construcción se colocan en la palabra que introduce la estructura o en su núcleo. Se conservan los fragmentos, los signos de transcripción y las grafías del original. Los nombres al inicio de turno se dejan sin etiquetar porque identifican al hablante.
+
+Mariela: ¿este {5, 92, 165, 172} verano {902, 21} en {906, 73, 156} Londres {902, 20, 115}?
+
+Paula: Me {901, 12, 206} encantaría {904, 38, 55, 141, 127, 166, 919}, pero {907, 77, 162}... ¿no {905, 69, 148, 172} es {904, 40, 49, 141, 166, 919} muy {905, 72, 917} caro {903, 31, 33}?
+
+Mariela: Si {907, 79} dependemos {904, 38, 49, 141, 166, 919} siempre {905, 64} del {906, 4} dinero {902, 21}, nunca {905, 69, 149} viajaremos {904, 38, 44, 54, 141, 166, 919} ? ?? haremos {904, 38, 54, 124, 141, 166, 919} nada {901, 16}  
+Greenwich {902, 20, 115}, Londres {902, 20, 115}.
+
+Paula: Es {904, 40, 49, 141, 166, 919} verdad {902, 21, 22}... pero {907, 77, 162} de {906, 73, 156, 905, 155} cualquier {7, 109} forma {902, 21}, si {907, 79} queremos {904, 38, 49, 127, 130, 141, 166, 919} viajar {904, 38, 44, 87, 138, 193, 914, 918} algo {901, 16, 109} de {906, 73, 156} plata {902, 21}. necesitamos {904, 38, 49, 134, 141, 166, 916, 919}  
+en {906, 73, 156} las {900, 1} vacaciones {902, 21} de {906, 73, 156} invierno {902, 21} en {906, 73, 156} alguna {7, 109} estación {902, 21, 114, 115} de {906, 73, 156}
+
+Mariela: Tengo {904, 38, 49, 141, 166, 919} un {900, 2} buen {903, 30, 33, 119} plan {902, 21, 22, 26}. Si {907, 79} trabajamos {904, 38, 49, 124, 141, 166, 919} en {906, 73, 156} las {900, 1} vacaciones {902, 21} de {906, 73, 156} invierno {902, 21} en {906, 73, 156} alguna {7, 109} estación {902, 21, 114, 115} de {906, 73, 156} esquí {902, 21}, vendemos {904, 38, 49, 124, 141, 166, 919} tortas {902, 21, 114} en {906, 73, 156} la {900, 1} facultad {902, 21, 115, 116} y {907, 75, 162} juntamos {904, 38, 49, 124, 141, 166, 919} nuestros {6} ahorros {902, 21} , seguramente {905, 70, 150, 917} conseguiremos {904, 38, 54, 141, 166, 919} la {900, 1} plata {902, 21} necesaria {903, 30, 120}.
+
+Paula: Bueno {910, 93, 223}, también {905, 68} puedo {904, 48, 49, 132, 141, 166, 916, 919} pedirle {904, 38, 41, 87, 129, 138, 196, 901, 12, 207, 914, 918} algo {901, 16} a {906, 73, 156} mi {6} abuela {902, 21, 23}. Ella {901, 10, 110, 113} siempre {905, 64} dice {904, 38, 41, 49, 128, 141} que {907, 85, 159, 178, 189, 913} si {907, 79} voy {904, 38, 44, 49, 141, 166, 919} una {900, 2} buena {903, 30, 33, 119} alumna {902, 21, 23} me {901, 11, 206} ayudará {904, 38, 45, 54, 126, 141, 166, 919} y {907, 75, 162} hasta {906, 73, 156} ahora {905, 64} lo {901, 19, 206} he {904, 39, 50, 141, 166, 919} sido {904, 40, 50, 140, 918}.
+
+Mariela: Yo {901, 10, 110, 111} le {901, 12, 206} pediré {904, 38, 41, 54, 129, 141} a {906, 73, 156} mi {6} papá {902, 21, 23}, que {901, 17, 84, 173, 909} siempre {905, 64} dice {904, 38, 41, 49, 128, 141} que {907, 85, 159, 178, 189, 913} viajar {904, 38, 44, 87, 138, 914, 918} es {904, 40, 49, 141} la {900, 1} mejor {903, 30, 33, 119, 121} forma {902, 21} de {906, 73, 156} adquirir {904, 38, 87, 138, 202, 203, 914, 918} conocimiento {902, 21, 22, 26}.
+
+Paula: Bueno {910, 93, 223}, ¡bárbaro {903, 33, 92, 165, 214, 912}! ¿Y {907, 75, 172} si {907, 79, 211} aprovechamos {904, 38, 49, 124, 141, 166, 919} damos {904, 38, 49, 103, 124, 141, 166, 911, 919} y {907, 75, 162} damos {904, 38, 49, 103, 124, 141, 166, 911, 919} una {900, 2} vueltita {902, 21, 219, 912} por {906, 73, 156} Paris {902, 20, 115}?
+
+Mariela: Paula {902, 20, 100, 911}, ¡así {905, 66} nunca {905, 69, 149} nos {901, 12, 206} alcanzará {904, 38, 54, 141} la {900, 1} plata {902, 21, 117} para {906, 73, 156} estudiar {904, 38, 87, 124, 138, 203, 914, 918}!

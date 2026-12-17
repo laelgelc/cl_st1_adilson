@@ -1,0 +1,9 @@
+Las etiquetas de construcciones de varias palabras se colocan al final del segmento. Los nombres que identifican los turnos se mantienen sin etiquetar.
+
+Concha: ¿Diga {904, 38, 41, 56.1, 166, 172, 919}?  
+Luis: ¡Hola {99, 911}, soy {904, 40, 49, 141, 166, 919} Luis {902, 20}!  
+Concha: ¡Hola {99, 911}, Luis {902, 20, 100, 911}! ¿Cómo {171} estás {904, 40, 49, 141, 166, 919}?  
+Luis: Muy {905, 72, 917} bien {905, 66, 92, 165, 167}. Hoy {905, 64} tengo {904, 38, 49, 141, 166, 919} la {900, 1} tarde {902, 21} libre {903, 31}. ¿Quieres {904, 38, 49, 127, 130, 141, 166, 172, 919} venir {904, 38, 44, 138, 918} conmigo {901, 10} al {906, 4} cine {902, 21, 114, 115, 87, 193, 914}?  
+Concha: Estupendo {903, 33, 92, 96, 165, 910}. Yo {901, 10, 110, 111} también {905, 68, 71} tengo {904, 38, 49, 141} la {900, 1} tarde {902, 21} libre {903, 31}.  
+Luis: ¿Nos {901, 11, 13, 206} vemos {904, 38, 43, 49, 141, 166, 172, 919} a {906, 73, 156} las {900, 1} cinco {8.1, 167}? En {906, 73, 156} el {900, 1} cine {902, 21, 114, 115} Rex {902, 20, 92, 165, 167}.  
+Concha: De {906, 73, 156} acuerdo {96, 910}. Hasta {906, 73, 156} pronto {905, 64, 98, 910}.

@@ -1,0 +1,11 @@
+¿Sí {68, 92, 165, 223, 905, 910}?
+
+Por {73, 156, 906} favor {21, 22, 155, 902, 905}, ¿es {40, 49, 141, 166, 172, 904, 919} el {1, 900} 9113-2901 {8.1}?
+
+No {69, 92, 148, 165, 167, 905}, señor {21, 23, 100, 902, 911}. Se {13, 91, 206, 901} ha {39, 904} equivocado {38, 50, 140, 141, 904, 918} usted {10, 110, 112, 901}.
+
+¡Ah {99, 911}! Lo {11, 19, 206, 901} siento {38, 49, 127, 141, 166, 904, 919}.
+
+Por {73, 156, 906} nada {16, 92, 165, 901}.
+
+*Se corrigieron los errores de codificación y se restituyó la tilde del «sí» inicial. Las etiquetas de «por favor» como locución y de «ha equivocado» como forma compuesta se consignan en el último componente. En «se ha equivocado», «se» forma parte del verbo pronominal, sin sentido reflexivo literal.*

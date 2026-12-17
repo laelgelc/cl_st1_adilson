@@ -1,0 +1,21 @@
+Cesar {20, 902}: Francisco {20, 100, 902, 911}, ¿Fuiste {44, 51, 141, 166, 172, 904, 919} alguna {7, 109} vez {21, 902} a {73, 156, 906} la {1, 900} Patagonia {20, 115, 902}?
+
+Francisco {20, 902}: Sí {68, 92, 165, 167, 905}, he {39, 50, 141, 166, 904, 919} estado {40, 140, 904, 918} allí {65, 905} el {1, 900} año {21, 902} pasado {30, 35, 120, 123, 903}.
+
+Cesar {20, 902}: Este {5} año {21, 902} salgo {38, 44, 49, 141, 166, 904, 919} de {73, 156, 906} vacaciones {21, 902} y {75, 162, 907} me {12, 206, 901} gustaría {38, 55, 127, 130, 141, 904} saber {42, 87, 127, 138, 193, 904, 914, 918} las {1, 900} principales {30, 119, 903} ciudades {21, 115, 902}.
+
+Francisco {20, 902}: Bueno {93, 223, 910}, es {40, 49, 141, 166, 904, 919} un {2, 900} viaje {21, 902} fantástico {30, 33, 120, 903} pero {77, 162, 907} necesitas {38, 49, 134, 141, 166, 904, 916, 919} por {73, 156, 906} lo {3} menos {155, 905} una {2, 900} semana {21, 902}.
+
+Cesar {20, 902}: Tengo {38, 49, 141, 166, 904, 919} un {2, 900} mes {21, 902} de {73, 156, 906} vacaciones {21, 902}.
+
+Francisco {20, 902}: Las {1, 900} principales {30, 119, 903} ciudades {21, 115, 117, 902} son {40, 49, 141, 904} Neuquén {20, 115, 902} en {73, 156, 906} la {1, 900} región {21, 115, 902} precordillerana {32, 120, 122, 123, 903} y {75, 161, 907} Comodoro {20, 115, 902} Rivadavia {20, 115, 902} sobre {73, 156, 906} el {1, 900} mar {21, 114, 902}.
+
+Cesar {20, 902}: Y {75, 907} de {73, 156, 168, 170, 906, 919} la {1, 900} parte {21, 902} chilena {32, 37, 120, 123, 903}, ¿sabes {42, 49, 127, 141, 166, 172, 904, 919} algo {16, 901}?
+
+Francisco {20, 902}: Un {2, 900} amigo {21, 23, 117, 902} mío {14, 901} fue {44, 51, 141, 904} a {73, 156, 906} la {1, 900} región {21, 115, 902} de {73, 156, 906} los {1, 900} lagos {21, 114, 115, 902} que {17, 84, 173, 901, 909} es {40, 49, 141, 904} igualmente {154, 905} bellísima {31, 33, 121, 903}
+
+Cesar {20, 902}: Voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} buscar {38, 124, 138, 904, 918} más {109} informaciones {21, 22, 902} en {73, 156, 906} Internet {20, 28, 902}.
+
+Francisco {20, 902}: ¡Qué {907} tengas {38, 57, 166, 904, 919} un {2, 900} buen {30, 33, 119, 903} viaje {21, 902}!
+
+Nota: Se conserva la grafía original «Qué» en la última intervención; su función es la del *que* optativo, no la de un interrogativo o exclamativo tónico. Las etiquetas de la locución «por lo menos» se colocan al final de la expresión.

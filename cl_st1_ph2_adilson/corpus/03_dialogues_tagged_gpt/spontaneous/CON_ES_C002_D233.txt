@@ -1,0 +1,12 @@
+A: pero {77, 907} , está {40, 49, 141, 166, 904, 919} bien {66, 905} , porque {78, 907} donde {65, 84, 905, 909} estamos {40, 49, 141, 166, 904, 919} ahora {64, 905} , una {2, 900} habitación {21, 92, 114, 115, 165, 902} .  
+A: me {12, 206, 901} cuesta {38, 49, 141, 166, 904, 919} ese {5} dinero {21, 902} , un {2, 900} poco {67, 152, 155, 905, 917} más {154, 905} .  
+A: y {75, 103, 162, 907, 911} y {75, 103, 162, 907, 911} comparto {38, 49, 124, 141, 166, 904, 919} el {1, 900} baño {21, 114, 115, 902} y {75, 161, 907} la {1, 900} cocina {21, 114, 115, 902} con {73, 156, 906} nueve {8.1} personas {21, 23, 902} más {154, 905} .  
+B: codo {21, 114, 902} , eso {15, 19, 901} es {40, 49, 141, 904} un {2, 900} rollo {21, 902} , eso {15, 19, 901} es {40, 49, 141, 904} una {2, 900} porquería {21, 902} , además {71, 905} , hijo {21, 23, 100, 902, 911} .  
+A: entiendes {38, 42, 49, 127, 141, 166, 904, 919} .  
+B: xxx .  
+A: así {66, 905} comparto {38, 49, 124, 141, 166, 904, 919} con {73, 103, 156, 906, 911} con {73, 103, 156, 906, 911} una {8.1} persona {21, 23, 902} sólo {71, 905} .  
+B: claro {68, 96, 905, 910} , hombre {99, 223, 910, 911} , es {40, 49, 103, 141, 904, 911} , es {40, 49, 103, 141, 904, 911} , es {40, 49, 103, 141, 166, 904, 911, 919} preferible {31, 33, 903} aunque {80, 907} tengas {48, 57, 133, 166, 904, 916, 919} que pagar {38, 87, 124, 138, 196, 904, 914, 918} más {154, 905} .  
+A: no {69, 92, 148, 165, 167, 905} , es {40, 49, 103, 141, 904, 911} , es {40, 49, 103, 141, 904, 911} , después {64, 905} , otra {7} posib- {21, 22, 902} pero {77, 907} eso {15, 19, 901} es {40, 49, 141, 904} en {73, 156, 906} una {2, 900} residencia {21, 114, 115, 902} de {73, 156, 906} estudiantes {21, 23, 902} .  
+B: mmm {99, 102, 911} .
+
+*Se conserva la transcripción: «xxx» queda sin etiqueta; «codo» se etiqueta según su forma escrita y la etiqueta de «posib-» es provisional. En «tengas que pagar», la etiqueta modal se ancla en «tengas»; «que» forma parte de la perífrasis y no es una conjunción completiva.*

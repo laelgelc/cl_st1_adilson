@@ -1,0 +1,53 @@
+Las etiquetas de locuciones se colocan al final de la expresión; las de construcciones sintácticas, en su nexo o núcleo. Se conservan los rótulos de hablante y el fragmento repetido tal como aparecen en el original.
+
+¡Ring {99, 103, 911}, ring {99, 103, 911}!
+
+CONTESTADOR: Almacenes {20, 902} Aidetodo {20, 902}, buenos {30, 33, 119, 903} días {21, 165, 902}. Todas {7, 109} nuestras {6} líneas {21, 28, 117, 902} están {40, 49, 141, 904} ocupadas {31, 140, 903, 918}. Le {11, 206, 901} atenderemos {38, 54, 124, 141, 166, 904, 919} en {73, 156, 906} breves {30, 35, 119, 123, 903} momentos {21, 902}. Espere {38, 56.1, 166, 904, 919}, por favor {155, 905}.
+
+TELEFONISTA: Almacenes {20, 902} Aidetodo {20, 902}, buenos {30, 33, 119, 903} días {21, 165, 902}.
+
+TERESA SANZ: Póngame {11, 38, 56.1, 166, 207, 901, 904, 919} con {73, 156, 906} la {1, 900} sección {21, 115, 902} de {73, 156, 906} electrodomésticos {21, 114, 902}, por favor {155, 905}.
+
+TELEFONISTA: Un {2, 900} momento {21, 92, 165, 167, 902}, por favor {155, 905}.
+
+VOZ 1: Sí {68, 905}, ¿dígame {12, 41, 56.1, 128, 166, 207, 901, 904, 919}?
+
+TERESA SANZ: Buenos {30, 33, 119, 903} días {21, 165, 902}, llamaba {38, 41, 52, 141, 166, 904, 919} porque {78, 907} el {1, 900} microondas {21, 114, 117, 902} que {17, 84, 174, 901, 909} compré {38, 51, 124, 141, 166, 904, 919} el {1, 900} año {21, 902} pasado {30, 35, 120, 123, 903} ya {64, 905} no {69, 148, 905} funciona {38, 49, 141, 904} y {75, 907}...
+
+VOZ 1: Perdone {38, 56.1, 166, 904, 919}, señora {21, 23, 100, 902, 911}, esto {15, 19, 901} es {40, 49, 141, 904} librería {21, 115, 116, 902}, ahora {64, 905} la {11, 206, 901} paso {38, 49, 124, 141, 166, 904, 919} con {73, 156, 906} electrodomésticos {21, 114, 902}.
+
+TELEFONISTA: Almacenes {20, 902} Aidetodo {20, 902}, buenos {30, 33, 119, 903} días {21, 165, 902}.
+
+TERESA SANZ: Señorita {21, 23, 100, 902, 911}, por favor {155, 905}, quisiera {38, 58, 127, 130, 166, 904, 919} hablar {38, 41, 87, 138, 193, 904, 914, 918} con {73, 156, 906} el {1, 900} encargado {21, 23, 902} de {73, 156, 906} electrodomésticos {21, 114, 902}...
+
+TELEFONISTA: No {69, 148, 905} se {13, 91, 206, 901} retire {38, 44, 56.2, 166, 904, 919}...
+
+TELEFONISTA: Señora {21, 23, 100, 902, 911}, lo {11, 19, 206, 901} siento {38, 49, 127, 141, 166, 904, 919}, la {1, 900} extensión {21, 28, 117, 902} no {69, 148, 905} contesta {38, 41, 49, 141, 904}. ¿Quiere {38, 49, 127, 130, 141, 166, 172, 904, 919} volver {47, 87, 138, 193, 904, 914, 918} a {73, 156, 906} llamar {38, 41, 138, 904, 918} dentro {65, 905} no {69, 148, 905} funciona {38, 49, 141, 904} y {75, 907}...
+
+VOZ 1: Perdone {38, 56.1, 166, 904, 919}, señora {21, 23, 100, 902, 911}, esto {15, 19, 901} es {40, 49, 141, 904} librería {21, 115, 116, 902}, ahora {64, 905} la {11, 206, 901} paso {38, 49, 124, 141, 166, 904, 919} con {73, 156, 906} electrodomésticos {21, 114, 902}.
+
+TELEFONISTA: Almacenes {20, 902} Aidetodo {20, 902}, buenos {30, 33, 119, 903} días {21, 165, 902}.
+
+TERESA SANZ: Señorita {21, 23, 100, 902, 911}, por favor {155, 905}, quisiera {38, 58, 127, 130, 166, 904, 919} hablar {38, 41, 87, 138, 193, 904, 914, 918} con {73, 156, 906} el {1, 900} encargado {21, 23, 902} de {73, 156, 906} electrodomésticos {21, 114, 902}...
+
+TELEFONISTA: No {69, 148, 905} se {13, 91, 206, 901} retire {38, 44, 56.2, 166, 904, 919}...
+
+TELEFONISTA: Señora {21, 23, 100, 902, 911}, lo {11, 19, 206, 901} siento {38, 49, 127, 141, 166, 904, 919}, la {1, 900} extensión {21, 28, 117, 902} no {69, 148, 905} contesta {38, 41, 49, 141, 904}. ¿Quiere {38, 49, 127, 130, 141, 166, 904, 919} volver {47, 87, 138, 193, 904, 914, 918} a {73, 156, 906} llamar {38, 41, 138, 904, 918} dentro de {74, 906} un {2, 900} rato {21, 902} o {76, 162, 907} prefiere {38, 49, 127, 130, 141, 166, 904, 919} dejar {38, 87, 124, 138, 193, 904, 914, 918} un {2, 900} mensaje {21, 902}?
+
+TERESA SANZ: ¡Esto {15, 19, 901} es {40, 49, 141, 904} el {1, 900} colmo {21, 22, 902}! Llevo {39, 49, 59, 141, 166, 904, 919} esperando {38, 88, 139, 904, 918} 10 {8.1, 109} minutos {21, 902}...
+
+TELEFONISTA: Lo {11, 19, 206, 901} siento {38, 49, 127, 141, 166, 904, 919}, pero {77, 907}...
+
+TERESA SANZ: Mire {43, 56.1, 97, 166, 223, 904, 910, 919}, el {1, 900} microondas {21, 114, 117, 902} que {17, 84, 174, 901, 909} les {12, 206, 901} compré {38, 51, 124, 141, 166, 904, 919} el {1, 900} año {21, 902} pasado {30, 35, 120, 123, 903} ya {64, 905} no {69, 148, 905} funciona {38, 49, 141, 904} y {75, 162, 907} quisiera {38, 58, 127, 130, 166, 904, 919} que {85, 159, 180, 190, 907, 913, 915} pasaran {38, 44, 58, 166, 904, 919} a {73, 156, 906} revisarlo {11, 38, 87, 124, 138, 203, 207, 901, 904, 914, 918} esta {5} tarde {21, 902}.
+
+TELEFONISTA: ¿Me {12, 206, 901} da {38, 49, 124, 141, 166, 172, 904, 919} su {6} nombre {21, 902} y {75, 161, 907} su {6} número {21, 902} de {73, 156, 906} cliente {21, 23, 902}?
+
+TERESA SANZ: Soy {40, 49, 141, 166, 904, 919} la {1, 900} Sra. {21, 23, 902} Teresa {20, 902} Sanz {20, 902} y {75, 162, 907} mi {6} número {21, 117, 902} es {40, 49, 141, 904} el {1, 900} AC-25411-FG-9 {92, 167}.
+
+TELEFONISTA: En cuanto {81, 907} vuelva {38, 44, 57, 904} el {1, 900} encargado {21, 23, 117, 902} le {12, 206, 901} paso {38, 49, 124, 141, 166, 904, 919} el {1, 900} recado {21, 902}. No {69, 148, 905} se {13, 91, 206, 901} preocupe {38, 56.2, 127, 166, 904, 919}. Ya {64, 905} la {11, 206, 901} llamarán {38, 41, 54, 141, 166, 904, 919}...
+
+TERESA SANZ: Tiene {48, 49, 133, 141, 166, 904, 916, 919} que ser {40, 87, 138, 196, 904, 914, 918} esta {5} tarde {21, 902}.
+
+TELEFONISTA: Yo {10, 110, 111, 901} se {12, 206, 208, 901} lo {11, 19, 206, 208, 901} digo {41, 49, 128, 141, 904}. Adiós {98, 99, 910, 911}.
+
+TERESA SANZ: Adiós {98, 99, 910, 911}.

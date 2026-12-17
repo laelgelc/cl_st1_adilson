@@ -1,0 +1,6 @@
+¿Dónde {65, 171, 905} está {40, 49, 141, 904} la {1, 900} oficina {21, 114, 115, 117, 902} de {73, 156, 906} Correos {20, 116, 902}?  
+En {73, 156, 906} mi {6} barrio {21, 114, 115, 902} no {69, 148, 905} hay {46, 49, 90, 92, 141, 167, 904}.  
+¿Y {75, 907} dónde {65, 171, 905} puedo {48, 49, 132, 141, 166, 904, 916, 919} coger {38, 87, 124, 138, 196, 904, 914, 918} in {2, 900} taxi {21, 114, 902}?  
+Pues {93, 223, 910} hay {46, 49, 90, 141, 904} una {2, 900} parada {21, 114, 115, 902}…
+
+Se conserva la grafía «in» del original y se etiqueta como artículo indefinido por su función en «in taxi».

@@ -1,0 +1,8 @@
+﻿Tú {10, 110, 112, 901} si {68, 905} que {191, 913, 915} vas {39, 49, 137, 141, 904} a {73, 156, 906} (()) el {1, 900} toro {21, 23, 114, 902}.  
+¿Pero {77, 907} bueno {93, 211, 223, 910}, y {75, 907} yo {10, 110, 111, 901} que {18, 171, 901} te {12, 206, 901} hecho {38, 124, 140, 904, 918} a {73, 156, 906} ti {10, 901} ahora {64, 905}?  
+Tú {10, 110, 112, 901} eres {40, 49, 141, 904} el {1, 900} culpable {21, 23, 902} de {73, 156, 906} todo {16, 109, 901}.  
+Allí {65, 905} que cuando {81, 907} veas {43, 57, 166, 904, 919} que {85, 159, 907, 913} no {69, 92, 148, 165, 167, 905}, te {12, 206, 901} falta {38, 49, 141, 904} la {1, 900} pensión {21, 117, 902}.  
+Pero {77, 907} yo {10, 110, 111, 901} porque {18, 171, 901} voy {39, 49, 137, 141, 904} a {73, 156, 906} ser {40, 138, 904, 918} el {1, 900} culpable {21, 23, 902} de {73, 156, 906} todo {16, 109, 901}.  
+Porque {78, 907} si {68, 92, 165, 167, 905}.
+
+**Nota de anotación:** Se conserva la grafía original. Se interpretan «si» como «sí» en ambos casos, «que» como «qué» en la segunda línea y «porque» como «por qué» en la penúltima. Se etiqueta «hecho» como participio sin añadir un auxiliar. El primer «que» tras «Allí» queda sin etiqueta porque su función no es clara.

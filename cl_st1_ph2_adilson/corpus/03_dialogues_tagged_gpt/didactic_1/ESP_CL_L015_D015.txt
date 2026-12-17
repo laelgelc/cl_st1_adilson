@@ -1,0 +1,21 @@
+Los rasgos de alcance oracional se anotan en el verbo o en el elemento que introduce la construcción. Las locuciones se etiquetan como unidades; las cifras y los fragmentos dictados de la dirección se conservan sin etiqueta léxica.
+
+Tecnochip {20, 902} Servicios {21, 902} Informáticos {32, 120, 122, 123, 903}. ¿Dígame {12, 38, 41, 56.1, 128, 166, 207, 901, 904, 919}?
+
+Buenas {30, 33, 119, 903} tardes {21, 92, 165, 902}. ¿Analía {20, 902} González {20, 92, 165, 167, 902}, por favor {155, 905}?
+
+Lo {11, 19, 206, 901} siento {38, 49, 127, 141, 166, 904, 919}, Analía {20, 117, 902} González {20, 117, 902} ya {64, 905} no {69, 148, 905} trabaja {38, 49, 124, 141, 904} aquí {65, 905}.
+
+¿Ya {64, 905} no {69, 148, 905} trabaja {38, 49, 124, 141, 166, 172, 904, 919} en {73, 156, 906} Tecnochip {20, 902}?
+
+En {73, 156, 906} Tecnochip {20, 902} sí {68, 92, 165, 167, 905}, pero {77, 162, 907} en {73, 156, 906} la {1, 900} central {21, 92, 115, 165, 167, 902}. Ahora {64, 905} es {40, 49, 141, 166, 904, 919} jefa {21, 23, 902} de {73, 156, 906} proyectos {21, 22, 902}.
+
+¡Oh {99, 911}, qué {72, 905, 917} chévere {33, 92, 165, 214, 903, 912}! ¿No {69, 148, 905} tienes {38, 49, 141, 166, 172, 904, 919} su {6} teléfono {21, 902} o {76, 161, 907} correo {21, 902} electrónico {32, 120, 122, 123, 903}?
+
+Sí {68, 92, 103, 165, 167, 905, 911}, sí {68, 103, 905, 911}, claro {96, 910}. A ver {102, 211, 223, 910, 911}, un {2, 900} momento {21, 92, 165, 167, 902}. Sí {68, 905}, aquí {65, 905} está {38, 49, 141, 166, 904, 919}. El {1, 900} teléfono {21, 117, 902} es {40, 49, 141, 904} el {1, 900} 621981685.
+
+621981... {92, 165, 167} ¿Sí {68, 905}, tú {10, 110, 112, 901} tienes {38, 49, 141, 172, 904} también {68, 905} su {6} correo {21, 902} electrónico {32, 120, 122, 123, 903}?
+
+Sí {68, 92, 165, 167, 905}, es {40, 49, 141, 166, 904, 919} A, punto {21, 902}, M, arroba {21, 28, 902}, tecno, punto {21, 902}, com.
+
+Pues {93, 223, 910} muchas {7, 109} gracias {21, 22, 92, 165, 902}.

@@ -1,0 +1,13 @@
+Las etiquetas de los hablantes se conservan sin anotar. Las etiquetas de construcciones de varias palabras se colocan en el elemento que las introduce o en su núcleo.
+
+Pepe: Mira {904, 38, 43, 56.1, 166, 919, 97, 223, 910} lo {3} que {901, 17, 84, 174, 909} tengo {904, 38, 49, 141, 166, 919} acá {905, 65}: los {900, 1} DVDs {902, 21, 114} de {906, 73, 156} la {900, 1} serie {902, 21} Expediente {902, 20} X {902, 20}.
+
+Lola: A {906, 73, 156, 168, 919} mí {901, 10} me {901, 12, 206} encantan {904, 38, 49, 141} estos {5} temas {902, 21, 117} de {906, 73, 156} extraterrestres {902, 21, 23} y {907, 75, 161} fenómenos {902, 21} sobrenaturales {903, 30, 120, 123}.
+
+Pepe: A {906, 73, 156} mí {901, 10} también {905, 68, 92, 165, 167}, podríamos {904, 48, 55, 132, 141, 166, 916, 919} invitar {904, 38, 87, 124, 129, 138, 196, 914, 918} a {906, 73, 156} José {902, 20, 23} y {907, 75, 161} Nacho {902, 20, 23} para {906, 73, 156, 907, 83} que {192} los {901, 11, 206} vean {904, 38, 43, 57, 166, 919} con {906, 73, 156} nosotros {901, 10}.
+
+Lola: Sí {905, 68, 92, 165, 167}, y {907, 75, 162} aprovechamos {904, 38, 49, 124, 141, 166, 919} para {906, 73, 156, 203} hacer {904, 38, 87, 124, 138, 914, 918} una {900, 2} reunión {902, 21, 27, 29} de {906, 73, 156} amigos {902, 21, 23}, hace {904, 38, 49, 90, 141} tanto {109} que {907, 81} no {905, 69, 148} los {901, 11, 206} veo {904, 38, 43, 49, 141, 166, 919}.
+
+Pepe: Entonces {907, 95, 160, 910} por {906, 73, 156, 905, 64, 155} la {900, 1} noche {902, 21} los {901, 11, 206} llamaré {904, 38, 41, 54, 141, 166, 919}.
+
+Lola: Dale {96, 99, 211, 223, 910, 911}.

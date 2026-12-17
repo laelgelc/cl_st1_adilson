@@ -1,0 +1,6 @@
+¿Cómo {171} te {13, 206, 901} llamas {38, 49, 141, 166, 904, 919}?
+Me {13, 206, 901} llamo {38, 49, 141, 166, 904, 919} Raquel {20, 902}. ¿Y {75, 907} voz {10, 92, 110, 112, 165, 167, 901}?
+Me {13, 206, 901} llamo {38, 49, 141, 166, 904, 919} Sofía {20, 902}. ¿Y {75, 907} tú {6} compañero {21, 23, 92, 117, 165, 167, 902}?
+Se {13, 91, 206, 901} llama {38, 49, 141, 166, 904, 919} Darío {20, 902}.
+
+Se conserva la grafía original: «voz» se interpreta como el pronombre «vos» y «tú» ante «compañero» como el posesivo «tu».

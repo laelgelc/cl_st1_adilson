@@ -1,0 +1,12 @@
+```text
+﻿A: ché {99, 223, 910, 911} , mamá {21, 23, 100, 902, 911} ?
+B: pues {93, 101, 103, 223, 910, 911} pues {93, 101, 103, 223, 910, 911} parece {40, 49, 131, 136, 141, 904, 916} que {85, 159, 181, 189, 907, 913, 915} la {1, 900} Mara {20, 23, 117, 902} está {40, 49, 141, 904} muy {72, 905, 917} futuda@n {31, 903} .
+A: qué {72, 103, 905, 911, 917} qué {72, 103, 905, 911, 917} bien {66, 905} se {90, 91, 206} escucha {38, 43, 49, 141, 904} con {73, 156, 906} esta {15, 901} .
+A: parece {40, 49, 131, 136, 141, 904, 916} que {85, 159, 181, 907, 913, 915} xxx &=distortion .
+B: pero {77, 907} que {} mara- {} .
+A: ah {99, 911} .
+B: parece {40, 49, 131, 136, 141, 904, 916} que {85, 159, 181, 189, 907, 913, 915} estamos {40, 49, 141, 166, 904, 919} uno {16, 901} al {4, 74, 906} lado {21, 74, 115, 902, 906} del {4, 74, 906} otro {16, 109, 901} .
+A: sí {68, 92, 165, 167, 905} .
+```
+
+Las llaves vacías indican que el fragmento truncado no permite asignar una etiqueta con seguridad. `xxx` y `&=distortion` se conservan como marcas de transcripción, sin etiqueta.

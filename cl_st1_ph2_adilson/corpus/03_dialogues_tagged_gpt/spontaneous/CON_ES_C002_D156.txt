@@ -1,0 +1,9 @@
+Los rótulos de hablante, los signos de puntuación y las marcas de transcripción se conservan sin etiqueta. En las expresiones de varias palabras, la etiqueta del conjunto aparece al final.
+
+A: pero {77, 907} escúchame {11, 38, 43, 56.1, 166, 207, 904, 901, 919} , Mónica {20, 100, 902, 911} .  
+A: escúchame {11, 38, 43, 56.1, 166, 207, 904, 901, 919} .  
+A: por {73, 156, 906} algo {16, 901} es {40, 49, 141, 170, 904, 919} todo {7, 109} esto {15, 19, 901} .  
+B: por {73, 156, 906} algo {16, 901} será {40, 54, 141, 166, 904, 919} , &=noise pero {77, 162, 907} yo {10, 110, 111, 901} , definitivamente {68, 146, 153, 905, 917} , tengo {48, 49, 133, 141, 904, 916} que ver {38, 42, 87, 127, 138, 196, 904, 914, 918} la {1, 900} manera {21, 902} de {73, 156, 906} irme {13, 38, 44, 87, 138, 202, 203, 207, 901, 904, 914, 918} .  
+A: claro {96, 910} , eso {15, 19, 901} sí {68, 92, 165, 167, 905} , eso {15, 19, 901} sí {68, 92, 103, 165, 167, 905, 911} .  
+B: pero {77, 162, 907} trata {38, 56.1, 904} tú {10, 110, 112, 901} de {73, 156, 906} buscar {38, 87, 124, 138, 203, 904, 914, 918} algo {16, 901} , pues {101, 223, 910, 911} más {67, 154, 905} así {66, 905} , más {67, 154, 905} eh {99, 101, 102, 911} , o sea {94, 104, 211, 910, 911} , bien {66, 905} , trata {38, 56.1, 166, 904, 919} +...  
+A: pero {77, 162, 907} vale {38, 49, 141, 166, 904, 919} como {147, 152, 905, 917} tres mil {8.1} dólares {21, 902}

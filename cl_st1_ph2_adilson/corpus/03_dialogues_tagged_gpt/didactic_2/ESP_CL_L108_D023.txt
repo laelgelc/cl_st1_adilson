@@ -1,0 +1,10 @@
+Las etiquetas de hablante se conservan sin anotar. Las etiquetas de alcance oracional se colocan en la palabra que sirve de anclaje a la construcción.
+
+Paciente: ¡Buenas {903, 30, 33, 119} tardes {902, 21, 165}!, doctor {902, 21, 23, 114, 100, 911}  
+Doctor: ¡Buenas {903, 30, 33, 119} tardes {902, 21, 165}! ¿Qué {9, 171} problema {902, 21, 22} tiene {904, 38, 49, 141, 166, 919}?  
+Paciente: Tengo {904, 38, 49, 141, 166, 919} dolor {902, 21, 22} de {906, 73, 156} cabeza {902, 21, 114} y {907, 75, 162} no {905, 69, 148} puedo {904, 48, 49, 135, 141, 166, 916, 919} dormir {904, 38, 87, 138, 196, 914, 918}.  
+Doctor: ¿Tiene {904, 38, 49, 141, 166, 172, 919} tos {902, 21}?  
+Paciente: Una {900, 2} poca {901, 16, 109, 92, 165, 167}.  
+Doctor: Mire {904, 56.1, 97, 166, 223, 910, 919}, tiene {904, 48, 49, 133, 141, 166, 916, 919} que {48, 133} tomar {904, 38, 87, 124, 138, 196, 914, 918} este {5} jarabe {902, 21, 114} para {906, 73, 156} la {900, 1} tos {902, 21} y {907, 75, 161} estas {5} pastillas {902, 21, 114} para {906, 73, 156} el {900, 1} dolor {902, 21, 22} de {906, 73, 156} cabeza {902, 21, 114}.  
+Paciente: ¿Cuánto {901, 18, 171} es {904, 40, 49, 141, 166, 919} de {906, 73, 156} la {900, 1} consulta {902, 21, 29}?  
+Doctor: Son {904, 40, 49, 141} $500.00 {8.1}.

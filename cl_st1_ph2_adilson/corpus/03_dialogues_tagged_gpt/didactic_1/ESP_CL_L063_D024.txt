@@ -1,0 +1,9 @@
+¿﻿Qué {18, 171, 901} querías {38, 52, 127, 130, 141, 166, 904, 919}?  
+Unas {2, 92, 165, 167, 900} zapatillas {21, 114, 902} deportivas {32, 120, 123, 903}.  
+¿Cómo {171, 905} las {11, 206, 901} quieres {38, 49, 127, 130, 141, 166, 904, 919}?  
+Rojas {31, 36, 92, 123, 165, 167, 903} y {75, 161, 907} muy {72, 905, 917} cómodas {31, 903}.  
+¿Estás {15, 92, 165, 167, 172, 901}?  
+Sí {68, 92, 165, 167, 905}. ¿Cuánto {67, 171, 905} cuestan {38, 49, 141, 166, 904, 919}?  
+Ochenta {8.1, 92, 165, 167} euros {21, 902}.
+
+**Nota:** Se conserva la grafía «Estás» del original y se etiqueta como el demostrativo «estas», según el contexto. «Cómo» y «cuánto» funcionan aquí como adverbios interrogativos; el tagset no les asigna una etiqueta específica como tales.

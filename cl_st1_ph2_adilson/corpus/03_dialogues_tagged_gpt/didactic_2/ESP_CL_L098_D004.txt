@@ -1,0 +1,6 @@
+¿Eres {904, 40, 49, 141, 166, 172, 919} brasileño {903, 31, 37, 123}?  
+No {905, 69, 92, 148, 165, 167}, soy {904, 40, 49, 141, 166, 919} portugués {903, 31, 37, 123}.  
+¿Y {907, 75} tú {6} amiga {902, 21, 23, 114, 117} es {904, 40, 49, 141, 172} de {906, 73, 156} Portugal {902, 20, 115} también {905, 68}?  
+Sí {905, 68, 92, 165, 167}, ella {901, 10, 110, 113} es {904, 40, 49, 141} portuguesa {903, 31, 37, 123} también {905, 68}, pero {907, 77, 162} vive {904, 38, 49, 141, 166, 919} en {906, 73, 156} Francia {902, 20, 115}.
+
+En «tú amiga» se conserva la grafía original y se etiqueta «tú» como posesivo {6}, de acuerdo con su función en el enunciado.

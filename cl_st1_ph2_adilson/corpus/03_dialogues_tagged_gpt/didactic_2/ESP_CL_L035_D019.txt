@@ -1,0 +1,7 @@
+Tiene {48, 49, 133, 141, 166, 904, 916, 919} que {} traer {38, 87, 124, 138, 196, 904, 914, 918} ropa {21, 114, 902} cómoda {30, 120, 903} para {73, 156, 906} la {1, 900} excursión {21, 902} del {4, 906} sábado {21, 902}.
+
+Sí {68, 92, 165, 167, 905}, pero {77, 162, 907} también {68, 905} debería {48, 55, 133, 141, 166, 904, 916, 919} traer {38, 87, 124, 138, 196, 904, 914, 918} algo {16, 901} más {154, 905} elegante {30, 33, 120, 903} para {73, 156, 906} la {1, 900} fiesta {21, 902} por {73, 156, 906} la {1, 900} noche {21, 64, 155, 902, 905}, ¿no {107, 223, 910, 911}?
+
+Sí {68, 92, 165, 167, 905}, y {75, 162, 907} tenemos {48, 49, 133, 141, 166, 904, 916, 919} que {} decirle {12, 38, 41, 87, 128, 138, 196, 207, 901, 904, 914, 918} que {85, 159, 178, 189, 907, 913} hace {38, 49, 90, 141, 904} bastante {7, 109} frio {21, 902} y {75, 907}…
+
+Las llaves vacías indican que *que* forma parte de la perífrasis *tener que*, anotada en el verbo conjugado, y no funciona como conjunción completiva. Las etiquetas 64 y 155 en *noche* corresponden a toda la locución *por la noche*.

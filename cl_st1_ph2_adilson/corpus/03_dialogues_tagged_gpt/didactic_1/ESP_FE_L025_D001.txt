@@ -1,0 +1,11 @@
+Las etiquetas de estructura se colocan en el núcleo o en la palabra que introduce la construcción. Las de nombres y expresiones de varias palabras se colocan al final del conjunto. Los nombres de los hablantes antes de los dos puntos se conservan como rótulos.
+
+Taxista: ¡Buenos {903, 30, 33, 119} días {902, 21, 165}, señora {902, 21, 23, 100, 911}! ¡Bienvenida {903, 31, 92, 165} a {906, 73, 156} Brasil {902, 20, 115}!  
+Turista: ¡Hola {99, 911}! ¡Muchas {7, 109} gracias {902, 21, 22, 165}!  
+Taxista: Mi {6} nombre {902, 21, 117} es {904, 40, 49, 141} Paulo {902, 20}. Mucho {7, 109} gusto {902, 21, 22, 165}.  
+Turista: ¡El {900, 1} gusto {902, 21, 22, 117} es {904, 40, 49, 141} mío {901, 14}! Mi {6} nombre {902, 21, 117} es {904, 40, 49, 141} Yolanda Martínez {902, 20}.  
+Taxista: Perdón {99, 911}, ¿cómo {905, 66, 171} dijo {904, 41, 51, 128, 141, 166, 919}?  
+Turista: Yolanda Martínez {902, 20, 92, 165, 167}. Y-O-L-A-N-D-A M-A-R-T-Í-N-E-Z {902, 20}.  
+Taxista: Claro {905, 68, 96, 910}, señora {902, 21, 23, 100, 911} Martínez {902, 20, 100, 911}. ¿Adónde {905, 65, 171} la {901, 11, 206} llevo {904, 38, 44, 49, 141, 166, 919}?  
+Turista: Por {906, 73, 156} favor {902, 21, 22, 99, 911}, lléveme {904, 38, 44, 56.1, 166, 207, 919, 901, 11} al {906, 4} Hotel do Lago {902, 20, 115}.  
+Taxista: ¡Con {906, 73, 156} gusto {902, 21, 22, 905, 66, 155, 92, 165, 167}!

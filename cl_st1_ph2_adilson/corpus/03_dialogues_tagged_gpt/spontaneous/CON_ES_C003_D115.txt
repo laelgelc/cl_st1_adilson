@@ -1,0 +1,18 @@
+```text
+Ay {99, 911}.
+Que {159, 211, 907} tengo {38, 49, 141, 166, 904, 919} frío {21, 22, 902}, por favor {155, 905}.
+¿Tienes {38, 49, 141, 166, 172, 904, 919} frío {21, 22, 902}?
+Sí {68, 905}, tengo {38, 49, 141, 166, 904, 919} frío {21, 22, 902}.
+Pues {93, 101, 223, 910, 911}.
+(()).
+Dos {8.1, 92, 165} en {73, 156, 906} la {1, 900} rama {21, 114, 902} y {75, 161, 907} el {1, 900} árbol {21, 114, 902}.
+_an (Canto)
+@nombre propio {20, 902} @nombre propio {20, 902}.
+_an (Canto)
+@nombre propio {20, 902} @nombre propio {20, 902} @nombre propio {20, 902}.
+_an (Canto)
+(())
+_an (Tarareo en voz baja)
+```
+
+Las marcas de transcripción `_an`, `(())` y las acotaciones de canto y tarareo se conservan sin etiquetas. Cada `@nombre propio` se etiqueta como una sola unidad.

@@ -1,0 +1,14 @@
+Las etiquetas de construcciones pluriverbales se colocan en su núcleo, en su nexo o al final de la expresión. Se conservan las marcas de transcripción del original; `ta@n` queda sin etiqueta porque su función no es inequívoca en este fragmento.
+
+```text
+B: sí {68, 905} , vienes {38, 44, 49, 141, 166, 904, 919} con {73, 156, 906} un {2, 900} poco {21, 25, 109, 902} de {73, 156, 906} tu {6} colonia {21, 114, 902} .
+A: de {73, 92, 156, 165, 167, 906} mi {6} colonia {21, 114, 902} .
+B: Tu {6} colonia {21, 114, 165, 902} Escape {20, 902} .
+A: &=laughter {105, 911} .
+B: que {17, 103, 901, 911} que {17, 84, 103, 173, 901, 909, 911} nunca {69, 149, 905} me {12, 206, 901} llegó {38, 44, 51, 141, 904} , &=laugh {105, 911} de paso {155, 905} .
+A: te {12, 206, 901} voy {39, 49, 137, 141, 166, 904, 919} a {73, 103, 156, 906, 911} , te {12, 206, 901} voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} mandar {38, 124, 138, 904, 918} tu {6} frasquito {21, 114, 219, 902, 912} , te {12, 103, 206, 901, 911} voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} mandar {38, 124, 138, 904, 918} tu {6} frasquito {21, 114, 219, 902, 912} , Panchito {20, 100, 219, 902, 911, 912} , no {69, 148, 905} te {13, 206, 901} preocupes {38, 56.2, 57, 127, 166, 904, 919} .
+B: ah {99, 911} , pero {77, 162, 907} ese {5} frasco {21, 114, 117, 902} va {39, 49, 137, 141, 904} a {73, 156, 906} llegar {38, 44, 138, 904, 918} evaporado {31, 140, 903, 918} , pues {223, 910} hombre {99, 223, 910, 911} &=laugh {105, 911} .
+A: &=laughter {105, 911} .
+B: ta@n , que {78, 907} desde {73, 156, 906} abril {21, 902} que {211} estoy {39, 49, 59, 141, 166, 904, 919} esperando {38, 139, 904, 918} ahí {65, 905} &=laugh {105, 911} .
+A: &=laughter {105, 911} .
+```

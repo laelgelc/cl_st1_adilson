@@ -1,0 +1,9 @@
+*Se ha corregido la codificación del texto y se ha tildado «Sí» por su valor afirmativo.*
+
+Mañana {64, 905} estás {38, 49, 141, 166, 172, 904, 919} en {73, 156, 906} Zamora {20, 115, 902}, ¿verdad {107, 223, 910, 911}? ¿A {73, 156, 906} qué {9, 171} hora {21, 22, 902} sale {38, 44, 49, 141, 904} el {1, 900} avión {21, 114, 117, 902}?
+
+A {73, 156, 906} las {1, 900} siete {8.1} menos {905} cuarto {8.4, 21, 25, 92, 165, 167, 902}.
+
+Muy {72, 905, 917} bien {66, 165, 905}. Llevas {38, 49, 124, 141, 166, 172, 904, 919} todos {7, 109} los {1, 900} catálogos {21, 114, 902}, ¿no {107, 223, 910, 911}?
+
+Sí {68, 92, 165, 167, 905}.

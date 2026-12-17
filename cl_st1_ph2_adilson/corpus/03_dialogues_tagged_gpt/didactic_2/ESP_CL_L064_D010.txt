@@ -1,0 +1,7 @@
+Hola {99, 911}, ¿está {40, 49, 141, 172, 904} Samuel {20, 117, 902}?
+Sí {68, 92, 165, 167, 905}, ¿Quién {18, 171, 901} eres {40, 49, 141, 166, 904, 919}?
+Soy {40, 49, 141, 166, 904, 919} Jaime {20, 902}.
+¡Ah {99, 911}!, hola {99, 911}, un {2, 900} momento {21, 92, 165, 167, 902}, ahora {64, 905} se {91, 206, 901} pone {38, 49, 141, 166, 904, 919}.
+espere {38, 56.1, 166, 904, 919} um {2, 900} momento {21, 902}, por {73, 155, 156, 905, 906} favor {21, 155, 902, 905}, y {75, 162, 907} ale {12, 206, 901} passo {38, 49, 124, 141, 166, 904, 919} la {1, 900} comunicación {21, 29, 902}.
+
+*Se conserva la grafía original. La etiqueta de «ale» es provisional: por el contexto, se interpreta que contiene el clítico «le».*

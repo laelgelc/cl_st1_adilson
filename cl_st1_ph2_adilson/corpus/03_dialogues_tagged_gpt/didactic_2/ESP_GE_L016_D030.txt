@@ -1,0 +1,15 @@
+Las etiquetas de construcciones de varias palabras se colocan en su inicio o en el elemento que las introduce. Los nombres que identifican los turnos se conservan sin etiquetar.
+
+Cecilia: Tienes {904, 38, 49, 141, 166, 919} razón {902, 21, 22}.
+
+Ana: Rosario {902, 20, 100, 911}, estoy {904, 40, 49, 141, 166, 919} preocupada {903, 31} por {906, 73, 156} las {900, 1} últimas {903, 30, 35, 119, 123} noticias {902, 21, 22}.
+
+Rosario: ¿Cuáles {901, 18, 92, 165, 167, 171}?
+
+Ana: Las {900, 1, 92, 165, 167} de {906, 73, 156} los {900, 1} desastres {902, 21} naturales {903, 32, 120, 123}, las {900, 1} inundaciones {902, 21, 27, 29} y {907, 75, 161} los {900, 1} terremotos {902, 21}.
+
+Rosario: Es {904, 40, 49, 141, 166, 919, 910, 96} verdad {902, 21, 22}, estamos {904, 39, 49, 59, 141, 166, 919} pasando {904, 38, 139, 918} por {906, 73, 156} un {900, 2} año {902, 21} lleno {903, 30, 120} de {906, 73, 156} problemas {902, 21, 22} que {901, 17, 84, 173, 909} involucran {904, 38, 49, 141} la {900, 1} naturaleza {902, 21, 114}.
+
+Ana: Cuando {907, 81} leí {904, 38, 51, 141, 166, 919} el {900, 1} periódico {902, 21, 114} no {905, 69, 148} me {901, 13, 91, 206} había {904, 39, 53, 141, 166, 919} dado {904, 38, 42, 127, 140, 918} cuenta {902, 21} de {906, 73, 156} cuántas {9, 86} desgracias {902, 21, 22} estamos {904, 39, 49, 59, 141, 166, 919} pasando {904, 38, 139, 918}.
+
+Rosario: Ahora {905, 64} más {905, 154} que {907, 158} nunca {905, 69, 149} el {900, 1} hombre {902, 21, 23, 114, 117} tiene {904, 48, 49, 133, 141, 916} que desarrollar {904, 38, 87, 124, 138, 196, 914, 918} la {900, 1} conciencia {902, 21, 22, 26} ecológica {903, 32, 120, 122, 123}.

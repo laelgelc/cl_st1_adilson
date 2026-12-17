@@ -1,0 +1,11 @@
+Profesor {902, 21, 23, 100, 911}, ¿cómo {905, 66, 171} se {206, 91} dice {904, 38, 41, 128, 49, 141, 63, 908} “presunto” {903} en {906, 73, 156} español {902, 21}?
+
+Jamón {902, 21, 114, 92, 165, 167}. Se {206, 91} dice {904, 38, 41, 128, 49, 141, 63, 908} “jamón” {902, 21, 114}.
+
+¿Y {907, 75, 162} cómo {905, 66, 171} se {206, 91} escribe {904, 38, 124, 49, 141, 63, 908} esa {5} palabra {902, 21, 117}?
+
+Jota {902, 21, 92, 165, 167} – a {902, 21} – eme {902, 21} – o {902, 21} com {906, 73, 156} acento {902, 21} – ene {902, 21}.
+
+Gracias {99, 911}, profe {902, 21, 23, 100, 911, 212, 912}.
+
+*Se conserva «com» tal como aparece en el diálogo y se etiqueta según su función preposicional, equivalente a «con».*

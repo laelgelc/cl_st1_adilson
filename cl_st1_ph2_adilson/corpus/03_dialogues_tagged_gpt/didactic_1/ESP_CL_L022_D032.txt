@@ -1,0 +1,11 @@
+Se ha corregido la codificación de los signos y las tildes. Las etiquetas de construcciones de varias palabras se colocan en el nexo o en el núcleo correspondiente.
+
+¡Hola {99, 911}, Carlos {20, 100, 902, 911}! ¡Cuánto {9, 109, 165} tiempo {21, 22, 902} sin {73, 156, 906} verte {11, 38, 43, 87, 138, 203, 207, 901, 904, 914, 918}! ¿Qué {171} tal {66, 155, 905} estás {40, 49, 141, 166, 904, 919}?
+
+Es {40, 49, 141, 166, 904, 919} verdad {21, 22, 902}. ¡Cuánto {9, 109, 165} tiempo {21, 22, 902} sin {73, 156, 906} vernos {11, 13, 38, 43, 87, 138, 203, 207, 901, 904, 914, 918}! Pues {93, 223, 910}, estoy {40, 49, 141, 166, 904, 919} muy {72, 905, 917} bien {66, 905}, ¿y {75, 162, 907} tú {10, 92, 110, 112, 165, 167, 901}?
+
+Muy {72, 905, 917} bien {66, 92, 165, 167, 905}, gracias {99, 911}. ¿Qué {18, 171, 901} has {39, 50, 141, 166, 904, 919} hecho {38, 124, 140, 904, 918} durante {73, 156, 906} estas {5} vacaciones {21, 22, 902}?
+
+He {39, 50, 141, 166, 904, 919} estudiado {38, 124, 140, 904, 918} inglés {21, 22, 902}. ¿Y {75, 162, 907} tú {10, 92, 110, 112, 165, 167, 901}, Manuel {20, 100, 902, 911}?
+
+He {39, 50, 141, 166, 904, 919} estado {38, 140, 904, 918} en {73, 156, 906} la {1, 900} playa {21, 114, 115, 902}, con {73, 156, 906} mi {6} familia {21, 24, 902}.

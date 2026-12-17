@@ -1,0 +1,8 @@
+Puedo {48, 49, 132, 141, 904, 916} tener {38, 87, 138, 196, 904, 914, 918} yo {10, 110, 111, 170, 901, 919} catorce {8.1}.  
+Puedo {48, 49, 132, 141, 166, 904, 916, 919} libra {38, 87, 138, 196, 904, 914, 918} con {73, 156, 906} trece {8.1}.  
+Claro {96, 910} que {191, 913, 915} si {68, 92, 165, 167, 905}, no {69, 148, 905} son {40, 49, 141, 166, 904, 919} tantas {109}.  
+Tú {10, 110, 112, 901} las {11, 206, 901} cuentas {38, 49, 124, 141, 904}, y {75, 162, 907} este {15, 901} tiene {38, 49, 141, 904} trampa {21, 22, 902}.  
+Eh {99, 911}, yo {10, 110, 111, 901} voy {39, 49, 137, 141, 904} a {73, 156, 906} daro {38, 124, 138, 904, 918}.  
+Con {73, 92, 156, 165, 167, 906} trece {8.1}, entre {73, 156, 906} cuarenta {8.1} que {17, 84, 173, 901, 909} faltan {38, 49, 141, 904}.
+
+Se conservan las grafías originales. Por el contexto, «si» se interpreta como afirmativo y «libra» y «daro» como formas de infinitivo. No se asigna un clítico a «daro» porque la transcripción no permite identificarlo con seguridad.

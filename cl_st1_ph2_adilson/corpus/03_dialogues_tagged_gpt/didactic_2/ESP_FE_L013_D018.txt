@@ -1,0 +1,7 @@
+¿Les {901, 12, 206} has {904, 39, 50, 141, 166, 172, 919} dado {904, 38, 124, 140, 918} el {900, 1} jefe {902, 21, 23, 157, 210, 906, 919} el {900, 1} presupuesto {902, 21}?
+
+No {905, 69, 92, 148, 165, 167}, pero {907, 77, 162} se {901, 12, 206, 208} lo {901, 11, 206, 208} daré {904, 38, 54, 124, 141, 166, 919} esta {5} tarde {902, 21}.
+
+¿Puedes {904, 48, 49, 132, 141, 166, 172, 916, 919} dárselo {904, 38, 124, 138, 87, 196, 12, 11, 207, 208, 901, 914, 918} antes {905, 64}?
+
+En la primera pregunta, «el jefe» se interpreta como destinatario. Las etiquetas 157 y 210 señalan la ausencia de la preposición *a* en el original, que se conserva sin corregir.

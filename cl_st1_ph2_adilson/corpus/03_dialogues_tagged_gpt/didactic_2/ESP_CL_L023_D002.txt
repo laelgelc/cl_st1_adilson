@@ -1,0 +1,12 @@
+¿Cómo {905, 66, 171} te {901, 13, 206} llamas {904, 38, 49, 141, 166, 919}?  
+Paul {902, 20, 92, 165, 167}.  
+¿Y {907, 75, 162} de {906, 73, 156} apellidas {904, 38, 49, 141, 166, 919}?  
+Kruse {902, 20, 92, 165, 167}.  
+¿cómo {905, 66, 171} se {901, 206, 91} escribe {904, 38, 124, 49, 141, 63, 908}?  
+K-R-U-E {92, 165, 167}.  
+¿Cómo {905, 66, 171, 911, 103} se {901, 206, 91} escribe {904, 38, 124, 49, 141, 63, 908}?  
+K-R-U-E {92, 165, 167, 911, 103}.  
+¿Está {904, 40, 49, 141, 166, 172, 919} bien {905, 66} así {905, 66}?  
+Sí {905, 68, 92, 165, 167}.
+
+Nota: Se conserva «de» tal como aparece en la transcripción. Por el contexto, podría ser una errata por «te», pero se ha etiquetado la forma escrita.

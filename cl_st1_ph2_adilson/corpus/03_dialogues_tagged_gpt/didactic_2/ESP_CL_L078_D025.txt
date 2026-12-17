@@ -1,0 +1,5 @@
+Hoy {64, 905} no {69, 148, 905} hace {38, 49, 90, 141, 904} frío {21, 902}.  
+¡¿Qué {223, 172, 910} no {69, 148, 905} hace {38, 49, 90, 141, 904} frío {21, 902}?! ¡Pero {77, 907} si {223, 910} está {39, 49, 59, 90, 141, 904} nevando {38, 59, 139, 904, 918}!  
+Bueno {93, 223, 910}, pero {77, 907} cuando {81, 907} nieva {38, 49, 90, 141, 904} no {69, 148, 905} hace {38, 49, 90, 141, 904} frío {21, 902}.
+
+Conservo la tilde de «Qué» tal como aparece en el original y lo interpreto como partícula de una pregunta eco polar. En «¡Pero si está nevando!», «si» tiene valor enfático, no condicional.

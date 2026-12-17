@@ -1,0 +1,15 @@
+E: Y {75, 907} la {1, 900} universidad {21, 114, 115, 116, 902, 92, 165}.  
+I: Que {211} están {39, 49, 59, 141, 166, 904, 919} haciendo {38, 124, 139, 904, 918} esa {15, 901}.  
+E: El {1, 900} jardín {21, 114, 115, 902, 168, 170, 919} botánico {32, 120, 123, 903}, por lo visto {151, 155, 905, 917} van {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} hacer {38, 124, 138, 904, 918}...  
+I: Sí {68, 92, 165, 167, 905}.  
+E: En {73, 156, 906} toda {7, 109} la {1, 900} zona {21, 114, 115, 902} esa {5} de {73, 156, 906}...  
+I: Del {4, 906} campus {21, 114, 115, 902, 92, 165, 167}.  
+E: Del {4, 906} campus {21, 114, 115, 902, 92, 165, 167}.  
+I: El {1, 900} campus {21, 114, 115, 902, 92, 165} universitario {32, 120, 122, 123, 903}.  
+E: El {1, 900} campus {21, 114, 115, 902, 92, 165}.  
+I: Sí {68, 92, 103, 165, 167, 905, 911}, sí {68, 905}, sí {68, 905}.  
+E: Pues {93, 223, 910} naturalmente {68, 146, 905, 917} ahí {65, 905} tendrán {38, 54, 141, 166, 904, 919}...  
+I: Ha {39, 50, 141, 904} tomado {38, 140, 904, 918} mucho {7, 109} incremento {21, 22, 27, 29, 902} esa {5} zona {21, 114, 115, 117, 902}.  
+E: Sí {68, 92, 103, 165, 167, 905, 911}, sí {68, 905}.
+
+*«Por lo visto» se etiqueta como una sola locución. El «Que» inicial se interpreta como partícula explicativa de un enunciado independiente, no como pronombre relativo.*

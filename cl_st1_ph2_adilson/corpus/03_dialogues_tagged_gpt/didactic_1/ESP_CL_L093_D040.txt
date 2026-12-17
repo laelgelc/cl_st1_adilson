@@ -1,0 +1,6 @@
+Ángel {20, 902}: ¿Qué {18, 171, 901} te {12, 206, 901} ha {39, 50, 141, 904} parecido {40, 140, 166, 904, 918, 919}?  
+Jesús {20, 902}: Genial {31, 33, 92, 165, 167, 214, 903, 912}, me {12, 206, 901} ha {39, 50, 141, 904} encantado {38, 140, 166, 216, 904, 912, 918, 919}.  
+¿Ya {73, 75, 156, 906, 907} ti {10, 92, 165, 167, 901}?  
+Ángel {20, 902}: Psch {99, 911}... No {69, 148, 905} está {40, 49, 141, 166, 904, 919} mal {66, 905}.
+
+*Se conserva «Ya» tal como aparece en la transcripción. En «¿Ya ti?» se interpreta como «¿Y a ti?»: las etiquetas corresponden a la conjunción «y» y a la preposición «a».*

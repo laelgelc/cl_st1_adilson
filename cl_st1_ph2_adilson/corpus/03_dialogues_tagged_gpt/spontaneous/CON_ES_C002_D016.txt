@@ -1,0 +1,17 @@
+Las etiquetas de construcción se colocan en la palabra que las introduce o, si no hay introductor, en el núcleo. Se conserva la grafía original, incluidas las formas interrogativas sin tilde. `{}` indica que no se asigna una etiqueta al fragmento truncado.
+
+```text
+B: vam- {} .
+A: usted {10, 110, 112, 901} oyó {38, 43, 51, 141, 904} la {1, 900} grabación {21, 29, 902} que {17, 84, 174, 901, 909} dijeron {38, 41, 51, 128, 141, 166, 904, 919} ahí {65, 905} , verdad {107, 172, 223, 910, 911} ?
+B: sí {68, 92, 103, 165, 167, 905, 911} , sí {68, 92, 103, 165, 167, 905, 911} , la {11, 206, 901} oí {38, 43, 51, 141, 166, 904, 919} +...
+A: la {11, 206, 901} oyó {38, 43, 51, 141, 166, 904, 919} .
+A: ah {99, 911} , bueno {98, 223, 910} .
+B: que {17, 84, 173, 901, 909} dice {38, 41, 49, 128, 141, 904} que {85, 159, 178, 189, 907, 913} esto {15, 19, 901} es {40, 49, 141, 904} para {73, 156, 906} una {2, 900} investigación {21, 27, 29, 902} científica {32, 120, 122, 123, 903} +...
+A: sí {68, 92, 165, 167, 905} , científica {32, 92, 122, 123, 165, 167, 903} .
+A: correcto {31, 33, 92, 96, 165, 167, 903, 910} .
+A: y {75, 162, 907} necesitan {38, 49, 134, 141, 166, 904, 916, 919} saber {38, 42, 87, 127, 138, 196, 904, 914, 918} como {66, 86, 905} hablamos {38, 41, 49, 124, 141, 904} la {1, 900} gente {21, 23, 24, 117, 902} , que {9, 86} ritmo {21, 22, 902} usamos {38, 49, 124, 141, 166, 904, 919} , y {75, 162, 907} cuanto {18, 86, 901} tardamos {38, 49, 141, 166, 904, 919} .
+B: la {1, 900} gente {21, 23, 24, 92, 165, 167, 902} de {73, 156, 906} Nicaragua {20, 115, 902} .
+B: &=laugh {105, 911} .
+A: no {69, 148, 905} sólo {71, 905} la {1, 900} gente {21, 23, 24, 92, 165, 167, 902} de {73, 156, 906} Nicaragua {20, 115, 902} , sino {77, 161, 907} ya {64, 905} de {73, 156, 906} todo {7, 109} el {1, 900} mundo {21, 115, 902} , me {11, 206, 901} entiende {38, 42, 49, 127, 141, 166, 172, 904, 919} ?
+A: de {73, 156, 906} Latinoamérica {20, 115, 902} , la {1, 900} gente {21, 23, 24, 92, 165, 167, 902} que {17, 84, 173, 901, 909} habla {38, 41, 49, 124, 141, 904} español {21, 902}.
+```

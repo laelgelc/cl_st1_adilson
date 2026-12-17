@@ -1,0 +1,11 @@
+B: así {66, 905} es {40, 49, 141, 904} que {82, 95, 160, 907, 910} piensas {42, 49, 127, 130, 141, 166, 904, 919} venir {38, 44, 87, 138, 193, 194, 904, 914, 918} ahora {64, 905} para {73, 156, 906} diciembre {21, 902}.
+
+A: pues {93, 101, 223, 910, 911} sí {68, 92, 165, 167, 905}, pues {101, 223, 910, 911} a {73, 156, 906} ver {43, 102, 138, 904, 911, 918}, a {73, 156, 906} ver {43, 102, 103, 138, 904, 911, 918} que {18, 901}, que {18, 86, 103, 901, 911} más {67, 154, 905} se {63, 91, 206, 908} pone {38, 49, 124, 141, 904}, si {68, 92, 165, 167, 905}.
+
+B: ahorita {64, 219, 905, 912} qué {9, 171} horas {21, 902} son {40, 49, 90, 141, 904} allá {65, 905} guera {21, 23, 100, 902, 911}?
+
+A: ahorita {64, 219, 905, 912}, son {40, 49, 90, 141, 904} las {1, 900} ocho {8.1} treinta {8.1} y {75, 161, 907} cuatro {8.1}.
+
+B: mmm {99, 911}!
+
+Se conserva la grafía original. En el turno de A, «que, que» se interpreta como repetición del interrogativo «qué» y el «si» final como afirmativo. Las etiquetas del conector «así es que» se sitúan al final de la expresión.

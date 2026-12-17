@@ -1,0 +1,5 @@
+Gimnasio {20, 115, 116, 902} Ponte {13, 38, 56.1, 91, 166, 207, 901, 904, 919} en {73, 156, 906} Forma {21, 22, 902}, buenos {30, 33, 119, 903} días {21, 165, 902}.  
+Buenos {30, 33, 119, 903} días {21, 165, 902}, quería {38, 52, 127, 130, 141, 166, 904, 919} sabe {38, 42, 87, 127, 138, 193, 904, 914, 918} a {73, 156, 906} qué {9, 86} hora {21, 902} abren {38, 49, 124, 141, 166, 904, 919} los {1, 900} domingos {21, 902}.  
+Sí {68, 905}, los {1, 900} domingos {21, 902} abrimos {38, 49, 124, 141, 166, 904, 919} desde {73, 156, 906} las {1, 900} nueve {8.1} hasta {73, 156, 906} las {1, 900} siete {8.1} y {75, 161, 907} media {8.4}.
+
+Nota: Se conserva «sabe» tal como aparece en la transcripción y se etiqueta como el infinitivo «saber», que es la forma que pide el contexto.

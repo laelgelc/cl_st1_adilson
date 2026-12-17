@@ -1,0 +1,17 @@
+Se han corregido únicamente los errores de codificación del texto original.
+
+Buenas {30, 33, 119, 903} tardes {21, 165, 902}.
+
+Buenas {30, 33, 119, 903} tardes {21, 165, 902}.
+
+Soy {40, 49, 141, 166, 904, 919} Ana {20, 902} Jiménez {20, 902}, la {1, 900} madre {21, 23, 114, 902} de {73, 156, 906} Paloma {20, 902} Esteban {20, 902}.
+
+Encantado {31, 92, 165, 167, 903}. Yo {10, 110, 111, 901} soy {40, 49, 141, 904} Roberto {20, 902} Ortega {20, 902}, el {1, 900} director {21, 23, 114, 902} del {4, 906} colegio {21, 115, 116, 902} español {30, 32, 37, 120, 123, 903}. ¿De {73, 156, 906} dónde {65, 171, 905} es {40, 49, 141, 904} usted {10, 110, 112, 901}?
+
+Soy {40, 49, 141, 166, 904, 919} de {73, 156, 906} Madrid {20, 115, 902}, pero {77, 162, 907} ahora {64, 905} vivimos {38, 49, 141, 166, 904, 919} en {73, 156, 906} Brasil {20, 115, 902}.
+
+Bienvenida {99, 165, 911}.
+
+Gracias {99, 165, 911}. ¡Hasta {73, 156, 906} luego {64, 905}! {98, 155, 165, 905, 910}
+
+Adiós {98, 99, 165, 910, 911}.

@@ -1,0 +1,5 @@
+¿Qué {18, 171, 901} os {12, 206, 901} parece {40, 49, 131, 136, 141, 904, 916} la {1, 900} nueva {30, 35, 119, 123, 903} campaña {21, 117, 902} de {73, 156, 906} publicidad {21, 22, 902} de {73, 156, 906} la {1, 900} empresa {21, 116, 902}?  
+A {73, 156, 906} mí {10, 901} me {12, 206, 901} parece {40, 49, 131, 136, 141, 166, 904, 916, 919} estupenda {31, 33, 903}.  
+Yo {10, 110, 111, 901} no {69, 148, 905} digo {38, 41, 49, 128, 141, 904} que {85, 159, 178, 190, 907, 913, 915} esté {40, 57, 166, 904, 919} mal {66, 905}, pero {77, 162, 907} tampoco {69, 149, 905} a {73, 156, 906} mí {10, 901} no {69, 148, 905} me {12, 206, 901} gusta {38, 49, 127, 141, 166, 904, 919} mucho {67, 905}. Lo {3} importante {33, 903} es {40, 49, 141, 904} que {85, 159, 189, 907, 913, 915} el {1, 900} público {21, 24, 157, 210, 902, 919} le {12, 206, 901} encanta {38, 49, 127, 141, 166, 904, 919}.
+
+*Nota:* En la última oración, se interpreta «el público» como experimentante: «al público le encanta [la campaña]». Las etiquetas 157 y 210 señalan la ausencia de «a» en esa lectura. Si «el público» fuera el sujeto y «le» se refiriera a otra persona, no habría omisión de preposición.

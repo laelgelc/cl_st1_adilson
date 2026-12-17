@@ -1,0 +1,11 @@
+Tú {10, 110, 112, 901} si {68, 153, 905, 917} que {159, 191, 907, 913, 915} vas {39, 49, 137, 141, 904} a {73, 156, 906} (()) {} el {1, 900} toro {21, 23, 114, 902}.
+
+¿Pero {77, 907} bueno {93, 223, 910}, y {75, 907} yo {10, 110, 111, 901} que {18, 171, 901} te {12, 206, 901} hecho {38, 124, 140, 904, 918} a {73, 156, 906} ti {10, 901} ahora {64, 905}?
+
+Tú {10, 110, 112, 901} eres {40, 49, 141, 904} el {1, 900} culpable {21, 23, 902} de {73, 156, 906} todo {16, 109, 901}.
+
+Allí {65, 905} que {223, 910} cuando {81, 907} veas {43, 57, 166, 904, 919} que {85, 159, 913, 907} no {69, 92, 148, 165, 167, 905}, te {12, 206, 901} falta {38, 49, 141, 904} la {1, 900} pensión {21, 117, 902}.
+
+Pero {77, 907} yo {10, 110, 111, 901} porque {171} voy {39, 49, 137, 141, 904} a {73, 156, 906} ser {40, 138, 904, 918} el {1, 900} culpable {21, 23, 902} de {73, 156, 906} todo {16, 109, 901}.
+
+Se conserva la grafía original: «si que» se interpreta como «sí que»; el primer «que» de la segunda línea, como «qué»; y el «porque» final, como «por qué». `{}` indica que el fragmento no es identificable.

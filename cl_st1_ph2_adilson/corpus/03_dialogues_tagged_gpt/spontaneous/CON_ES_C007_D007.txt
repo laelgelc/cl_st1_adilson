@@ -1,0 +1,9 @@
+B: Bueno {93, 910} entonces {95, 160, 907, 910} haces {38, 49, 124, 141, 166, 904, 919} allí {65, 905} una {2, 103, 900, 911} una {2, 103, 900, 911} una {2, 103, 900, 911} este {101, 102, 911} un {2, 900} semestre {21, 902} y {75, 161, 907} el {1, 900} siguiente {30, 35, 119, 123, 903} semestre {21, 902} en {73, 156, 906}  
+Estados Unidos {20, 115, 902}  
+A: sí {68, 92, 165, 167, 905}.  
+B: común {30, 120, 903} y {75, 161, 907} corriente {30, 120, 903}.  
+A: sí {68, 92, 165, 167, 905}.  
+B: oye {43, 56.1, 97, 166, 223, 904, 910, 919}, y {75, 162, 907} ¿si {68, 905} vendrás {38, 44, 54, 141, 166, 172, 904, 919} -- {106, 911}  
+A: ay {99, 911} mira {43, 56.1, 97, 166, 223, 904, 910, 919} qué {72, 905, 917} bueno {31, 33, 92, 165, 211, 903} {laughter} {105, 911}
+
+Se conserva la grafía «si» del original y se interpreta como el «sí» enfático de una pregunta polar interrumpida.

@@ -1,0 +1,23 @@
+Las etiquetas de construcciones de varias palabras se colocan en la palabra que las encabeza o en su núcleo. En las formas con enclíticos, la etiqueta del pronombre se añade a la de la forma verbal. Se conserva la grafía original.
+
+Buenas {30, 33, 119, 903} tardes {21, 165, 902}, señor {21, 23, 100, 902, 911} director {21, 23, 100, 902, 911}. ¿Permiso {21, 22, 92, 165, 167, 902}?
+
+Pase {38, 44, 56.1, 103, 166, 904, 911, 919}, pase {38, 44, 56.1, 103, 166, 904, 911, 919}, profesora {21, 23, 100, 902, 911} Núñez {20, 100, 902, 911}. ¿En {73, 156, 906} qué {18, 171, 901} puedo {48, 49, 132, 141, 166, 904, 916, 919} servirla {11, 38, 87, 138, 196, 207, 901, 904, 914, 918}?
+
+¿Tendría {38, 55, 141, 172, 904} Ud. {10, 110, 112, 901} unos {2, 900} minutos {21, 902}? Estoy {40, 49, 141, 166, 904, 919} a {73, 156, 906} sus {6} órdenes {21, 902}.
+
+Dispongo {38, 49, 141, 166, 904, 919} de {73, 156, 906} media {8.4} hora {21, 902}.
+
+Gracias {21, 22, 165, 902}, señor {21, 23, 100, 902, 911} director {21, 23, 100, 902, 911}. Seré {40, 54, 141, 166, 904, 919} breve {31, 903}. Mi {6} hijo {21, 23, 114, 117, 902} estudia {38, 49, 124, 141, 904} aquí {65, 905} por {73, 156, 906} la {1, 900} mañana {21, 64, 155, 902, 905} y {75, 162, 907} tiene {38, 49, 141, 904} gimnasia {21, 902} los {1, 900} lunes {21, 902}, martes {21, 902} y {75, 161, 907} jueves {21, 902} por {73, 156, 906} la {1, 900} tarde {21, 64, 155, 902, 905}. Fue {39, 51, 62, 141, 143, 166, 904, 908, 919} invitado {38, 129, 140, 904, 918} a {73, 156, 906} participar {38, 87, 124, 138, 203, 904, 914, 918} del {4, 157, 906, 919} equipo {21, 24, 902} de {73, 156, 906} baloncesto {21, 902} del {4, 906} colegio {21, 115, 116, 902}, cuyo {17, 84, 901, 909} entrenamiento {21, 27, 29, 117, 118, 902} ocurre {38, 46, 49, 125, 141, 904} los {1, 900} lunes {21, 902}, miércoles {21, 902} y {75, 161, 907} viernes {21, 902}.
+
+Sí {68, 92, 165, 167, 905}. Y {75, 907} ¿en {73, 156, 906} qué {18, 171, 901} puedo {48, 49, 132, 141, 166, 904, 916, 919} ayudarla {11, 38, 45, 87, 126, 138, 196, 207, 901, 904, 914, 918}?
+
+Si {79, 907} Ud. {10, 110, 112, 901} lo {11, 19, 206, 901} autoriza {38, 49, 126, 141, 904}, mi {6} hijo {21, 23, 114, 117, 902} haría {38, 55, 124, 141, 904} gimnasia {21, 902} con {73, 156, 906} el {1, 900} grupo {21, 24, 902} de {73, 156, 906} los {1, 900} martes {21, 902}, jueves {21, 902} y {75, 161, 907} sábados {21, 902} y {75, 162, 907}, así {66, 95, 905, 910}, podría {48, 55, 132, 141, 166, 904, 916, 919} formar {38, 87, 138, 196, 904, 914, 918} parte {21, 902} del {4, 906} equipo {21, 24, 902} del {4, 906} baloncesto {21, 902}.
+
+¡Por {73, 156, 906} supuesto {68, 96, 146, 155, 905, 910, 917}! Esté {40, 56.1, 166, 904, 919} tranquila {31, 903} que {78, 907} mañana {64, 905} atenderé {38, 54, 124, 141, 166, 904, 919} su {6} pedido {21, 22, 29, 902}.
+
+Gracias {21, 22, 165, 902}, señor {21, 23, 100, 902, 911} director {21, 23, 100, 902, 911}. Muchas {7, 109} gracias {21, 22, 165, 902}. ¿Permiso {21, 22, 92, 165, 167, 902}? ¡Adiós {98, 99, 910, 911}!
+
+Merecido {31, 92, 140, 165, 167, 903, 918}, profesora {21, 23, 100, 902, 911}. ¡Qué {159, 907} le {12, 206, 901} vaya {38, 57, 904} bien {66, 905}!
+
+En «¡Qué le vaya bien!», *Qué* se conserva tal como aparece en el original y se etiqueta por su función desiderativa, no como interrogativo.

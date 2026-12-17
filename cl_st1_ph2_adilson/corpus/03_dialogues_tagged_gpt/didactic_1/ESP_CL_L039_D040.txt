@@ -1,0 +1,6 @@
+Perdone {38, 56.1, 166, 904, 919}, pero {77, 162, 907} creo {38, 42, 49, 127, 141, 166, 904, 919} que {85, 159, 179, 189, 907, 913, 915} este {5} asiento {21, 114, 117, 902} es {40, 49, 141, 904} el {1, 900} mío {14, 901}.  
+¿Cómo {66, 92, 165, 167, 171, 905}? En {73, 156, 906} mi {6} tarjeta {21, 114, 902} pone {38, 49, 90, 141, 904} el {1, 900} 4G {}.  
+¿Sí {68, 92, 107, 165, 167, 172, 905, 911}? Pues {93, 223, 910} es {40, 49, 141, 166, 904, 919} mi {6} asiento {21, 114, 902}.  
+Voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} comprobarlo {11, 38, 138, 207, 901, 904, 918}. (…) ¡Oh {99, 911}!, perdone {38, 56.1, 166, 904, 919}, e {13, 206, 901} he {39, 50, 141, 166, 904, 919} equivocado {38, 140, 904, 918}.
+
+*Se conserva «e» tal como aparece en el original y se etiqueta como probable errata por «me». «4G» es un identificador de asiento sin etiqueta específica en el inventario.*

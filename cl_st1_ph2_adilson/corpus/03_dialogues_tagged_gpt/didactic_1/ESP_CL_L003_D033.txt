@@ -1,0 +1,11 @@
+Buenos {30, 33, 119, 903} días {21, 902}. ¿Sale {38, 44, 49, 141, 172, 904} algún {7, 109} autobús {21, 114, 117, 902} para {73, 156, 906} Toledo {20, 115, 902} esta {5} mañana {21, 902}?
+
+No {69, 92, 148, 165, 167, 905}, lo {11, 19, 206, 901} siento {38, 49, 127, 141, 166, 904, 919}. No {69, 148, 905} hoy {64, 905} ningún {7, 109} autobús {21, 114, 902} hasta {73, 156, 906} esta {5} tarde {21, 902}.
+
+¿Y {75, 907} cuándo {64, 171, 905} es {40, 49, 141, 904} el {1, 900} primero {8.2}?
+
+A {73, 156, 906} las {1, 900} 16:00 {92, 165, 167}
+
+Bueno {93, 910}, pues {93, 223, 910} deme {12, 38, 56.1, 124, 166, 207, 901, 904, 919} un {2, 900} billete {21, 114, 902} para {73, 156, 906} ese {15, 901}.
+
+**Nota:** Se conserva «hoy» tal como aparece en la transcripción y se etiqueta como adverbio de tiempo, sin sustituirlo por «hay».

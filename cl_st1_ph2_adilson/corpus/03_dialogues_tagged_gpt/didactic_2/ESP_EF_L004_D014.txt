@@ -1,0 +1,15 @@
+Profe {902, 21, 23, 100, 911} Leda {902, 20, 100, 911}, ¿puedo {904, 48, 49, 132, 141, 166, 172, 916, 919} hablarle {904, 38, 41, 901, 12, 87, 138, 196, 207, 914, 918}?
+
+Entra {904, 38, 44, 56.1, 166, 919}, Lisia {902, 20, 100, 911}.
+
+Profe {902, 21, 23, 100, 911}, quiero {904, 38, 49, 127, 130, 141, 166, 919} hablarle {904, 38, 41, 901, 12, 87, 138, 193, 207, 914, 918} sobre {906, 73, 156} mis {6} colegas {902, 21, 23} de {906, 73, 156} clase {902, 21}.
+
+¿Cuáles {901, 18, 92, 165, 167, 171}? ¿Qué {901, 18, 171} hubo {904, 46, 51, 90, 141}?
+
+Todos {7, 109, 92, 165, 167} mis {6} colegas {902, 21, 23}. Están {904, 40, 49, 141, 166, 919} muy {905, 72, 917} diferentes {903, 31} conmigo {901, 10}. No {905, 69, 148} me {901, 12, 206} hablan {904, 38, 41, 49, 141, 166, 919} No {905, 69, 148} me {901, 12, 206} prestan {904, 38, 49, 124, 141, 166, 919} nada {901, 16}. Me {901, 11, 206} ignoran {904, 38, 49, 141, 166, 919} totalmente {905, 72, 917}.
+
+Lisia {902, 20, 100, 911}, pregúntate {904, 38, 41, 56.1, 901, 12, 13, 166, 207, 919} llegues {904, 38, 57, 166, 919} a {906, 73, 156} ti {901, 10} misma {}. Haz {904, 38, 56.1, 124, 166, 919} tu {6} autoevaluación {902, 21, 22, 27, 29} y {907, 75, 162}, cuando {907, 81} llegues {904, 38, 57, 166, 919} a {906, 73, 156} una {900, 2} conclusión {902, 21, 22, 26, 29} ven {904, 38, 44, 56.1, 157, 166, 210, 919} hablarme {904, 38, 41, 901, 12, 87, 138, 207, 914, 918} nuevamente {905, 64}, ¿sí {905, 68, 107, 223, 910, 911}?
+
+Sí {905, 68, 92, 165, 167}, profe {902, 21, 23, 100, 911}. Lo {901, 11, 19, 206} haré {904, 38, 54, 124, 141, 166, 919}.
+
+*Nota:* `{}` indica que el repertorio no tiene una etiqueta específica para el uso enfático de «misma» en «a ti misma». Se conserva «pregúntate llegues» tal como aparece, sin añadir un nexo ni asignarle una relación de subordinación incierta.

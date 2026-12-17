@@ -1,0 +1,15 @@
+Las etiquetas de hablante se conservan sin anotar. Las etiquetas de construcciones que abarcan varias palabras se colocan en la palabra que las introduce o en su núcleo.
+
+Camarera(o): ¿En {73, 156, 906} qué {18, 171, 901} puedo {48, 49, 132, 141, 166, 196, 904, 916, 919} servirle {12, 38, 87, 138, 207, 901, 904, 914, 918}, señor {21, 23, 100, 902, 911}?
+Huésped: ¿Dónde {65, 171, 905} está {38, 49, 141, 904} el {1, 900} control {21, 114, 117, 902} remoto {32, 120, 123, 903} de {73, 156, 906} la {1, 900} TV {21, 114, 902}?
+Camarera(o): Está {38, 49, 141, 166, 904, 919} aquí {65, 905}, en {73, 156, 906} el {1, 900} escritorio {21, 114, 902}.
+Huésped: ¡Perfecto {31, 33, 92, 96, 165, 903, 910}!
+Camarera(o): ¿Algo {16, 92, 165,69, 172, 901} más {154, 905}?
+Huésped: Sí {68, 92, 165, 167, 905}, por {73, 155, 156, 905, 906} favor {21, 902}, ¿dónde {65, 171, 905} está {38, 49, 141, 904} el {1, 900} cobertor {21, 114, 117, 902}?
+Camarera(o): Está {38, 49, 141, 166, 904, 919} dentro {65, 905} del {4, 906} armario {21, 114, 902}, señor {21, 23, 100, 902, 911}.
+Huésped: ¡Ah {99, 911}, bien {66, 92, 96, 165, 905, 910}!
+Camarera(o): ¿Desea {38, 49, 127, 130, 141, 166, 172, 904, 919} otra {7} información {21, 22, 29, 902}?
+Huésped: No {69, 92, 148, 165, 167, 905}, nada {16, 92, 165, 167, 901} más {154, 905}.
+Camarera(o): ¡Qué {907} descanse {38, 57, 124, 166, 904, 919}!
+¡Con {73, 156, 906} permiso {21, 22, 165, 902}!
+Huésped: ¡Muchas {7, 109} gracias {21, 22, 165, 902}!

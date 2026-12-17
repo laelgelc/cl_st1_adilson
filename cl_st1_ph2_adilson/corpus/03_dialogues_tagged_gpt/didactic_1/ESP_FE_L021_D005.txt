@@ -1,0 +1,23 @@
+Huésped: Hola {93, 99, 910, 911}, ¡muchas {7, 109} gracias {21, 22, 902} por {73, 156, 906} venir {38, 44, 87, 138, 203, 904, 914, 918}!
+
+Camarera(o): ¿En {73, 156, 906} qué {18, 171, 901} puedo {48, 49, 132, 135, 141, 166, 904, 916, 919} servirle {12, 38, 87, 138, 196, 207, 901, 904, 914, 918}?
+
+Huésped: Creo {38, 42, 49, 127, 141, 166, 904, 919} que {85, 159, 179, 189, 907, 913, 915} el {1, 900} aire {21, 114, 117, 902} acondicionado {30, 120, 123, 903} no {69, 148, 905} funciona {38, 49, 141, 904}.
+
+Camarera(o): ¿Dónde {65, 171, 905} está {40, 49, 141, 904} el {1, 900} control {21, 114, 117, 902} remoto {30, 120, 123, 903}?
+
+Huésped: Está {40, 49, 141, 166, 904, 919} arriba {65, 74, 905, 906} de {73, 74, 156, 906} la {1, 900} cómoda {21, 114, 902}.
+
+Camarera(o): ¡Sí {68, 905}! Ahora {64, 905}, presione {38, 56.1, 124, 166, 904, 919} el {1, 900} botón {21, 114, 902} rojo {30, 36, 120, 123, 903} y {75, 162, 907} cierre {38, 56.1, 124, 166, 904, 919} las {1, 900} ventanas {21, 114, 902}.
+
+Huésped: ¡Ah {99, 911}, claro {68, 96, 905, 910}!
+
+Camarera(o): ¿Algo {16, 92, 165, 167, 172, 901} más {154, 905}, señor {21, 23, 100, 902, 911}?
+
+Huésped: No {69, 92, 148, 165, 167, 905}, nada {16, 901} más {154, 905}.
+
+Camarera(o): ¡Qué {907} disfrute {38, 57, 127, 166, 904, 919} su {6} estadía {21, 22, 902} en {73, 156, 906} el {1, 900} hotel {21, 114, 115, 902}!
+
+Huésped: ¡Muchas {7, 109} gracias {21, 22, 902}!
+
+*Se conserva «Qué» tal como aparece en el original. En «¡Qué disfrute…!», funciona como conjunción optativa y en la grafía normativa se escribe «Que», sin tilde.*

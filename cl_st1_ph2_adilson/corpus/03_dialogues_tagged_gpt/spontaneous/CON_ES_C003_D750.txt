@@ -1,0 +1,8 @@
+Y {75, 907} siempre {64, 905} me {12, 206, 901} ha {39, 50, 141, 904} toca'o {38, 50, 140, 211, 212, 904, 912, 918} de {73, 156, 157, 203, 906, 919} perder {38, 87, 138, 203, 904, 914, 918}.  
+Aunque {80, 907} me {12, 206, 901} gusta {38, 49, 127, 141, 904} ganas {21, 22, 902}, aunque {80, 907} sea {40, 57, 92, 167, 904} solamente {71, 905} a {73, 156, 906} los {1, 900} chinos {21, 23, 902}.  
+¿A {73, 156, 906} quién {18, 171, 901} le {12, 206, 901} suena {38, 49, 141, 904} el {1, 900} teléfono {21, 114, 117, 902}?  
+(Suena {38, 49, 141, 904} de {73, 156, 906} nuevo {64, 155, 905} el {1, 900} móvil {21, 114, 117, 902}).  
+(())  
+El {1, 900} móvil {21, 92, 114, 165, 167, 902}, tu {6} móvil {21, 92, 114, 165, 167, 902}.
+
+*«Ganas» se ha etiquetado como sustantivo según la forma transcrita, sin corregirla a «ganar». La marca `(())` se conserva sin etiqueta lingüística.*

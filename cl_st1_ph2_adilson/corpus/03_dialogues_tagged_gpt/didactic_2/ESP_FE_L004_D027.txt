@@ -1,0 +1,19 @@
+Las etiquetas de construcciones se colocan en su núcleo o nexo; en los tiempos compuestos, la etiqueta temporal va en el auxiliar. Se conserva la grafía original «adaptare», interpretada como un infinitivo por el contexto.
+
+Señora {21, 23, 100, 902, 911} Barton {20, 902}, ¿podría {48, 55, 132, 141, 166, 172, 904, 916, 919} decirnos {41, 87, 128, 138, 196, 207, 12, 901, 904, 914, 918} por {73, 156, 906} qué {18, 86, 901} han {39, 50, 141, 166, 904, 919} decidido {42, 127, 130, 140, 904, 918} incluir {38, 87, 124, 138, 193, 194, 904, 914, 918} productos {21, 114, 902} españoles {30, 37, 120, 123, 903} en {73, 156, 906} su {6} oferta {21, 902}?
+
+Quizás {70, 147, 150, 905, 917} ... la {1, 900} razón {21, 22, 117, 902} principal {30, 120, 123, 903} ha {39, 50, 141, 904} sido {40, 140, 904, 918} que {85, 159, 189, 907, 913} hemos {39, 50, 141, 166, 904, 919} percibido {43, 127, 140, 904, 918} el {1, 900} interés {21, 22, 902} del {4, 906} consumidor {21, 23, 902} británico {30, 37, 120, 123, 903} por {73, 156, 906} estos {5} productos {21, 114, 902} que {17, 84, 174, 901, 909} conocía {42, 52, 127, 141, 166, 904, 919} y {75, 907, 162} apreciaba {38, 52, 127, 141, 166, 904, 919}, pero {77, 162, 907} que {17, 84, 174, 901, 909} no {69, 148, 905} encontraba {38, 52, 141, 166, 904, 919} aquí {65, 905}.
+
+Entonces {95, 160, 907, 910}, ¿qué {9, 171} consejo {21, 22, 902} daría {38, 55, 141, 904} usted {10, 110, 112, 901} a {73, 156, 906} nuestros {6} exportadores {21, 23, 902}?
+
+El {1, 900} exportador {21, 23, 117, 902} debería {48, 55, 133, 141, 904, 916} ser {40, 87, 138, 196, 904, 914, 918} más {154, 905} agresivo {31, 33, 903}, viajar {44, 87, 124, 138, 196, 904, 914, 918} más {67, 154, 905} al {4, 906} Reino {20, 115, 902} Unido {20, 902} y {75, 161, 907} facilitar {87, 124, 126, 138, 196, 904, 914, 918} información {21, 22, 902} sobre {73, 156, 906} sus {6} productos {21, 114, 902}. ¡Ah {99, 911}!, y {75, 162, 907} hay {46, 49, 90, 141, 904} que {48, 133, 916} adaptare {38, 87, 124, 138, 196, 904, 914, 918} al {4, 906} mercado {21, 22, 902}.
+
+Desde {73, 156, 906} su {6} punto {21, 902} de {73, 156, 906} vista {21, 902}, ¿qué {9, 171} productos {21, 114, 117, 902} tendrían {38, 55, 141, 904} más {109} posibilidades {21, 22, 902} en {73, 156, 906} este {5} mercado {21, 22, 902}?
+
+Todos {109, 165, 167} los {1, 900} que {17, 84, 173, 901, 909} tengan {38, 57, 904} una {2, 900} buena {30, 33, 119, 903} relación {21, 22, 902} calidad {21, 22, 902}/precio {21, 22, 902} y {75, 161, 907}, probablemente {70, 150, 905, 917}, los {1, 900} que {17, 84, 173, 901, 909} sean {40, 57, 904} más {154, 905} originales {31, 33, 903}.
+
+Finalmente {64, 905}, ¿qué {18, 171, 901} sugeriría {41, 55, 129, 141, 166, 904, 919} a {73, 156, 906} los {1, 900} exportadores {21, 23, 902} que {17, 84, 173, 901, 909} deseen {57, 127, 130, 904} ponerse {13, 38, 87, 91, 138, 193, 207, 901, 904, 914, 918} en {73, 156, 906} contacto {21, 22, 902} con {73, 156, 906} ustedes {10, 901}?
+
+La {1, 900} forma {21, 22, 117, 902} más {154, 903, 905, 121} fácil {30, 33, 120, 903} es {40, 49, 141, 904} enviar {38, 87, 124, 138, 904, 914, 918} una {2, 900} carta {21, 114, 902} al {4, 906} jefe {21, 23, 902} del {4, 906} departamento {21, 116, 902} de {73, 156, 906} compras {21, 27, 29, 902}, remitiendo {38, 88, 124, 139, 904, 918} muestras {21, 114, 902} y {75, 161, 907} la {1, 900} lista {21, 902} de {73, 156, 906} precios {21, 22, 902}.
+
+Muchas {7, 109} gracias {21, 22, 165, 902} por {73, 156, 906} sus {6} consejos {21, 22, 902} y {75, 161, 907} sugerencias {21, 22, 29, 902}, señora {21, 23, 100, 902, 911} Barton {20, 902}.

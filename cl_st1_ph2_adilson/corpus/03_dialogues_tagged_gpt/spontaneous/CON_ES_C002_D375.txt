@@ -1,0 +1,19 @@
+Las etiquetas de estructura se colocan en la palabra que introduce la construcción o en su núcleo. Se conserva la grafía original y se dejan sin etiquetar los fragmentos truncados.
+
+B: ah {99, 911} , Janet {20, 100, 902, 911} , a {39, 50, 141, 904} sido {40, 140, 904, 918} un {2, 900} placer {21, 22, 902} conversar {38, 41, 87, 138, 904, 914, 918} contigo {10, 901} , me {13, 206, 901} supongo {38, 42, 49, 127, 141, 166, 904, 919} que {85, 159, 179, 907, 913, 915} quie- .
+
+A1: de {66, 73, 155, 156, 165, 905, 906} la {1, 900} misma {30, 119, 903} manera {21, 22, 902} , Raúl {20, 100, 902, 911} , sí {68, 905} , saludar {38, 124, 138, 904, 918} a {73, 156, 906} su {6} pa- sí {68, 905} , Coco {20, 117, 170, 902, 919} creo {38, 42, 49, 127, 141, 166, 904, 919} que {85, 159, 179, 189, 907, 913, 915} quiere {38, 49, 127, 130, 141, 904} saludar {38, 87, 124, 138, 193, 904, 914, 918} al {4, 906} señor {21, 23, 902} Amaniel {20, 902} &=laugh {105, 911} .
+
+B: cómo {66, 165, 171, 905} ?
+
+B: claro {96, 165, 910} .
+
+B: claro {96, 165, 910} , entonces {95, 160, 907, 910} de {73, 156, 165, 906} mi {6} parte {21, 902} .
+
+B: reciban {38, 56.1, 166, 904, 919} saludan {38, 49, 124, 141, 904} ustedes {10, 110, 112, 901} un {2, 900} cariñoso {30, 33, 119, 903} saludo {21, 22, 29, 902} de {73, 156, 906} Sonia {20, 902} y {75, 161, 907} las {1, 900} bebes {21, 23, 902} .
+
+A1: muchas {7, 109} gracias {21, 22, 165, 902} .
+
+B: y {75, 907} enseguida {64, 905} te {12, 206, 901} paso {38, 49, 124, 141, 166, 904, 919} con {73, 103, 156, 906, 911} , con {73, 103, 156, 906, 911} tu {6} papá {21, 23, 902} de {73, 156, 906} Coco {20, 902} , en {73, 156, 906} este {5} momento {21, 22, 902} , listo {98, 223, 910} , gracias {21, 22, 103, 165, 902, 911} , gracias {21, 22, 103, 165, 902, 911}.
+
+A1: okey {96, 910} , salu- saludos {21, 22, 29, 104, 165, 902, 911} para {73, 156, 906} todos {16, 109, 901} , gracias {21, 22, 165, 902} .

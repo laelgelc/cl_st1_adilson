@@ -1,0 +1,22 @@
+Las etiquetas de las locuciones se colocan al final de la expresión. Los nombres de los hablantes se conservan sin etiquetar.
+
+TELEFONISTA: Prodex {20, 116, 902}, buenos {30, 33, 119, 903} días {21, 92, 165, 902}.  
+SEÑOR B.A.I.: Buenas {30, 33, 119, 903} tardes {21, 92, 165, 902}. Quisiera {38, 58, 127, 130, 166, 904, 919} hablar {38, 41, 87, 138, 193, 904, 914, 918} con {73, 156, 906} el {1, 900} contable {21, 23, 902}, por favor {155, 905}.  
+TELEFONISTA: ¿De parte de {74, 906} quién {18, 92, 165, 171, 901}?  
+SEÑOR B.A.I.: Soy {40, 49, 141, 166, 904, 919} Bernardo {20, 902} Aurrecoechea {20, 902} Iturrigorri {20, 902}.  
+TELEFONISTA: ¿Aurrechea {20, 92, 107, 165, 172, 902, 911}...?  
+SEÑOR B.A.I.: Aurrecoechea {20, 902} Iturrigorri {20, 92, 165, 902}.  
+TELEFONISTA: Sí {68, 92, 165, 905}... un {2, 900} momentito {21, 92, 165, 219, 902, 912}, por favor {155, 905}.  
+TELEFONISTA: ¿Sr. {21, 23, 100, 902, 911} Aurrechea {20, 92, 100, 165, 172, 902, 911}?...  
+SEÑOR B.A.I.: Aurrecoechea {20, 92, 165, 902}...  
+TELEFONISTA: Sí {68, 92, 165, 905}, perdone {38, 56.1, 166, 904, 919}. La {1, 900} Sra. {21, 23, 117, 902} Moreno {20, 117, 902} está {39, 49, 59, 141, 904} hablando {38, 41, 59, 139, 904, 918} por {73, 156, 906} otra {7, 109} linea {21, 28, 902}, en cuanto {81, 907} ter-mine {38, 47, 57, 166, 904, 919} le {11, 206, 901, 919} paso {38, 49, 141, 166, 904, 919}.  
+TELEFONISTA: Marta {20, 100, 902, 911}, el {1, 900} Sr. {21, 23, 117, 902} Auchea {20, 117, 902} quiere {38, 49, 127, 130, 141, 904} hablar {38, 41, 87, 138, 193, 904, 914, 918} contigo {10, 901}.  
+MARTA MORENO: ¿Diga {38, 41, 56.1, 166, 172, 211, 904, 919}?  
+SEÑOR B.A.I.: Buenas {30, 33, 119, 903} tardes {21, 92, 165, 902}, soy {40, 49, 141, 166, 904, 919} Bernardo {20, 902} Aurrecoechea {20, 902} Iturrigorri {20, 902} de {73, 156, 906} Lamsa {20, 116, 902}.  
+MARTA MORENO: Buenas {30, 33, 119, 903} tardes {21, 92, 165, 902}.  
+SEÑOR B.A.I.: Llamaba {38, 41, 52, 141, 166, 904, 919} porque {78, 907} he {39, 50, 141, 166, 904, 919} comprobado {38, 42, 50, 140, 904, 918} un {2, 900} olvido {21, 22, 29, 902} en {73, 156, 906} su {6} última {30, 35, 119, 123, 903} factura {21, 114, 902}. No {69, 148, 905} han {39, 50, 141, 166, 904, 919} tomado {38, 42, 50, 140, 904, 918} en {73, 156, 906} cuenta {21, 902} el {1, 900} descuento {21, 22, 29, 902} del {4, 906} 3% {8.1, 109}.  
+MARTA MORENO: Espere {38, 56.1, 166, 904, 919} un {2, 900} momento {21, 902}, por favor {155, 905}. Voy {39, 49, 137, 141, 166, 904, 919} a {73, 137, 156, 906} coger {38, 124, 137, 138, 904, 918} su {6} expediente {21, 114, 902}... Es {40, 49, 141, 166, 904, 919} la {1, 900} 32-5D, ¿verdad {107, 223, 910, 911}?  
+SEÑOR B.A.I.: Sí {68, 92, 165, 167, 905}, ésa {15, 901} es {40, 49, 141, 167, 904}.  
+MARTA MORENO: Efectivamente {68, 92, 96, 146, 165, 167, 905, 910, 917}... No {69, 148, 905} se {91, 206, 901} preocupe {38, 56.2, 127, 166, 904, 919}, hoy {64, 905} mismo {71, 153, 905, 917} le {12, 206, 901} mando {38, 49, 124, 141, 166, 904, 919} otra {7, 109} factura {21, 114, 902} rectificada {38, 120, 124, 140, 176, 904, 918}.  
+SEÑOR B.A.I.: Gracias {99, 911}.  
+MARTA MORENO: Adiós {98, 99, 910, 911}.

@@ -1,0 +1,19 @@
+*Las etiquetas de hablante se conservan sin anotar. Los rasgos de oración se indican en la palabra que los activa o, si no hay verbo, en el núcleo de la expresión.*
+
+Srita. Trejo: ¡Buenas {30, 33, 119, 903} tardes {21, 165, 902}!
+
+Prof. González: ¡Buenas {30, 33, 119, 903} tardes {21, 165, 902}!
+
+Srita. Trejo: ¿Es {40, 49, 141, 172, 904} usted {10, 110, 112, 901} el {1, 900} profesor {21, 23, 902} de {73, 156, 906} español {21, 902}?
+
+Prof. González: Sí {68, 92, 165, 167, 905}, soy {40, 49, 141, 166, 904, 919} el {1, 900} profesor {21, 23, 902} Andrés {20, 902} González {20, 902}.
+
+Srita. Trejo: ¿De {73, 156, 906} dónde {65, 171, 905} es {40, 49, 141, 904} usted {10, 110, 112, 901}, profesor {21, 23, 100, 902, 911}?
+
+Prof. González: Soy {40, 49, 141, 166, 904, 919} de {73, 156, 906} Bolivia {20, 115, 902}.
+
+Srita. Trejo: Profesor {21, 23, 100, 902, 911} González {20, 100, 902, 911}, le {12, 206, 901} presento {38, 49, 124, 141, 166, 904, 919} a {73, 156, 906} la {1, 900} coordinadora {21, 23, 902} del {4, 906} departamento {21, 116, 902} de {73, 156, 906} español {21, 902}, la {1, 900} profesora {21, 23, 902} Susana {20, 902} Ortiz {20, 902}.
+
+Prof. González: Mucho {7, 109} gusto {21, 22, 165, 902}, profesora {21, 23, 100, 902, 911} Ortiz {20, 100, 902, 911}.
+
+Profa. Ortiz: Igualmente {66, 92, 165, 167, 905}.

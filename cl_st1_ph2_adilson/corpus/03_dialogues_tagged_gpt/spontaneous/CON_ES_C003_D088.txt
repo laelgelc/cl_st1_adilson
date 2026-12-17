@@ -1,0 +1,16 @@
+Las etiquetas de construcción se colocan en la palabra que introduce la estructura o, si no hay introductor, en su núcleo. Se conservan las marcas de transcripción y los fragmentos truncados.
+
+¿Cuánto {18, 171, 901} llevas {38, 49, 141, 166, 904, 919}?  
+A {73, 156, 906} eso {15, 19, 901} le {12, 206, 901} pones {38, 49, 124, 141, 166, 904, 919} interlineado {21, 28, 902} uno {8.1} coma {21, 902} cinco {8.1} y {75, 162, 907} llega {38, 49, 141, 166, 904, 919} a {73, 156, 906} dos {8.1} hojas {21, 114, 902}, eh {99, 223, 910, 911}.  
+Pero {77, 907} el {1, 103, 900, 911} interna- el {1, 103, 168, 900, 911, 919} in ter li neado {21, 28, 902}, ¿podemos {48, 49, 132, 141, 166, 172, 904, 916, 919} hablar {38, 41, 87, 138, 196, 904, 914, 918} de {73, 156, 906} cuánto {18, 86, 901} es {40, 49, 141, 166, 904, 919}?  
+Uno {8.1, 92, 165, 167} y {75, 161, 907} medio {8.4}.  
+En {73, 156, 165, 906} el {1, 900} trabajo {21, 902}.  
+Uhh {99, 911}.  
+(Bostezo)  
+El {1, 900} (()) le {12, 206, 901} gusta {38, 49, 141, 904} trabajar {38, 87, 124, 138, 904, 914, 918}.  
+(())  
+(Voces indistintas)  
+Habla {38, 41, 56.1, 166, 904, 919} un {2, 152, 155, 900, 905, 917} poquito {67, 152, 155, 219, 905, 912, 917} más {154, 905} alto {66, 905}.  
+Vale {96, 103, 223, 910, 911} vale {96, 103, 223, 910, 911}.  
+Pumpum {103, 911}, pumpum {103, 911}.  
+(())

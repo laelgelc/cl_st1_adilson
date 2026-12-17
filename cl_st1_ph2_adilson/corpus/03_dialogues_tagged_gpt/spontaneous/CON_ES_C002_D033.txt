@@ -1,0 +1,12 @@
+B: para {83, 907} que {83, 192, 907, 913} tenga {38, 57, 166, 904, 919} los {1, 900} ojos {21, 114, 902} verdes {30, 36, 120, 123, 903} .  
+A: que {} me {12, 206, 901} salga {38, 57, 166, 904, 919} así {66, 72, 905, 917} de {73, 156, 906} estudioso {31, 903}, como {158, 907} Philip {20, 23, 902} .  
+A: perdió {38, 51, 141, 166, 904, 919} el {1, 900} año {21, 902} +...  
+B: igual {66, 92, 165, 167, 905} .  
+B: te {206, 901} quita- {38, 904} Perdió {38, 51, 141, 166, 172, 904, 919} ?  
+A: perdió {38, 51, 92, 141, 166, 167, 904, 919}.  
+B: y {75, 92, 165, 167, 907}?  
+B: ahí {65, 905} ya {64, 905} no {69, 148, 905} lo {11, 206, 901} van {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} recibir {38, 124, 138, 904, 918}!  
+A: ahí {65, 905} que {} se {13, 91, 206, 901} quede {38, 57, 166, 904, 919}, madre {21, 23, 100, 902, 911}.  
+A: a {73, 156, 168, 906, 919} mí {10, 901} ya {64, 905} me {12, 206, 901} importa {38, 49, 141, 166, 904, 919} +...
+
+Las llaves vacías marcan el *que* optativo independiente, para el que el inventario no ofrece una etiqueta específica. En el fragmento truncado «te quita-» no se asigna a *te* una función de complemento directo o indirecto.

@@ -1,0 +1,7 @@
+La {900, 1} reunión {902, 21, 27, 29, 117, 118} con {906, 73, 156} el {900, 1} director {902, 21, 23, 114} puede {904, 916, 48, 49, 132, 141} ser {904, 914, 918, 38, 87, 125, 138, 196} el {900, 1} lunes {902, 21} por {906, 73, 156} la {900, 1} tarde {902, 905, 21, 64, 155}.
+
+También {905, 68, 71} puede {904, 916, 919, 48, 49, 132, 141, 166} ser {904, 914, 918, 38, 87, 125, 138, 196} el {900, 1} martes {902, 21} por {906, 73, 156} la {900, 1} mañana {902, 905, 21, 64, 155}.
+
+Sí {905, 68, 92, 165, 167}, porque {907, 78} el {900, 1} martes {902, 21} por {906, 73, 156} la {900, 1} tarde {902, 905, 21, 64, 155} no {905, 69, 148} tiene {904, 919, 38, 49, 141, 166} tiempo {902, 21, 22}, tiene {904, 919, 38, 49, 141, 166} una {900, 2} comida {902, 21} y {907, 75, 162} luego {905, 64} se {901, 91, 206} va {904, 919, 38, 44, 49, 141, 166} a {906, 73, 156} Bruselas {902, 20, 115}.
+
+Las etiquetas {905, 64, 155} al final de «por la tarde» y «por la mañana» corresponden a la expresión completa. «Ser» se etiqueta como verbo léxico de ocurrencia porque en este contexto equivale a «tener lugar».

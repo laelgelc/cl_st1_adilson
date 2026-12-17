@@ -1,0 +1,8 @@
+Las etiquetas de hablante se conservan sin anotar. Los códigos de construcciones y locuciones se colocan en la palabra que las introduce o en su núcleo.
+
+Huésped: Perdón {99, 911}, ¿dónde {65, 171, 905} está {40, 49, 141, 904} la {1, 900} piscina {21, 114, 115, 117, 902}?  
+Camarera(o): En {73, 92, 156, 165, 167, 906} el {1, 900} piso {21, 114, 115, 902} superior {30, 120, 123, 903}, señor {21, 23, 100, 902, 911}, al {4, 74, 906} lado {21, 115, 902} del {4, 906} gimnasio {21, 114, 115, 902}.  
+Huésped: ¡Muchas {7, 109, 165} gracias {21, 22, 902}! También {68, 905} me {12, 206, 901} gustaría {38, 55, 127, 141, 904} saber {38, 42, 87, 127, 138, 904, 914, 918} si {86, 159, 907} hay {46, 49, 90, 141, 904} una {2, 900} peluquería {21, 114, 115, 902} en {73, 156, 906} el {1, 900} hotel {21, 114, 115, 902}.  
+Camarera(o): ¿La {1, 165, 900} peluquería {21, 114, 115, 902}? Está {40, 49, 141, 166, 904, 919} en {73, 156, 906} la {1, 900} planta {21, 114, 115, 902} baja {30, 120, 123, 903}, enfrente {65, 74, 905, 906} del {4, 906} centro {21, 114, 115, 902} de {73, 156, 906} convenciones {21, 902}.  
+Huésped: ¡Muchas {7, 109, 165} gracias {21, 22, 902}!  
+Camarera(o): ¡De {73, 155, 156, 165, 905, 906} nada {16, 901}!

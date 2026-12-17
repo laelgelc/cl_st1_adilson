@@ -1,0 +1,11 @@
+Los rótulos de hablante se conservan sin etiquetar. Las etiquetas de construcción se colocan en la palabra que las introduce o en su núcleo.
+
+**Servicio de habitaciones:** Señor {902, 21, 23, 100, 911}, servicio {902, 21} de {906, 73, 156} habitaciones {902, 21, 114, 115}.
+
+**Huésped:** Sí {905, 68}, puede {904, 48, 49, 132, 141, 166, 916, 919} dejar {904, 38, 87, 124, 138, 196, 914, 918} la {900, 1} comida {902, 21, 114} en {906, 73, 156} la {900, 1} mesa {902, 21, 114}.
+
+**Servicio de habitaciones:** Buenas {903, 30, 33, 119} noches {902, 21, 165}, servicio {902, 21, 165} de {906, 73, 156} habitaciones {902, 21, 114, 115}. ¿Dígame {904, 38, 41, 56.1, 128, 166, 207, 919; «me»: 901, 12}?
+
+**Huésped:** Por {906, 73, 156} favor {902, 21; «Por favor»: 905, 155}, ¿puede {904, 48, 49, 132, 141, 166, 172, 916, 919} pedirle {904, 38, 41, 87, 129, 138, 196, 207, 914, 918; «le»: 901, 12} a {906, 73, 156} alguien {901, 16} que {907, 85, 159, 178, 190, 913} recoja {904, 38, 49, 57, 124, 166, 919} los {900, 1} platos {902, 21, 114} de {906, 73, 156} la {900, 1} 907 {92, 167}?
+
+**Servicio de habitaciones:** Claro {96, 910}. En {906, 73, 156} este {5} momento {902, 21} la {900, 1} camarera {902, 21, 23, 117} los {901, 11, 206} recogerá {904, 38, 54, 124, 141}.

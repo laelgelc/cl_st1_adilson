@@ -1,0 +1,6 @@
+B: y {75, 907} lo {3} único {30, 903} que {17, 84, 174, 901, 909} tendrían {48, 55, 133, 141, 166, 904, 916, 919} que {48, 133} hacer {38, 87, 124, 138, 196, 904, 914, 918} sería {40, 55, 141, 904} pagarle {12, 38, 87, 124, 138, 207, 901, 904, 914, 918} el {1, 900} pasaje {21, 902} , no {69, 148, 905} más {71, 155, 905} .  
+A: claro {68, 92, 96, 165, 167, 905, 910} .  
+A: quizás {70, 147, 150, 905, 917} pues {101, 223, 910, 911} , a {73, 156, 906} lo {3} mejor {70, 147, 150, 155, 905, 917} +...  
+B: cuánto {67, 171, 905} vale {38, 49, 141, 904} el {1, 900} pasaje {21, 117, 902} de {73, 156, 906} aquí {65, 905} para {73, 156, 906} allá {65, 905} , oye {56.1, 97, 223, 910} ?
+
+Las etiquetas de locución se consignan en el último componente de «no más» y «a lo mejor». En «cuánto vale», «cuánto» funciona como adverbio interrogativo de cantidad.

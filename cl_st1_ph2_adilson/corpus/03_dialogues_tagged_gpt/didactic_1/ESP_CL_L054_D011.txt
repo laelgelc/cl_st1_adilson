@@ -1,0 +1,7 @@
+¿​Qué {18, 171, 901} te {12, 206, 901} pasa {38, 46, 49, 125, 141, 904}?
+
+Estoy {39, 49, 59, 141, 166, 904, 919} trabajando {38, 124, 139, 904, 918} 14 {8.1} horas {21, 902} por {73, 156, 906} día {21, 902}. No {69, 148, 905} aguanto {38, 49, 141, 166, 904, 919} más {67, 154, 905}. Estoy {40, 49, 141, 166, 904, 919} al {4, 74, 906} borde {21, 902} de {73, 156, 906} un {2, 900} ataque {21, 22, 902} de {73, 156, 906} nervios {21, 22, 902}.
+
+Bueno {93, 223, 910}, descansa {38, 56.1, 124, 166, 904, 919} un {2, 900} poco {67, 152, 155, 905, 917} más {67, 154, 905}, no {69, 148, 905} trabajes {38, 56.2, 57, 124, 166, 904, 919} tanto {67, 905} y {75, 162, 907} tómate {38, 56.1, 91, 124, 166, 207, 901, 904, 919} unas {2, 900} vacaciones {21, 902}.
+
+Las etiquetas de locución se anclan en «al» para «al borde de» y en «poco» para «un poco». En «tómate», las etiquetas 207 y 901 corresponden al clítico «-te».

@@ -1,0 +1,9 @@
+¿Eh {99, 911}?
+Que {159, 907} te {11, 206, 901} están {39, 49, 59, 92, 141, 166, 904, 919} grabando {38, 124, 139, 904, 918}.
+Te {12, 103, 206, 901, 911} indicao' {38, 41, 103, 140, 167, 211, 212, 904, 911, 912, 918}, te {12, 103, 206, 901, 911} indicao' {38, 41, 103, 140, 167, 211, 212, 904, 911, 912, 918}.
+Que {159, 907} te {11, 206, 901} están {39, 49, 59, 92, 141, 166, 904, 919} grabando {38, 124, 139, 904, 918}
+@nombre propio {20, 100, 103, 902, 911}, @nombre propio {20, 100, 103, 902, 911}.
+¿Me {12, 206, 901} estás {39, 49, 59, 92, 141, 166, 172, 904, 919} indicando {38, 41, 139, 904, 918} a {73, 156, 906} mi {10, 901}?
+Si {68, 92, 165, 167, 905}, te {11, 206, 901} están {39, 49, 59, 92, 141, 166, 904, 919} grabando {38, 124, 139, 904, 918}.
+
+Se conserva la grafía original: «Si» se interpreta como afirmación, «mi» como pronombre tónico e «indicao'» como participio reducido con auxiliar no expreso.

@@ -1,0 +1,9 @@
+¡Buenos {903, 30, 33, 119} días {902, 21, 92, 165}, señor {902, 21, 23, 100, 911} Fernández {902, 20, 100, 911}!, ¿Cómo {905, 171} está {904, 40, 49, 141} usted {901, 10, 110, 112}?
+
+Muy {905, 72, 917} bien {905, 66, 92, 165, 167}, gracias {99, 911}. Mire {904, 56.1, 97, 166, 223, 910, 919}, le {901, 12, 206} presento {904, 38, 49, 124, 141, 166, 919} a {906, 73, 156} maría {902, 20} Sánchez {902, 20}, la {900, 1} nueva {903, 30, 35, 119, 123} secretaria {902, 21, 23}.
+
+Encantando {904, 38, 139, 918} de {906, 73, 156} conocerla {904, 38, 87, 138, 201, 203, 914, 918, 901, 11, 207}. Me {901, 13, 206} llamo {904, 38, 49, 91, 141, 166, 919} Fernando {902, 20} Gómez {902, 20} y {907, 75, 162} soy {904, 40, 49, 141, 166, 919} el {900, 1} responsable {902, 21, 23} de {906, 73, 156} administración {902, 21, 22, 27, 29}.
+
+Mucho {7, 109} gusto {902, 21, 22, 92, 165}, señor {902, 21, 23, 100, 911} Gómez {902, 20, 100, 911}.
+
+*Nota: «Encantando» se conserva tal como aparece y se etiqueta como gerundio por su forma. La etiqueta 201 en «conocerla» refleja la lectura contextual «Encantado de conocerla».*

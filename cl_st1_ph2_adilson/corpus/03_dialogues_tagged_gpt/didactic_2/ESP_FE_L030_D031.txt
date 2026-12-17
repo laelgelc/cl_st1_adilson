@@ -1,0 +1,5 @@
+﻿Para {73, 156, 906} mí {10, 901} lo {3} más {154, 905} importante {33, 121, 903} es {40, 49, 141, 904} el {1, 900} motor {21, 114, 902}; me {12, 206, 901} gustan {38, 49, 127, 141, 904} los {1, 900} coches {21, 114, 117, 902} potentes {30, 120, 123, 903}.  
+Sí {68, 92, 165, 167, 905}, a {73, 156, 906} mí {10, 901} también {68, 92, 165, 167, 905}, pero {77, 162, 907} también {68, 905} tengo {38, 49, 141, 166, 904, 919} muy {72, 905, 917} en {73, 156, 906} cuenta {21, 22, 902} el {1, 900} preciso {21, 902}.  
+Pues {93, 223, 910} para {73, 156, 906} mí {10, 901} lo {3} más {154, 905} importante {33, 121, 903} es {40, 49, 141, 904} el {1, 900} consumo {21, 27, 29, 902}. Yo {10, 110, 111, 901}, si {79, 907} tengo {38, 49, 141, 166, 904, 919} dinero {21, 902}, prefiero {38, 49, 127, 130, 141, 904} un {2, 900} diesel {21, 114, 902}.
+
+*Se conserva «preciso» tal como figura en la transcripción. Se etiqueta como sustantivo porque, en este contexto, parece corresponder a «precio».*

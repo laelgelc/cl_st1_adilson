@@ -1,0 +1,7 @@
+¡Hola {99, 911}, Juan {20, 100, 902, 911}! ¿Qué {171, 165, 92} tal {66, 905} anoche {64, 905} el {1, 900} cierto {21, 902} de {73, 156, 906} rock {21, 902}?
+
+El {1, 900} concierto {21, 902} bien {66, 92, 165, 905}, pero {77, 162, 907} yo {10, 110, 111, 901} grité {38, 51, 124, 141, 904} mucho {67, 905} y {75, 162, 907} además {905} bebí {38, 51, 124, 141, 166, 904, 919} un {2, 900} par {21, 25, 902} de {73, 156, 906} cervezas {21, 114, 902} muy {72, 905, 917} frías {30, 120, 903} y {75, 907}…
+
+¡Uy {99, 911}, pues {93, 223, 910} cuídate {13, 38, 56.1, 91, 124, 166, 207, 901, 904, 919}! Toma {38, 56.1, 124, 166, 904, 919} un {2, 900} vaso {21, 114, 902} de {73, 156, 906} leche {21, 114, 902} caliente {30, 120, 903} y {75, 162, 907} quédate {13, 38, 56.1, 91, 166, 207, 901, 904, 919} en {73, 156, 906} casa {21, 114, 115, 902}.
+
+*Se conserva «cierto» tal como aparece en la entrada. Se etiqueta por su función nominal en «el cierto de rock»; la respuesta «El concierto» sugiere que se trata de un error de transcripción.*

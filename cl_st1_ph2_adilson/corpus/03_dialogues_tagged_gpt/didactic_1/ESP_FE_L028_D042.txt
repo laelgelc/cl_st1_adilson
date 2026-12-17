@@ -1,0 +1,13 @@
+Conservo la grafía del diálogo: «si» y «Si» se etiquetan como afirmaciones por su función en contexto. Marco las interrogativas y las construcciones verbales en su núcleo finito, las subordinadas con «que» en el nexo y las locuciones en su primer componente.
+
+Oye {97, 223, 910}, ¿has {39, 50, 141, 166, 172, 904, 919} visto {38, 43, 140, 904, 918} la {1, 900} factura {21, 114, 902} del {4, 906} teléfono {21, 902} de {73, 156, 906} estos {5} dos {8.1} últimos {30, 35, 119, 123, 903} meses {21, 902}? ¿Cómo {905} es {40, 49, 141, 171, 904} posible {31, 132, 903, 916} que {85, 159, 184, 190, 907, 913, 915} hayamos {39, 57, 166, 904, 919} pagado {38, 124, 140, 904, 918} tanto {67, 905}?
+
+Muy {72, 905, 917} fácil {31, 33, 92, 165, 167, 903}. Yo {10, 110, 111, 901} hice {38, 51, 124, 141, 904} varias {7, 109} llamadas {21, 27, 29, 902} a {73, 156, 906} Japón {20, 115, 902}.
+
+¿No {69, 148, 905} te {13, 206, 901} acuerdas {38, 42, 49, 92, 127, 141, 166, 167, 172, 904, 919}?
+
+Ah {99, 911}, si {68, 92, 165, 167, 905}, es {40, 49, 141, 166, 904, 919} verdad {21, 22, 902}.
+
+¿Y {75, 162, 907} tú {10, 110, 112, 901} no {69, 148, 905} te {13, 206, 901} acuerdas {38, 42, 49, 127, 141, 172, 904} de {73, 156, 906} todas {7, 109} las {1, 900} llamadas {21, 27, 29, 902} a {73, 156, 906} Irlanda {20, 115, 902} para {73, 156, 906} hablar {38, 41, 87, 138, 203, 904, 914, 918} con {73, 156, 906} tus {6} padres {21, 23, 902}?
+
+Si {68, 92, 103, 165, 167, 905, 911}, si {68, 92, 103, 165, 167, 905, 911}, pero {77, 162, 907} de {73, 155, 156, 905, 906} todas {7, 109} formas {21, 902}, sólo {71, 905} hablé {38, 41, 51, 141, 166, 904, 919} con {73, 156, 906} ellos {10, 901} dos {8.1} o {76, 161, 907} tres {8.1} veces {21, 25, 902}. No {69, 147, 148, 905, 917} sé {38, 42, 49, 127, 141, 166, 904, 919}, me {12, 206, 901} parece {40, 49, 131, 136, 141, 904, 916} excesivo {31, 33, 903} que {85, 159, 182, 190, 907, 913, 915} hayamos {39, 57, 166, 904, 919} pagado {38, 124, 140, 904, 918} tanto {67, 905}...

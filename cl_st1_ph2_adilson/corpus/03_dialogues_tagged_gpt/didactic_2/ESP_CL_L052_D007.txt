@@ -1,0 +1,7 @@
+¿Está {40, 49, 141, 172, 904} Celia {20, 23, 117, 902}?
+No {69, 92, 148, 165, 167, 905}, se {91, 206} ha {39, 50, 141, 166, 904, 919} equivocado {38, 50, 140, 904, 918}.
+¿No {69, 148, 905} es {40, 49, 141, 166, 172, 904, 919} el {1, 900} nuevo {30, 35, 123, 903}, uno {8.1}, cuatro {8.1}, dos {8.1}, tres {8.1}, cincuenta {8.1} y {75, 161, 907} seis {8.1}, onde {}?
+No {69, 92, 103, 148, 165, 167, 905, 911}, no {69, 103, 148, 905, 911}, se {91, 206} equivoca {38, 49, 141, 166, 904, 919}.
+Ah {99, 911}, perdone {38, 56.1, 166, 904, 919}.
+
+Nota: Se conserva la transcripción original. «Nuevo» se etiqueta según su forma escrita, aunque la serie numérica sugiere «nueve». «Onde» queda sin etiqueta porque su lectura en ese contexto es incierta.

@@ -1,0 +1,9 @@
+Mira {38, 56.1, 97, 166, 223, 904, 910, 919}, mamá {21, 23, 100, 902, 911}, quiero {38, 49, 127, 130, 141, 166, 904, 919} presentarte {11, 38, 87, 124, 138, 193, 207, 901, 904, 914, 918} a {73, 156, 906} nuestro {6} decano {21, 23, 902}. Ahora {64, 905} está {40, 49, 141, 166, 904, 919} solo {31, 903} (…)
+  
+Señor {21, 23, 100, 902, 911} Palacios {20, 100, 902, 911}, le {12, 206, 901} presento {38, 49, 124, 141, 166, 904, 919} a {73, 156, 906} mi {6} madre {21, 23, 902}: Ángela {20, 902} Ruiz {20, 902}.
+  
+Encantada {31, 92, 165, 167, 903} de {73, 156, 906} conocerle {11, 38, 42, 87, 127, 138, 201, 203, 207, 901, 904, 914, 918, 919}, Señor {21, 23, 100, 902, 911} Palacios {20, 100, 902, 911}.
+  
+Encantado {31, 92, 165, 167, 903}.
+
+En «presentarte», se interpreta *te* como complemento directo porque, en el turno siguiente, la persona presentada al decano es la madre. La lectura inversa, con *te* como complemento indirecto, también es gramatical. En «conocerle», *le* funciona como complemento directo (leísmo de cortesía).

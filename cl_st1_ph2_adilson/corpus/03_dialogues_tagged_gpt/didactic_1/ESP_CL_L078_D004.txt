@@ -1,0 +1,5 @@
+¿A {73, 156, 906} qué {18, 171, 901} no {69, 148, 905} sabes {38, 42, 49, 127, 141, 166, 904, 919} cuál {18, 86, 901} es {40, 49, 141, 904} la {1, 900} diferencia {21, 22, 117, 902} entre {73, 156, 906} estas {5} dos {8.1, 92, 167}?
+¿Estas {5} dos {8.1, 92, 165, 167, 172}? ¿De {73, 156, 906} qué {18, 171, 901} me {12, 206, 901} hablas {38, 41, 49, 141, 166, 904, 919}?
+De {73, 156, 906, 92, 165, 167} estas {5} dos {8.1} medias {21, 114, 902} de {73, 156, 906} seda {21, 114, 902}.
+
+**Nota:** Se conserva la tilde de «A qué» tal como aparece en el original. Si la apertura se interpreta como la fórmula de reto «¿A que no sabes…?», ese «que» no es interrogativo y la pregunta es polar. En «estas dos» se analiza «estas» como determinante de un sustantivo elidido («medias»).

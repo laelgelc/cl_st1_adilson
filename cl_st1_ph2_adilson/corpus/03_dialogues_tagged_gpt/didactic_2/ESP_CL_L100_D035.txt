@@ -1,0 +1,47 @@
+Conservo las grafías del original, incluidas «Si», «vendad», «desempellaba» y «desempeflaba», y las etiqueto según su función en el diálogo. Los rasgos de construcciones se anotan en su nexo o núcleo; los de locuciones, al final de la expresión.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Anteriormente {64, 905}, ¿trabajaba {38, 52, 124, 141, 166, 172, 904, 919} en {73, 156, 906} el {1, 900} sector {902, 21} administrativo {32, 120, 122, 123, 903}?
+
+Juan {20, 902} Simoneto {20, 902}: Si {68, 92, 165, 167, 905}, la {1, 900} vendad {902, 21, 22, 117} es {40, 49, 141, 904} que {85, 159, 189, 907, 913} desde {73, 156, 906} la {1, 900} época {902, 21} de {73, 156, 906} la {1, 900} pasantía {902, 21, 27} trabajo {38, 49, 124, 141, 166, 904, 919} en {73, 156, 906} el {1, 900} mismo {30, 119, 123, 903} sector {902, 21}. Cuando {81, 907} era {40, 52, 141, 166, 904, 919} pasante {902, 21, 23}, por ejemplo {155, 905}, hacía {38, 52, 124, 141, 166, 904, 919} exclusivamente {71, 905} tareas {902, 21} administrativas {32, 120, 122, 123, 903} del {4, 906} área {902, 21} de {73, 156, 906} ventas {902, 21, 27, 29}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: ¿Qué {9, 171} funciones {902, 21, 22} desempellaba {38, 52, 124, 141, 166, 904, 919}?
+
+Juan {20, 902} Simoneto {20, 902}: Durante {73, 156, 906} los {1, 900} tres {8.1} años {902, 21} como {73, 906} empleado {902, 21, 23} administrativo {32, 120, 122, 123, 903}, asumía {38, 52, 124, 141, 166, 904, 919} todas {7, 109} las {1, 900} tareas {902, 21} burocráticas {32, 120, 122, 123, 903}: informes {902, 21}, balances {902, 21, 28}, presupuestos {902, 21, 28}, etc. {161} Durante {73, 156, 906} los {1, 900} cinco {8.1} años {902, 21} como {73, 906} gerente {902, 21, 23} desempeflaba {38, 52, 124, 141, 166, 904, 919} funciones {902, 21, 22} más {154, 905} directivas {32, 120, 122, 123, 903}, autónomas {30, 120, 903} y {75, 161, 907} creativas {30, 120, 903}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Muy {72, 905, 917} bien {66, 96, 165, 905, 910}. La {1, 900} última {8.2, 30, 119, 123, 903} pregunta {902, 21, 29, 165}: ¿por {73, 156, 906} qué {18, 171, 901} cree {38, 42, 49, 127, 141, 166, 904, 919} que {85, 159, 179, 189, 907, 913, 915} es {40, 49, 141, 170, 904, 919} usted {10, 110, 112, 901} ideal {31, 33, 903} para {73, 156, 906} el {1, 900} cargo {902, 21} de {73, 156, 906} gerente {902, 21, 23} de {73, 156, 906} ventas {902, 21, 27, 29} de {73, 156, 906} nuestra {6} empresa {902, 21, 116}?
+
+Juan {20, 902} Simoneto {20, 902}: Porque {78, 907} cuento {38, 49, 141, 166, 904, 919} entre {73, 156, 906} mis {6} cualidades {902, 21, 22} personales {32, 120, 123, 903} con {73, 156, 906} una {2, 900} fuerte {30, 119, 903} iniciativa {902, 21, 22}, con {73, 156, 906} un {2, 900} espíritu {902, 21, 22} espontáneo {30, 120, 903} para {73, 156, 906} el {1, 900} trabajo {902, 21, 27, 29} en {73, 156, 906} grupo {902, 21, 24} y {75, 161, 907} con {73, 156, 906} toda {7, 109} la {1, 900} disponibilidad {902, 21, 22} de {73, 156, 906} tiempo {902, 21, 22} y {75, 161, 907} esfuerzo {902, 21, 22} que {17, 84, 174, 901, 909} necesiten {38, 57, 166, 904, 919}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Muy {72, 905, 917} bien {66, 96, 165, 905, 910}, señor {902, 21, 23, 100, 911} Simoneto {20, 100, 902, 911}. Muchas {7, 109} gracias {902, 21, 22, 165}.
+
+Juan {20, 902} Simoneto {20, 902}: Muchas {7, 109} gracias {902, 21, 22, 165} a {73, 156, 906} usted {10, 901}. Hasta {73, 156, 906} pronto {64, 98, 165, 905, 910}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Buenos {30, 33, 119, 903} días {902, 21, 165}, adelante {65, 165, 905}. Tome {38, 56.1, 124, 166, 904, 919} asiento {902, 21, 114}.
+
+Flavia {20, 902} Gascón {20, 902}: Buenos {30, 33, 119, 903} días {902, 21, 165}. Gracias {902, 21, 22, 165}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Bien {93, 910}, estoy {40, 49, 141, 166, 904, 919} aquí {65, 905} con {73, 156, 906} su {6} currículo {902, 21, 114}... usted {10, 110, 112, 901} tiene {38, 49, 141, 904}.....
+
+Flavia {20, 902} Gascón {20, 902}: 45 {8.1} años {902, 21, 92, 165, 167}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: ¿Cuáles {18, 171, 901} son {40, 49, 141, 904} sus {6} estudios {902, 21, 27, 117}?
+
+Flavia {20, 902} Gascón {20, 902}: Bueno {93, 910}, soy {40, 49, 141, 166, 904, 919} graduada {31, 140, 903, 918} en {73, 156, 906} Administración {902, 21, 28, 29} de {73, 156, 906} empresas {902, 21, 116} y {75, 162, 907} tengo {38, 49, 141, 166, 904, 919} un {2, 900} máster {902, 21} en {73, 156, 906} Marketing {902, 21, 28}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: ¿Por {73, 156, 906} qué {18, 171, 901} tiene {38, 49, 141, 166, 904, 919} el {1, 900} máster {902, 21} en {73, 156, 906} Marketing {902, 21, 28} y {75, 161, 907} no {69, 148, 905} en {73, 156, 906} el {1, 900} área {902, 21} de {73, 156, 906} administración {902, 21, 28, 29}?
+
+Flavia {20, 902} Gascón {20, 902}: Porque {78, 907} el {1, 900} curso {902, 21, 117} de {73, 156, 906} Administración {902, 21, 28, 29} en {73, 156, 906} la {1, 900} facultad {902, 21, 115, 116} no {69, 148, 905} incluía {38, 52, 141, 904} Marketing {902, 21, 28} y {75, 162, 907}, con {73, 156, 906} el {1, 900} paso {902, 21, 27, 29} del {4, 906} tiempo {902, 21, 22}, esos {5} conocimientos {902, 21, 22, 26, 117} eran {40, 52, 141, 904} cada {109} vez {902, 21} más {154, 905} necesarios {31, 33, 903}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Hasta {73, 156, 906} ahora {64, 905}, ¿en {73, 156, 906} qué {9, 171} áreas {902, 21} tiene {38, 49, 141, 166, 904, 919} experiencia {902, 21, 22}?
+
+Flavia {20, 902} Gascón {20, 902}: Bueno {93, 910}, en realidad {146, 155, 905, 917} mi {6} experiencia {902, 21, 22, 117} se {91, 206, 901} resume {38, 49, 141, 904} a {73, 156, 906} tres {8.1} áreas {902, 21} íntimamente {66, 72, 905, 917} relacionadas {30, 120, 140, 176, 903, 918}: diez {8.1} años {902, 21, 165} en {73, 156, 906} el {1, 900} área {902, 21} financiera {32, 120, 122, 123, 903}, siete {8.1} años {902, 21, 165} en {73, 156, 906} el {1, 900} área {902, 21} de {73, 156, 906} ventas {902, 21, 27, 29} y {75, 161, 907} dos {8.1} años {902, 21, 165} en {73, 156, 906} el {1, 900} área {902, 21} de {73, 156, 906} marketing {902, 21, 28}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: ¿Qué {9, 171} funciones {902, 21, 22} desempeñaba {38, 52, 124, 141, 166, 904, 919} como {73, 906} gerente {902, 21, 23} de {73, 156, 906} ventas {902, 21, 27, 29}?
+
+Flavia {20, 902} Gascón {20, 902}: Realizaba {38, 52, 124, 141, 166, 904, 919} la {1, 900} planificación {902, 21, 27, 29} comercial {32, 120, 122, 123, 903} de {73, 156, 906} todos {7, 109} los {1, 900} productos {902, 21, 114} de {73, 156, 906} la {1, 900} empresa {902, 21, 116}; hacía {38, 52, 124, 141, 166, 904, 919} el {1, 900} análisis {902, 21, 27, 29} de {73, 156, 906} los {1, 900} precios {902, 21, 25} y {75, 161, 907} promociones {902, 21, 29}; organizaba {38, 52, 124, 141, 166, 904, 919} y {75, 161, 907} controlaba {38, 52, 124, 141, 166, 904, 919} la {1, 900} red {902, 21} de {73, 156, 906} distribución {902, 21, 27, 29}; coordinaba {38, 52, 124, 141, 166, 904, 919} estudios {902, 21, 27, 29} de {73, 156, 906} mercado {902, 21, 28} e {75, 161, 907} investigaciones {902, 21, 27, 29} de {73, 156, 906} la {1, 900} competencia {902, 21, 24}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Muy {72, 905, 917} bien {66, 96, 165, 905, 910}. La {1, 900} última {8.2, 30, 119, 123, 903} pregunta {902, 21, 29, 165}: ¿por {73, 156, 906} qué {18, 171, 901} cree {38, 42, 49, 127, 141, 166, 904, 919} que {85, 159, 179, 189, 907, 913, 915} es {40, 49, 141, 170, 904, 919} usted {10, 110, 112, 901} ideal {31, 33, 903} para {73, 156, 906} el {1, 900} cargo {902, 21} de {73, 156, 906} gerente {902, 21, 23} de {73, 156, 906} ventas {902, 21, 27, 29} de {73, 156, 906} nuestra {6} empresa {902, 21, 116}?
+
+Flavia {20, 902} Gascón {20, 902}: Porque {78, 907} soy {40, 49, 141, 166, 904, 919} una {2, 900} líder {902, 21, 23} espontánea {30, 120, 903}, tengo {38, 49, 141, 166, 904, 919} espíritu {902, 21, 22} de {73, 156, 906} mando {902, 21, 22, 29} y {75, 161, 907} equilibrio {902, 21, 22} emocional {32, 120, 123, 903} para {73, 156, 906} enfrentar {38, 87, 124, 138, 203, 904, 914, 918} cualquier {7, 109} situación {902, 21, 22} de {73, 156, 906} tensión {902, 21, 22} y {75, 161, 907} de {73, 156, 906} presión {902, 21, 22}.
+
+Gerente {902, 21, 23} de {73, 156, 906} personal {902, 21, 24}: Muy {72, 905, 917} bien {66, 96, 165, 905, 910}, señora {902, 21, 23, 100, 911} Gascón {20, 100, 902, 911}. Muchas {7, 109} gracias {902, 21, 22, 165}.

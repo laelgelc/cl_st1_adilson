@@ -1,0 +1,7 @@
+¿Laura {20, 100, 165, 902, 911}?  
+¿Qué {18, 92, 165, 167, 171, 901}?  
+Hasta {73, 156, 906} la {1, 900} noche {21, 902} no {69, 148, 905} llego {38, 44, 49, 141, 166, 904, 919} a {73, 156, 906} casa {21, 114, 115, 902}. Así que {82, 95, 160, 907, 910} ponte {12, 13, 38, 56.1, 166, 207, 901, 904, 919} los {1, 900} zapatos {21, 114, 902} y {75, 162, 907} baja {38, 44, 56.1, 166, 904, 919} la {1, 900} basura {21, 114, 902}.  
+¡lo! No {69, 148, 905} me {12, 206, 901} apetece {38, 49, 127, 130, 141, 166, 904, 919}.  
+Vamos {97, 223, 910}, baja {38, 44, 56.1, 166, 904, 919} la {1, 900} basura {21, 114, 902}.
+
+«Así que» se etiqueta como una sola locución. Se conserva «¡lo!» tal como aparece en el original, sin etiqueta porque su función no es identificable en este contexto.

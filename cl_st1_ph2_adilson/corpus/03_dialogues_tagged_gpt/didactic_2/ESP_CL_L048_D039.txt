@@ -1,0 +1,5 @@
+Hola {99, 911}, Martí {20, 100, 902, 911}… ¿Qué {18, 901, 171} tal {66, 905, 92, 165, 167}?  
+Hola {99, 911}, Marisol {20, 100, 902, 911}. ¡Qué {72, 905, 917} guapa {31, 33, 903} estás {40, 49, 141, 166, 904, 919}! Mira {43, 56.1, 97, 223, 904, 910}, te {12, 206, 901} le {39, 50, 141, 904} traído {38, 50, 124, 140, 904, 918} un {2, 900} detalle {21, 114, 902}.  
+Ay {99, 911}, una {2, 900} botella {21, 114, 902} de {73, 156, 906} jerez {21, 114, 902}, ¡muchas {7, 109} gracias {21, 22, 165, 902}! Pero {77, 907} si {223, 910} no {69, 148, 905} hacía {38, 52, 141, 166, 904, 919} falta {21, 22, 902}… Luego {64, 905} lo {11, 206, 901} probamos {38, 49, 124, 141, 166, 904, 919}.
+
+*Nota:* Se conserva «le» tal como aparece en el diálogo y se etiqueta como probable errata por «he» en «te he traído». En «Pero si no hacía falta», «si» es una partícula enfática, no una conjunción condicional.

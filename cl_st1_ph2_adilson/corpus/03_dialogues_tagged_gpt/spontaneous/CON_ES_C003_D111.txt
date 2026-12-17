@@ -1,0 +1,20 @@
+Los códigos de estructura se colocan en la palabra que introduce la construcción o, si no hay introductor, en su núcleo. `_an` se conserva como marca de transcripción, sin etiqueta.
+
+¿Por {73, 156, 906} qué {18, 171, 901} los {1, 165, 900}?, ah {99, 911} ¿también {68, 905} tienen {38, 49, 141, 166, 172, 904, 919} micrófono {21, 114, 902}?
+Sí {68, 92, 165, 167, 905}.
+Ah {99, 911}, vale {96, 103, 910, 911} vale {96, 103, 910, 911}.
+Perdona {38, 56.1, 97, 166, 904, 910, 919}.
+Ahora {64, 905} no {69, 148, 905} digas {38, 41, 56.2, 128, 166, 904, 919} eso {15, 19, 901} de {73, 156, 906} "si {79, 907} yo {10, 110, 111, 901} terminaría {38, 47, 55, 141, 904}"
+_an (Risa {105, 911})
+_an (Risa {105, 911})
+Es {40, 49, 141, 211, 904} que {85, 159, 189, 907, 913} estos {15, 901} hablan {38, 41, 49, 141, 904} muy {72, 905, 917} cántabro {66, 905}, claro {96, 910}.
+Ahh {99, 213, 911, 912}.
+Ah {99, 911} claro {96, 910} porque {78, 907}-
+Si {79, 907} yo {10, 110, 111, 901} acabaría {38, 47, 55, 141, 904}-
+Habla {38, 41, 49, 141, 166, 904, 919} mal {66, 905} como {158, 907} papá {21, 23, 902}.
+_an (Risa {105, 911})
+_an (Risa {105, 911})
+Eres {40, 49, 141, 166, 904, 919} más {154, 905} mala {31, 33, 903}.
+Sí {68, 92, 165, 167, 905}.
+
+En los fragmentos ambiguos, se ha interpretado «los» como artículo de un grupo nominal truncado, «si» como conjunción condicional y «Habla» como presente de indicativo. «Cántabro» se ha etiquetado por su función adverbial de modo en «hablan muy cántabro».

@@ -1,0 +1,8 @@
+B1: bueno {93, 910} , mejor {905, 154} dicho {904, 41, 128, 140, 918, 94, 104, 910, 911} toda {7, 109} la {900, 1} economía {902, 21, 22, 117} de {906, 73, 156} Nicaragua {902, 20} está {904, 40, 49, 141} decaída {903, 31, 140, 918} .  
+A: Esta {904, 40, 49, 141, 166, 919} decaída {903, 31, 140, 918} .  
+B1: sí {905, 68, 92, 165, 167} , no {905, 69, 148} hay {904, 46, 49, 141, 90} cir- {102, 911} poco {7, 109} circulante {902, 21, 28} , no {905, 69, 148} , como {905, 66, 171, 102, 911} se {901, 91, 206} llama {904, 38, 49, 141, 166, 919} , las {900, 1} empresas {902, 21, 116, 117} han {904, 39, 50, 141} quebrado {904, 38, 50, 140, 918} .  
+A: ay {99, 911} , que {9} barbaridad {902, 21, 22, 165} .  
+B1: inclusive {905, 71} algunos {7, 109} bancos {902, 21, 116, 117} están {904, 39, 49, 59, 141} corriendo {904, 38, 59, 124, 139, 918} gente {902, 21, 23, 24} porque {907, 78} no {905, 69, 148} hay {904, 46, 49, 141, 90} suficiente {7, 109} dinero {902, 21, 114} background noise .  
+A: no {905, 69, 148, 172} hay {904, 46, 49, 141, 90, 167} ?
+
+*«background noise» se conserva sin etiquetar por tratarse de una marca de transcripción, no de habla.*

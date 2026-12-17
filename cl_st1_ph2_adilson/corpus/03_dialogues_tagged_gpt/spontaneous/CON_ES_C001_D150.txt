@@ -1,0 +1,23 @@
+Las etiquetas de hablante se conservan sin anotar. Las etiquetas de locuciones se colocan al final de la expresión y las de construcciones sintácticas, en la palabra que las introduce o en su núcleo. Se conserva la grafía «Porqué», que aquí funciona como «por qué» interrogativo.
+
+Eduardo: ¿A {906, 73, 156, 171} qué {9} hora {902, 21, 22} pues {910, 223}?
+
+Wendy: Pero {907, 77}, ¿sabemos {904, 38, 42, 49, 127, 141, 166, 172, 919} cuándo {905, 64, 86} vamos {904, 39, 49, 137, 141, 166, 919} a {906, 73, 156} salir {904, 918, 38, 44, 138}? Como {905, 917, 147}, ¿un {900, 2} sábado {902, 21, 165} para {906, 73, 156} domingo {902, 21} o {907, 76, 161} un {900, 2} domingo {902, 21}?
+
+Carlitos: Puede {904, 916, 48, 49, 132, 141} ser {904, 914, 918, 40, 87, 138, 196} las {900, 1}…
+
+Arturo: Ocho {8.1, 92, 165, 167}…
+
+Eduardo: Un {900, 2} domingo {902, 21, 92, 165, 167} nada {901, 16} más {905, 71, 155}, un {900, 2} domingo {902, 911, 21, 103, 165}…
+
+Wendy: Un {900, 2} domingo {902, 21, 92, 165, 167}.
+
+China: Un {900, 2} domingo {902, 21, 92, 165, 167} nada {901, 16} más {905, 71, 155}.
+
+Eduardo: Un {900, 2} domingo {902, 21, 92, 165, 167}, un {900, 2} domingo {902, 911, 21, 103} nada {901, 16} más {905, 71, 155} para {906, 73, 156} experimentar {904, 914, 918, 38, 87, 124, 138, 203} y {907, 75, 161} poder {904, 914, 916, 918, 48, 87, 132, 138, 203} planear {904, 914, 918, 38, 87, 127, 130, 138, 196} la {900, 1} próxima {903, 30, 35, 119, 123} vez {902, 21, 22}.
+
+Carlitos: Wendy {902, 911, 20, 100}, Wendy {902, 911, 20, 100, 103}… Mira {904, 910, 56.1, 97, 223}, hacemos {904, 38, 49, 124, 141, 166, 919} una {900, 2} cosa {902, 21}. Porqué {171} no {905, 69, 148} vamos {904, 38, 44, 49, 141, 166, 919} de {906, 73, 156} campamento {902, 21} ya {905, 64} para {906, 73, 156} Semana {902, 20} Santa {902, 20}.
+
+China: ¡Claro {905, 910, 68, 92, 96, 165, 167}!
+
+Wendy: Pero {907, 77} no {905, 69, 148} quiere {904, 38, 49, 127, 130, 141, 166, 167, 919} para {906, 73, 156} Semana {902, 20} Santa {902, 20}.

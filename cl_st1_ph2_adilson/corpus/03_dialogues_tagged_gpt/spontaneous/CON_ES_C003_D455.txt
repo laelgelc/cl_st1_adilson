@@ -1,0 +1,6 @@
+Pero {77, 907} vamos {223, 910} se-  
+¿Y {75, 907} ahora {64, 905} está {40, 49, 141, 166, 172, 904, 919} mejor {66, 154, 905}?  
+Sí {68, 92, 165, 167, 905}.  
+Tengo {38, 49, 141, 166, 904, 919} ciática {21, 28, 902} todavía {64, 905}
+
+`se-` queda sin etiqueta porque es un fragmento truncado y no se puede determinar su función.

@@ -1,0 +1,13 @@
+Los rasgos de una construcción de varias palabras se marcan una sola vez, en su núcleo o en el nexo. Se conservan las marcas de transcripción y no se reconstruyen las palabras cortadas.
+
+```text
+<H2> Al {4, 74, 906} hilo {21, 902} de {73, 156, 906} esta {5} pregunta {21, 22, 29, 902}, como {73, 906} complemento {21, 22, 902}, eh {99, 101, 102, 911}... lo {3} que {17, 84, 174, 901, 909} te {12, 206, 901} iba {39, 52, 137, 141, 166, 904, 919}... a {73, 156, 906} formular {38, 41, 138, 904, 918} anteriormente {64, 905}, Jesús {20, 100, 902, 911}.
+<H2> El {1, 900} hijo {21, 23, 117, 114, 902} primogénito {30, 35, 120, 123, 903}, el {1, 900} mayor {30, 35, 123, 903} de {73, 156, 906} los {1, 900}... de {73, 103, 156, 906, 911} los {1, 103, 900, 911} hijos {21, 23, 114, 902}, ¿tiene {38, 49, 141, 172, 904} alguna {7, 109} prebenda {21, 22, 902}, algún {7, 109} privilegio {21, 22, 902}, por {73, 74, 156, 906} encima {65, 905} de {73, 156, 906} sus {6} hermanos {21, 23, 114, 902}...
+<H2> <simultáneo> {106, 911} Eh {99, 101, 102, 911}...
+<H3> No {69, 148, 905} t<palabra cortada>... no {69, 103, 148, 905, 911} tien<palabra cortada>... </simultáneo> Perdón {99, 911}, perdón {99, 103, 911}; dime {12, 41, 56.1, 128, 166, 207, 901, 904, 919}.
+<H2> ... eh {99, 101, 102, 911}... a {73, 74, 156, 906} la {1, 900} hora {21, 902} de {73, 156, 906} heredar {38, 87, 138, 203, 904, 914, 918}?
+<H2> ¿Sí {68, 92, 165, 167, 905} o {76, 161, 907} no {69, 92, 148, 165, 167, 905}?
+<H3> No {69, 148, 905} tiene {48, 49, 133, 141, 166, 904, 916, 919} por {73, 156, 906} qué {18, 901} tener {38, 87, 138, 196, 904, 914, 918} <simultáneo> {106, 911} ni<palabra cortada>...
+<H2> Es {40, 49, 141, 904} que {85, 159, 189, 907, 913} </simultáneo> hemos {39, 50, 141, 166, 904, 919} tenido {38, 140, 904, 918} más {109} preguntas {21, 22, 29, 902} <simultáneo> {106, 911} después {64, 905} de {73, 156, 906} que {81, 192, 907, 913} lo {11, 19, 206, 901} explicaste {38, 41, 51, 128, 141, 166, 904, 919}.
+<H3> Pues {93, 223, 910} no {69, 92, 148, 165, 167, 905}... no {69, 103, 148, 905, 911}... no {69, 103, 148, 905, 911} hay {46, 49, 90, 141, 904}... </simultáneo> legalmente {66, 905} no {69, 148, 905} hay {46, 49, 90, 141, 904} privilegio {21, 22, 902}.
+```

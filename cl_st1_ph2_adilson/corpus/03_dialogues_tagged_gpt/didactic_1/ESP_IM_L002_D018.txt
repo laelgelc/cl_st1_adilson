@@ -1,0 +1,9 @@
+Mañana {64, 905} me {13, 91, 206, 901} voy {38, 44, 49, 124, 141, 166, 904, 919} a {73, 156, 906} mi {6} pueblo {21, 114, 115, 902}.
+
+Espero {38, 49, 127, 130, 141, 166, 904, 919} que {85, 159, 180, 190, 907, 913, 915} no {69, 148, 905} llueva {38, 57, 90, 904}.
+
+No {69, 148, 905} importa {38, 49, 141, 904} que {85, 159, 190, 907, 913, 915} haga {38, 57, 90, 904} mal {30, 33, 119, 903} tiempo {21, 902}. Voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} ver {38, 43, 87, 138, 904, 914, 918} a {73, 156, 906} la {1, 900} familia {21, 24, 902}.
+
+¡Que {} te {13, 206, 901} diviertas {38, 57, 166, 904, 919}!
+
+`{}` indica que el *que* optativo de «¡Que te diviertas!» no tiene una etiqueta específica en el inventario: introduce un deseo, no una subordinada completiva.

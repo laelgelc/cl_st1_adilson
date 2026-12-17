@@ -1,0 +1,9 @@
+Las etiquetas de construcciones de varias palabras se colocan en el primer elemento pertinente. Los identificadores de hablante y el fragmento truncado «ju-» se conservan sin etiqueta.
+
+B: Pero {77, 907} como {78, 907} también {68, 905} he {39, 50, 141, 166, 904, 919} estado {39, 59, 140, 904, 918} pagando {38, 124, 139, 904, 918} dos {8.1} millones {21, 25, 902} y {75, 161, 907} medio {8.4} mensuales {32, 35, 120, 123, 903} del {4, 906} préstamo {21, 902}  
+de {73, 156, 906} la {1, 900} casa {21, 114, 115, 902}, pues {93, 223, 910} me {12, 206, 901} ha {39, 50, 141, 904} ido {38, 140, 904, 918} como {66, 155, 158, 905, 907} en {73, 156, 906} feria {21, 902}, como {163, 907} tú {10, 110, 112, 901} comprenderás {38, 42, 54, 127, 141, 904}.  
+A: Sí {68, 92, 165, 167, 905}.  
+B: Entonces {95, 160, 907, 910}, este {101, 102, 911}, pero {77, 907} ya {64, 103, 905, 911}, ya {64, 103, 905, 911} gracias {74, 145, 155, 905, 906, 917} a {73, 156, 906} Dios {20, 902}, este {101, 102, 911}, este {5} mes {21, 902} voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} salir {38, 44, 138, 904, 918}, termino {47, 49, 61, 141, 166, 904, 919} de {73, 156, 906} pagar {38, 124, 138, 904, 918}  
+el {1, 900} préstamo {21, 902} el {1, 900} día {21, 902} último {30, 35, 120, 123, 903} de {73, 156, 906} ju- de {73, 156, 906} noviembre {21, 902} --  
+A: Ajá {68, 99, 905, 911}.  
+B: Y {75, 907} este {101, 102, 911}, pues {93, 223, 910} ahí {65, 103, 905, 911}, ahí {65, 103, 905, 911} la {11, 206, 901} llevamos {38, 49, 141, 166, 211, 904, 919}.

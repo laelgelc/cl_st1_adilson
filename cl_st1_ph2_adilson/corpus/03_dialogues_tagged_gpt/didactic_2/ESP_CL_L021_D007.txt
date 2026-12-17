@@ -1,0 +1,15 @@
+He corregido los problemas de codificación y normalizado «Si» a «Sí» e «Ilama» a «llama». Conservo «detrás esta señora» tal como aparece, sin añadir la preposición omitida. Las locuciones se etiquetan como unidades.
+
+¿Quién {18, 171, 901} es {40, 49, 141, 904} el {1, 900} último {8.2}, por favor {155, 905}?
+
+Yo {10, 110, 111, 901} voy {38, 44, 49, 141, 904} detrás de {74, 906} este {5} señor {21, 23, 114, 902}.
+
+Sí {68, 92, 165, 167, 905} señora {21, 23, 100, 114, 902, 911}, pero {77, 162, 907} yo {10, 110, 111, 901} voy {38, 44, 49, 141, 904} detrás {65, 157, 905, 906, 919} esta {5} señora {21, 23, 114, 902} que {17, 84, 173, 901, 909} se {13, 91, 206, 901} llama {38, 49, 141, 904} Raquel {20, 103, 902, 911}, Raquel {20, 103, 902, 911} Fernández {20, 902}.
+
+Perdone {38, 56.1, 166, 904, 919}, pero {77, 162, 907} yo {10, 110, 111, 901} voy {38, 44, 49, 141, 904} delante de {74, 906} usted {10, 901}, y {75, 161, 907} detrás de {74, 906} esta {5} señora {21, 23, 114, 902} Raquel {20, 902}.
+
+Tiene {38, 49, 141, 170, 904, 919} usted {10, 110, 112, 901} razón {21, 22, 902}, señora {21, 23, 100, 114, 902, 911}, yo {10, 110, 111, 901} voy {38, 44, 49, 141, 904} detrás de {74, 906} usted {10, 901}.
+
+Entonces {95, 160, 907, 910}, ¿quién {18, 171, 901} es {40, 49, 141, 904} el {1, 900} último {8.2}?
+
+Pues {93, 223, 910} yo {10, 92, 110, 111, 165, 167, 901}, pero {77, 162, 907} pase {38, 44, 56.1, 103, 166, 904, 911, 919}, pase {38, 44, 56.1, 103, 904, 911} usted {10, 110, 112, 901} el {1, 900} primero {8.2}.

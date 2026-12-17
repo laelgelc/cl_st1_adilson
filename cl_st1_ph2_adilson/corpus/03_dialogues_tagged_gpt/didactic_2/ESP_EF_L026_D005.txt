@@ -1,0 +1,25 @@
+Silvia: ¿Dígame {904, 41, 128, 56.1, 901, 12, 207, 166, 919}?
+
+María: Hola {99, 911}, Silvia {902, 20, 100, 911}. Soy {904, 40, 49, 141, 166, 919} María {902, 20}, ¿qué {901, 18} tal {92, 165, 171}?
+
+Silvia: Hola {99, 911}, María {902, 20, 100, 911}. Estoy {904, 40, 49, 141, 166, 919} bien {905, 66} y {907, 75, 162} tú {901, 10, 110, 112} ¿cómo {905, 66, 171} estás {904, 40, 49, 141}?
+
+María: Bien {905, 66, 92, 165, 167}, gracias {902, 21, 22}. Mira {904, 56.1, 97, 223, 910}, ¿estás {904, 39, 49, 141, 166, 172, 919} viendo {904, 43, 59, 139, 918} la {900, 1} tele {902, 21} ahora {905, 64}?
+
+Silvia: No {905, 69, 148, 92, 165, 167}, estoy {904, 39, 49, 141, 166, 919} estudiando {904, 38, 124, 59, 139, 918} porque {907, 78} mañana {905, 64} tengo {904, 38, 49, 141, 166, 919} un {900, 2} examen {902, 21} muy {905, 72, 917} difícil {903, 30, 33, 120}.
+
+María: Es {904, 40, 49, 141} que {907, 159, 211}, en {906, 73, 156} canal {902, 21} tres {8.1}, están {904, 39, 49, 141, 166, 919} poniendo {904, 38, 124, 59, 139, 918} un {900, 2} programa {902, 21} muy {905, 72, 917} curioso {903, 30, 33, 120} sobre {906, 73, 156} los {900, 1} animales {902, 21, 23, 114} en {906, 73, 156} extinción {902, 21, 22, 27, 29}, y {907, 75, 162} sé {904, 42, 127, 49, 141, 166, 919} que {907, 159, 85, 179, 189, 913, 915} te {901, 12, 206} gusta {904, 38, 127, 49, 141} mucho {905, 67} ese {5} tema {902, 21, 22, 117}.
+
+Silvia: ¿Ah {99, 911}, s? ¿Y {907, 75, 223, 910} qué {901, 18, 171} están {904, 39, 49, 141, 166, 919} diciendo {904, 41, 128, 59, 139, 918}?
+
+María: Están {904, 39, 49, 141, 166, 919} explicando {904, 41, 59, 139, 918} los {900, 1} verdaderos {903, 30, 119, 123} motivos {902, 21, 22} por {906, 73, 156} los {900, 1} que {901, 17, 84, 108, 175, 909} muchos {7, 109} animales {902, 21, 23, 114, 117} están {904, 39, 49, 141} desapareciendo {904, 38, 125, 59, 139, 918}.
+
+Silvia: Me {901, 12, 206} gustaría {904, 38, 127, 130, 55, 141} mucho {905, 67} ver {904, 43, 87, 138, 914, 918} ese {5} programa {902, 21}, pero {907, 77, 162} la {900, 1} verdad {902, 21, 22, 117} es {904, 40, 49, 141} que {907, 159, 85, 189, 913} ahora {905, 64} no {905, 69, 148} puedo {904, 48, 132, 49, 141, 92, 166, 167, 916, 919}.
+
+María: No {905, 69, 148} te {901, 13, 206, 91} preocupes {904, 38, 127, 56.2, 57, 166, 919}. Lo {901, 11} y {907, 75, 162} si {907, 79} quieres {904, 127, 130, 49, 141, 92, 166, 167, 919} después {905, 64} te {901, 12, 206} lo {901, 11, 206, 208} presto {904, 38, 124, 49, 141, 166, 919}. estoy {904, 39, 49, 141, 166, 919} grabando {904, 38, 124, 59, 139, 918} y {907, 75, 162} si {907, 79} quieres {904, 127, 130, 49, 141, 92, 166, 167, 919} después {905, 64} te {901, 12, 206} lo {901, 11, 206, 208} presto {904, 38, 124, 49, 141, 166, 919, 103, 911}.
+
+Silvia: Sí {905, 68, 92, 165, 167}, por supuesto {905, 68, 146, 155, 917}. Muchísimas {7, 109} gracias {902, 21, 22, 165}, María {902, 20, 100, 911}.
+
+María: Por {906, 73, 156} nada {901, 16, 165}.
+
+*Los nombres que identifican al hablante antes de los dos puntos se conservan como rótulos. Se mantiene «s» sin etiqueta porque la transcripción no permite identificar la forma con certeza. Los rasgos que abarcan una construcción o secuencia se anotan en uno de sus elementos; por ejemplo, 103 marca el final de la secuencia repetida.*

@@ -1,0 +1,6 @@
+Hombre: Perdón {99, 911}, ¿dónde {65, 171, 905} está {38, 49, 141, 904} la {1, 900} cafetería {21, 114, 115, 117, 902}?  
+Enfermera: Está {38, 49, 141, 166, 904, 919} en {73, 156, 906} el {1, 900} piso {21, 114, 115, 902} de {73, 156, 906} arriba {65, 905}, cerca de {74, 906} los {1, 900} ascensores {21, 114, 902}.  
+Hombre: Sí {68, 905}. ¿Y {75, 907} los {1, 900} servicios {21, 92, 115, 165, 167, 902}, por favor {155, 905}?  
+Enfermera: Están {38, 49, 141, 166, 904, 919} enfrente de {74, 906} los {1, 900} ascensores {21, 114, 902}.  
+Hombre: ¡Muchas {7, 109} gracias {21, 22, 165, 902}!  
+Enfermera: ¡De {73, 156, 906} nada {16, 165, 901}!

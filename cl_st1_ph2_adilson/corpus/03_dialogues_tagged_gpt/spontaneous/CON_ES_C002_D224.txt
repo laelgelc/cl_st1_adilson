@@ -1,0 +1,7 @@
+A: y {75, 907} después {64, 905} , pues {93, 101, 223, 910, 911} en {73, 156, 906} diciembre {21, 902} , a {73, 156, 906} lo {3} mejor {70, 147, 150, 155, 905, 917} se {} eh {99, 101, 102, 911} mmm {102, 911} .  
+A: y {75, 162, 907} no {69, 148, 905} se {38, 42, 49, 127, 141, 166, 904, 919} , o {94, 101, 104, 211, 910, 911} sea {94, 101, 104, 211, 910, 911} nos {13, 206, 901} vamos {38, 44, 49, 141, 166, 904, 919} en {73, 156, 906} Navidades {20, 902} y {75, 162, 907} puede {48, 49, 132, 141, 166, 904, 916, 919} venir {38, 44, 87, 138, 196, 904, 914, 918} otros {7, 109} tres {8.1} meses {21, 902} en {73, 156, 906} enero {21, 902} .  
+B: mmm {102, 911} .  
+A: Ella {10, 110, 113, 901} se {13, 91, 206, 901} quedaría {38, 55, 141, 904} pues {101, 223, 910, 911} , bastante {7, 109} tiempo {21, 22, 902} , pero {77, 162, 907} si {79, 907} no {69, 92, 148, 165, 167, 905} .  
+A: si {79, 907} se {13, 91, 206, 901} tiene {48, 49, 133, 141, 166, 904, 916, 919} que {48, 133, 916} ir {38, 44, 87, 138, 196, 904, 914, 918} .
+
+**Criterio de anotación:** Se conserva la grafía original. En «no se», *se* se interpreta como *sé*; el primer *se* queda sin etiqueta porque el fragmento se interrumpe antes de que pueda determinarse su función. El último *si* se interpreta como un reinicio de la condicional. Las etiquetas repetidas en «o sea» y «tiene que» corresponden a una sola construcción en cada caso.

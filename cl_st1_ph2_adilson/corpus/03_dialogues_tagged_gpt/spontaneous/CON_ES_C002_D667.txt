@@ -1,0 +1,8 @@
+﻿B: eso {15, 19, 901} sí {68, 905} , oye {97, 223, 910} Jorge {20, 100, 902, 911} que {18, 103, 171, 901, 911} te {12, 206, 901} iba {39, 52, 137, 141, 166, 904, 919} a {73, 156, 906} decir {38, 41, 128, 138, 904, 918} , que {18, 103, 171, 901, 911} te {12, 206, 901} iba {39, 52, 137, 141, 166, 904, 919} a {73, 156, 906} decir {38, 41, 128, 138, 904, 918} , bueno {93, 101, 910, 911} se {91, 206, 208, 901} me {12, 206, 208, 901} va {38, 49, 141, 904} la {1, 900} on- {21, 117, 902} .  
+A: a {73, 156, 223, 906, 910} ver {38, 43, 138, 904, 918} apúrale {38, 56.1, 166, 207, 211, 904, 919} &=laugh {105, 911} porque {78, 907} se {91, 206, 208, 901} nos {12, 206, 208, 901} va {39, 49, 137, 141, 904} a {73, 156, 906} acabar {38, 47, 138, 904, 918} el {1, 900} tiempo {21, 22, 117, 902} .  
+B: ay {99, 911} Clecleto {20, 100, 902, 911} !  
+A: Nina {20, 165, 902} .  
+B: xxx tu {6} tiempo {21, 22, 902} más {154, 905} , tu {6} Nina {20, 117, 902} paga {38, 49, 124, 141, 904} , mi {6} tesoro {21, 100, 902, 911} .  
+A: la {1, 900} Nina {20, 902} xxx &=distortion .
+
+Se conserva la grafía original: los dos «que te iba a decir» se interpretan como preguntas de evocación («¿qué te iba a decir?»). «on-» se interpreta como truncamiento de «onda»; `xxx` y `&=distortion` se dejan sin etiqueta.

@@ -1,0 +1,14 @@
+Las etiquetas de hablante se conservan sin anotar. Los códigos de locución y de construcción se indican una sola vez, en una palabra que sirve de anclaje.
+
+Recepcionista: ¡Buenos {903, 30, 33, 119} días {902, 21, 165}, señora {902, 21, 23, 100, 911}! Por {906, 73, 156} favor {902, 21, 22, 155, 905}, ¿cómo {905, 66, 171} se {901, 91, 206} llama {904, 38, 49, 141} usted {901, 10, 110, 112}?
+Paciente: Carmen {902, 20} Gómez {902, 20, 92, 165, 167}.
+Recepcionista: ¿Cómo {905, 66, 92, 165, 167, 171}?
+Paciente: Carmen {902, 20} Gómez {902, 20, 92, 165, 167}. G-O-M-E-Z {902, 20}.
+Recepcionista: ¿Tiene {904, 38, 49, 141, 172} usted {901, 10, 110, 112} seguro {902, 21} internacional {903, 30, 32, 120, 123} de {906, 73, 156} salud {902, 21, 22}?
+Paciente: Sí {905, 68, 92, 165, 167}. ¡Aquí {905, 65} tiene {904, 38, 49, 141, 92, 166, 167, 919}!
+(Algunos {7, 109} minutos {902, 21, 25} después {905, 64}.)
+Recepcionista: Por {906, 73, 156} favor {902, 21, 22, 155, 905}, ¿podría {904, 48, 55, 132, 141, 166, 172, 916, 919} firmar {904, 38, 87, 124, 138, 196, 914, 918} este {5} formulario {902, 21, 114}?
+Paciente: Sí {905, 68, 92, 165, 167}, ¡claro {905, 68, 96, 910}!
+Recepcionista: Con {906, 73, 156} su {6} permiso {902, 21, 22}, voy {904, 39, 49, 137, 141, 166, 919} a {906, 73, 156} ponerle {904, 38, 124, 138, 918, 901, 12, 207} esta {5} pulsera {902, 21, 114} de {906, 73, 156} identificación {902, 21, 27, 29} en {906, 73, 156} la {900, 1} muñeca {902, 21, 114}. Por {906, 73, 156} favor {902, 21, 22, 155, 905}, aguarde {904, 38, 56.1, 166, 919} aquí {905, 65} que {907, 78} pronto {905, 64} le {901, 11, 206, 919} vamos {904, 39, 49, 137, 141, 166, 919} a {906, 73, 156} llamar {904, 38, 41, 138, 918}.
+Paciente: ¡Gracias {99, 165, 911}!
+Recepcionista: ¡De {906, 73, 156} nada {901, 16, 99, 165, 911}!

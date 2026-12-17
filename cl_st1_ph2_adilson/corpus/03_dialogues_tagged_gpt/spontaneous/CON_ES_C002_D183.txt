@@ -1,0 +1,12 @@
+Las etiquetas de construcciones que abarcan varias palabras se colocan en su núcleo o nexo. Se conservan los turnos, la puntuación y la marca de transcripción `&=sniff`.
+
+B: hoy {64, 155, 905} día {21, 902} nos {901, 206} vamos {904, 39, 49, 137, 141, 166, 919} a {906, 73, 156} ir {904, 38, 44, 138, 918} a {906, 73, 156} .  
+B: almorzar {904, 38, 124, 87, 138, 203, 914, 918} a {906, 73, 156} Regatas {902, 20} , Carla {902, 20, 117} se {901, 91, 206} va {904, 38, 44, 49, 141} a {906, 73, 156} donde {906, 73, 156} su {6, 103, 911} su {6, 103, 911} .  
+A: suegra {902, 21, 23} .  
+B: cuñada {902, 21, 23} Lucy {902, 20} .  
+A: ah {99, 911} .  
+B: donde {906, 73, 156} Lucy {902, 20} . &=sniff y {907, 75, 162} no {905, 69, 92, 148, 165, 167} , y {907, 75, 162} más {905, 154, 104, 911} bien {905, 66, 104, 911} , después {905, 64} todos {7, 109} los {1, 900} días {902, 21} viene {904, 38, 44, 49, 141, 166, 919} casi {905, 152, 917} pues {101, 223, 910, 911} a {906, 73, 156} almorzar {904, 38, 124, 87, 138, 203, 914, 918} viene {904, 38, 44, 49, 141, 166, 919} aquí {905, 65} , todo {7, 109} el {1, 900} tiempo {902, 21, 22} estamos {904, 40, 49, 141, 166, 919} juntas {903, 31} felizmente {905, 145, 917} porque {907, 78} yo {901, 10, 110, 111} estuve {904, 40, 51, 141} con {906, 73, 156} pena {902, 21, 22} que {907, 85, 157, 159, 187, 189, 913, 915, 919} Carla {902, 20, 117} se {901, 91, 206} fue {904, 38, 44, 51, 141} pues {101, 223, 910, 911} donde {906, 73, 156} Franca {902, 20} , no {107, 172, 223, 910, 911} ?  
+A: donde {906, 73, 156} Franca {902, 20} , sí {905, 68, 92, 103, 165, 167, 911} , sí {905, 68, 103, 911} me {901, 206} imagino {904, 38, 42, 49, 127, 141, 166, 167, 919} .  
+B: sí {905, 68, 92, 165, 167} pues {101, 211, 223, 910, 911} .
+
+En «pena que Carla se fue», se ha interpretado la subordinada como complemento de *pena*, con omisión de *de*. En «donde Lucy» y «donde Franca», *donde* tiene valor preposicional (‘en casa de’ o ‘a casa de’).

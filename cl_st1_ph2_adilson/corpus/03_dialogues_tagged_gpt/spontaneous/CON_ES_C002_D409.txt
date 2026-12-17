@@ -1,0 +1,15 @@
+Las etiquetas de construcciones se colocan en la palabra que las introduce o en su núcleo. Los códigos de transcripción (`xxx`, `&=noise`, `&=background:speech`) se conservan sin etiquetar.
+
+A: y {75, 907} está {40, 49, 141, 166, 904, 919} muy {72, 905, 917} caliente {31, 903} &=background:speech .  
+A: está {40, 49, 103, 141, 166, 904, 911, 919} muy {72, 103, 905, 911, 917} caliente {31, 103, 903, 911} .  
+B: hay {46, 49, 90, 141, 904} mucho {109, 167} , hay {46, 49, 90, 141, 904} calor {21, 902} pero {77, 162, 907} no {69, 148, 905} se {91, 206} siente {38, 43, 49, 141, 904} tan {72, 103, 154, 905, 911, 917} , .  
+A: tan {72, 103, 154, 905, 911, 917} sofocante {31, 92, 165, 167, 903} .  
+B: xxx imposible {31, 92, 165, 903} sí {68, 905} , como {158, 907} en {73, 156, 906} otro {7} tiempo {21, 902} .  
+A: mmm {102, 911} , pero {77, 162, 907} ahí {65, 905} está {38, 49, 141, 904} ahora {64, 905} todo {7, 109} el {1, 900} mundo {21, 24, 117, 902} , Amado {20, 902} y {75, 161, 907} compañía {21, 24, 902} .  
+B: ah {99, 911} , Mayi {20, 117, 902} se {91, 206} acaba {47, 49, 61, 141, 904} de {73, 156, 906} ir {38, 44, 138, 904, 918} para {73, 156, 906} allá {65, 905} , para {73, 156, 906} los {1, 900} Mías {20, 902} .  
+B: estamos {38, 49, 141, 904} Nelson {20, 117, 902} y {75, 161, 907} yo {10, 110, 111, 901} y {75, 161, 907} todos {7, 109} los {1, 900} muchachos {21, 23, 117, 902} que {17, 84, 901, 909} xxx &=noise .  
+B: y {75, 162, 907} mamá {21, 23, 117, 902} va {38, 44, 49, 141, 904} para {73, 156, 906} allá {65, 905} .  
+A: &=noise y {75, 162, 907} doña {21, 23, 902} María {20, 117, 902} se {91, 206} va {38, 44, 49, 141, 904} contigo {10, 901} .  
+B: sí {68, 92, 165, 167, 905} &=noise .  
+A: bueno {93, 223, 910} , es {40, 49, 141, 166, 904, 919} un {2, 900} palo {21, 902} , .  
+A: eso {15, 19, 901} le {12, 206, 901} sirve {38, 49, 141, 904} de {73, 156, 906} vacaciones {21, 902} a {73, 156, 906} ella {10, 901} también {68, 905} .

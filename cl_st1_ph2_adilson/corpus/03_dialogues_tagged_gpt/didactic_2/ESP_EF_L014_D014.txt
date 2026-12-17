@@ -1,0 +1,8 @@
+Hola {99, 911}, Sergio {902, 20, 100, 911}.  
+Hola {99, 911}, Teresa {902, 20, 100, 911}.  
+¿Qué {901, 18, 92, 165, 171} tal {905, 66} el {1, 900} proyecto {902, 21, 22, 117} de {906, 73, 156} tu {6} grupo {902, 21, 24}?  
+Muy {905, 72, 917} bien {905, 66, 92, 165, 167}. Estamos {904, 39, 49, 59, 141, 166, 919} haciendo {904, 38, 124, 139, 918} un {2, 900} trabajo {902, 21} sobre {906, 73, 156} literatura {902, 21, 22} fantástica {903, 32, 120, 122, 123}.  
+¿Y {907, 75} cómo {905, 66, 171} estáis {904, 39, 49, 59, 141, 166, 919} organizando {904, 38, 124, 139, 918} las {1, 900} tareas {902, 21}?  
+Pues {93, 223, 910} Susana {902, 20, 117} está {904, 39, 49, 59, 141} buscando {904, 38, 124, 139, 918} información {902, 21, 22} en {906, 73, 156} Internet {902, 20} y {907, 75, 162} está {904, 39, 49, 59, 141, 166, 919} leyendo {904, 38, 124, 139, 918} textos {902, 21}. Yo {901, 10, 110, 111} estoy {904, 39, 49, 59, 141} buscando {904, 38, 124, 139, 918} información {902, 21, 22} en {906, 73, 156} la {1, 900} enciclopedia {902, 21, 114} y {907, 75, 161} escribiendo {904, 38, 124, 139, 918} en {906, 73, 156} le {1, 900} ordenador {902, 21, 114} todas {7, 109} las {1, 900} notas {902, 21, 114}.
+
+*Se conserva «le» tal como aparece en el original y se etiqueta como artículo definido por su función en «en le ordenador».*

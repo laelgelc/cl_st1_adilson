@@ -1,0 +1,15 @@
+Las etiquetas de locuciones y construcciones de varias palabras se colocan una sola vez, en la palabra que sirve de anclaje. Los signos de transcripción se conservan sin etiqueta.
+
+A: por {73, 156, 906, 155, 147, 905, 917, 103, 911} lo {3} menos {154, 905} , por {73, 156, 906, 155, 147, 905, 917, 103, 911} lo {3} menos {154, 905} momentáneamente {64, 905} hasta {73, 156, 906} ver {38, 43, 87, 138, 203, 904, 914, 918} cómo {66, 86, 905} se {91, 206, 208} las {11, 206, 901} arregla {38, 49, 141, 166, 904, 919} , porque {78, 907} además {71, 905} +...
+
+B: oye {97, 223, 910} y {75, 907} +...
+
+A: no {69, 148, 905} tiene {38, 49, 141, 166, 904, 919} auto {21, 114, 902} , pues {101, 223, 910, 911} oye {97, 223, 910} , y {75, 162, 907} en {73, 156, 906} esta {5} ciudad {21, 115, 902} sin {73, 156, 906} auto {21, 114, 902} no {69, 148, 905} haces {38, 49, 124, 141, 166, 904, 919} nada {16, 901} , Graciela {20, 100, 902, 911} .
+
+B: claro {68, 96, 103, 905, 910, 911} , claro {68, 96, 103, 905, 910, 911}
+
+A: okey {96, 99, 910, 911} , así {66, 82, 95, 160, 905, 907, 910} es {40, 49, 141, 904} que esa {15, 901} es {40, 49, 141, 904} la {1, 900} situación {21, 22, 902} en {73, 155, 156, 905, 906} general de {73, 156, 906} la {1, 900} Sandy {20, 902} .
+
+A: ya {64, 905} ahora {64, 81, 905, 907} que ya {64, 905} se {91, 206} va {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} venir {38, 44, 138, 904, 918} con {73, 156, 906} su {6} mamá {21, 23, 902} , a {73, 80, 156, 192, 906, 907, 913} pesar de {73, 156, 906} que allí {65, 905} hay {46, 49, 90, 141, 904} hartos {7, 109} problemas {21, 22, 902} , está {40, 49, 141, 166, 904, 919} más {154, 905} tranquila {31, 903} .
+
+B: mmm {99, 102, 911} .

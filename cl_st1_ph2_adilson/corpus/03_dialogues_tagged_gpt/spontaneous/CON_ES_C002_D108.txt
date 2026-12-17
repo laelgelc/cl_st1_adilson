@@ -1,0 +1,18 @@
+Los nombres de los hablantes y los signos de puntuación se conservan sin etiqueta. `{}` indica que el fragmento no permite asignar una categoría con seguridad.
+
+```text
+B: tacañín {31, 92, 165, 219, 903, 912} .
+B: Un {2, 900} poco {67, 152, 155, 905, 917} tacañín {31, 92, 165, 219, 903, 912} .
+B: Un {2, 900} poquitito {67, 92, 152, 155, 165, 167, 219, 905, 912, 917} .
+A: no {69, 148, 905} te {206, 901} es- {} .
+B: xxx {} .
+A: de {73, 156, 170, 906, 919} lo {3} otro {7} te {12, 206, 901} digo {38, 41, 49, 128, 141, 166, 904, 919} .
+A: el {1, 900} chupe- {} la {1, 900} chupada {21, 27, 29, 104, 165, 902, 911} .
+B: ah {99, 911} , no {69, 148, 905} mentira {21, 22, 104, 165, 902, 911} , bola {21, 23, 100, 902, 911} .
+B: de {73, 156, 906} la {1, 900} chupi {21, 902} +...
+A: ah {99, 911} .
+B: no {69, 92, 148, 165, 167, 905} .
+B: mmm {99, 102, 911} .
+B: bola {21, 23, 100, 902, 911} .
+B: ment- {}
+```

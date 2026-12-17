@@ -1,0 +1,10 @@
+A: pero {77, 907} +...  
+B: sí {68, 92, 165, 167, 905} .  
+A: Mira {38, 56.1, 97, 166, 223, 904, 910, 919} , Graciela {20, 100, 902, 911} , yo {10, 110, 111, 901} tengo {38, 49, 141, 904} confianza {21, 22, 902} en {73, 156, 906} que {85, 159, 187, 189, 192, 907, 913, 915} algo {16, 901} encontraré {38, 54, 141, 166, 170, 904, 919} , en {73, 156, 906} realidad {21, 22, 146, 153, 155, 902, 905, 917} no {69, 148, 905} sé {42, 49, 127, 141, 166, 904, 919} qué {18, 86, 92, 165, 167, 901} diablos {21, 902} , pero {77, 162, 907} espero {49, 127, 130, 141, 904} yo {10, 110, 111, 170, 901, 919} encontrar {38, 87, 138, 193, 904, 914, 918} algo {16, 901} .  
+A: entiendes {42, 49, 127, 141, 166, 172, 904, 919} ?  
+B: mmm {99, 102, 911} .  
+B: en {73, 156, 906} esas {5} partes {21, 115, 902} que {17, 84, 173, 901, 909} necesitan {38, 49, 134, 141, 904, 916} personal {21, 24, 902} bilingüe {30, 120, 903} , al {4, 906} lo {3} mejor {70, 147, 150, 155, 905, 917} te {206, 901} xxx +...  
+A: sí {68, 92, 165, 167, 905} , pero {77, 162, 907} pagan {38, 49, 124, 141, 166, 904, 919} una {2, 900} porquería {21, 902} , y {75, 162, 907} luego {64, 905} +...  
+B: ah {99, 911} .
+
+La secuencia «al lo mejor» se conserva tal como aparece en la transcripción y se etiqueta como locución de duda. «xxx» queda sin etiqueta; el fragmento no permite determinar si «te» funciona como complemento directo o indirecto.

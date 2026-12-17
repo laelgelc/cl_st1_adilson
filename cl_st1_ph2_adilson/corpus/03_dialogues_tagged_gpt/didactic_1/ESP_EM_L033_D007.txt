@@ -1,0 +1,21 @@
+Las etiquetas de construcciones se colocan en la palabra que las introduce o en su núcleo. Los nombres propios compuestos y las locuciones fijas se etiquetan como unidades. Se conserva «jes» tal como aparece en el original y se etiqueta como «es» por su función en la oración.
+
+Pablo {20, 902}: Creo {38, 42, 49, 127, 141, 166, 904, 919} que {85, 159, 179, 189, 907, 913, 915} este {5} año {21, 902} el {1, 900} Real Madrid {20, 117, 902} va {39, 49, 137, 141, 904} a {73, 156, 906} vencer {38, 124, 138, 904, 918} de nuevo {64, 155, 905} el {1, 900} campeonato {21, 902} español {30, 32, 37, 120, 123, 903}.
+
+Alex {20, 902}: Ojalá {99, 911} sea {40, 57, 166, 904, 919} campeón {21, 23, 902}, jes {40, 49, 141, 166, 904, 919} el {1, 900} mejor {30, 33, 119, 121, 903} equipo {21, 24, 902} de {73, 156, 906} fútbol {21, 902} del {4, 906} mundo {21, 902}!
+
+Juan {20, 902}: No {69, 148, 905} estoy {40, 49, 141, 166, 904, 919} tan {72, 154, 905, 917} seguro {31, 903}. El {1, 900} Barça {20, 117, 902} tiene {38, 49, 141, 904} muy {72, 905, 917} buenos {30, 33, 119, 121, 903} jugadores {21, 23, 902} también {68, 71, 905}. No {69, 148, 905} os {13, 206, 901} olvidéis {38, 42, 56.2, 57, 127, 166, 904, 919} de {73, 156, 906} Messi {20, 902}, Daniel Alves {20, 902}, Puyol {20, 902}...
+
+Alex {20, 902}: Sí {68, 92, 165, 167, 905}, pero {77, 162, 907} el {1, 900} Real {20, 117, 902} tiene {38, 49, 141, 904} a {73, 156, 906} Casillas {20, 902}, Higuaín {20, 902}, Cristiano Ronaldo {20, 902}...
+
+Pablo {20, 902}: Camarero {21, 23, 100, 902, 911}, la {1, 900} cuenta {21, 92, 165, 167, 902}, por favor {155, 905}.
+
+Alex {20, 902}: Bueno {93, 101, 223, 910, 911}, hasta {73, 156, 906} ahora {64, 905}, los {1, 900} resultados {21, 117, 902} indican {38, 49, 131, 141, 904} que {85, 159, 181, 189, 907, 913, 915} muy {72, 905, 917} probablemente {70, 150, 905, 917} el {1, 900} Real {20, 117, 902} será {40, 54, 141, 904} campeón {21, 23, 902}.
+
+Juan {20, 902}: Pero {77, 162, 907} el {1, 900} Barça {20, 117, 902} aún {64, 905} tiene {38, 49, 141, 904} grandes {30, 34, 119, 903} posibilidades {21, 22, 902}.
+
+Pablo {20, 902}: Hombre {99, 223, 910, 911}, vámonos {13, 38, 44, 56.1, 166, 207, 901, 904, 919}. Ya {64, 905} está {39, 49, 141, 904} por {73, 156, 906} empezar {38, 47, 138, 904, 918} el {1, 900} partido {21, 117, 902} y {75, 162, 907} no {69, 148, 905} me {13, 206, 901} quiero {38, 49, 127, 130, 141, 166, 904, 919} perder {38, 87, 138, 193, 904, 914, 918} un {2, 900} solo {30, 119, 903} segundo {21, 902}.
+
+Alex {20, 902}: Lástima {21, 22, 92, 165, 167, 902} no {69, 148, 905} haber {39, 87, 138, 904, 914, 918} conseguido {38, 140, 904, 918} entradas {21, 114, 902}... Ahora {64, 905} estaríamos {38, 55, 141, 166, 904, 919} con {73, 156, 906} los {1, 900} hinchas {21, 23, 902} del {4, 906} Real {20, 902}.
+
+Juan {20, 902}: Pues {93, 223, 910} vosotros {10, 110, 112, 901} estaríais {38, 55, 92, 141, 167, 904}... yo {10, 110, 111, 901}, no {69, 92, 148, 165, 167, 905}.

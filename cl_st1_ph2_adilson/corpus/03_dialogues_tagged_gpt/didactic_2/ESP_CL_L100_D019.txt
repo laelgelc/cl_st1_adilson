@@ -1,0 +1,13 @@
+Las etiquetas de hablante se conservan sin anotar. Las etiquetas de construcción se colocan en su núcleo o nexo; las locuciones se etiquetan como una unidad. Se conserva «tú día» tal como aparece en el original y se etiqueta «tú» por su función posesiva.
+
+**Claudia:** ¿Qué {901, 18, 171} hiciste {904, 38, 51, 124, 141, 166, 919} ayer {905, 64}?
+
+**Juan:** Estuve {904, 39, 51, 59, 141, 166, 919} todo {7, 109} el {900, 1} día {902, 21} en {906, 73, 156} la {900, 1} oficina {902, 21, 114, 115} trabajando {904, 38, 88, 124, 139, 918} en {906, 73, 156} el {900, 1} lanzamiento {902, 21, 27, 29} de {906, 73, 156} la {900, 1} nueva {903, 30, 35, 119, 123} cámara {902, 21, 114} digital {903, 30, 32, 120, 122, 123}.
+
+**Claudia:** ¿Por {906, 73, 156} dónde {905, 65, 171} comenzaste {904, 38, 47, 51, 141, 166, 919}?
+
+**Juan:** ¡Por {906, 73, 156} los {900, 1} números {902, 21, 25}, por supuesto {905, 68, 146, 155, 917, 92, 165, 167}! Hablé {904, 38, 41, 51, 141, 166, 919} con {906, 73, 156} la {900, 1} gente {902, 21, 23, 24} del {906, 4} financiero {903, 32, 122, 123, 167} para {906, 73, 156} ver {904, 38, 43, 87, 138, 203, 914, 918} cómo {905, 66, 86} están {904, 40, 49, 141} los {900, 1} gastos {902, 21, 117}, después {905, 64} ordenamos {904, 38, 51, 124, 141, 166, 919} el {900, 1} material {902, 21, 114} para {906, 73, 156} distribución {902, 21, 27, 29} en {906, 73, 156} los {900, 1} puntos {902, 21, 115} de {906, 73, 156} venta {902, 21, 27, 29}. Con {906, 73, 156} la {900, 1} ayuda {902, 21, 22} de {906, 73, 156} Armando {902, 20, 23} y {907, 75, 161} José {902, 20, 23} pusimos {904, 38, 51, 124, 141, 166, 919} todo {901, 16, 109} en orden {905, 66, 155}.
+
+**Claudia:** ¿Y {907, 75} tú {6} día {902, 21, 117} terminó {904, 38, 47, 51, 141, 172} así {905, 66}?
+
+**Juan:** No {905, 69, 92, 148, 165, 167}. Fui {904, 38, 44, 51, 141, 166, 919} a {906, 73, 156} la {900, 1} fábrica {902, 21, 114, 115} a {906, 73, 156} ver {904, 38, 43, 87, 138, 203, 914, 918} si {907, 86, 159} estaba {904, 40, 52, 141} todo {901, 16, 109} listo {903, 31} para {906, 73, 156} la {900, 1} distribución {902, 21, 27, 29}, volví {904, 38, 44, 51, 141, 166, 919} a {906, 73, 156} las {900, 1} doce {8.1} a {906, 73, 156} casa {902, 21, 114, 115} y {907, 75, 162} me {901, 13, 206} acosté {904, 38, 51, 141, 166, 919}. ¿No {905, 69, 148, 172} escuchaste {904, 38, 43, 51, 141, 166, 919} cuando {907, 81} llegué {904, 38, 44, 51, 141, 166, 919}?

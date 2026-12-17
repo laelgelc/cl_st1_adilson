@@ -1,0 +1,21 @@
+Se ha corregido la codificación de los signos de interrogación y las tildes. Las etiquetas de construcciones pluriverbales aparecen una sola vez, junto a su primer elemento o a su núcleo.
+
+¿Cuánto {67, 171, 905} cuesta {38, 49, 141, 904} una {2, 900} habitación {21, 114, 115, 117, 902}?
+
+En {73, 92, 156, 165, 167, 906} agosto {21, 902}. ¿Es {40, 49, 141, 166, 172, 904, 919} temporada {21, 22, 902} alta {30, 120, 123, 903} o {76, 161, 907} baja {30, 120, 123, 903}?
+
+Doble {8.3, 30, 92, 123, 165, 167, 903}. ¿Son {40, 49, 141, 166, 172, 904, 919} camas {21, 114, 902} separadas {30, 120, 123, 903} o {76, 161, 907} de {73, 156, 906} matrimonio {21, 22, 902}?
+
+Vale {96, 910}, una {2, 92, 165, 167, 900} habitación {21, 114, 115, 902} doble {8.3, 30, 120, 123, 903} con {73, 156, 906} cama {21, 114, 902} de {73, 156, 906} matrimonio {21, 22, 902}.
+
+¿IVA {21, 22, 28, 92, 165, 167, 172, 902} incluido {140, 176, 904, 918}?
+
+No {69, 92, 148, 165, 167, 905} señor {21, 23, 100, 902, 911}, 250 {8.1, 92, 165, 167} euros {21, 902} más {75, 161, 907} un {2, 900} 7% {8.1} de {73, 156, 906} IVA {21, 22, 28, 902}.
+
+Depende {38, 49, 141, 166, 904, 919}, ¿en {73, 92, 156, 165, 167, 172, 906} temporada {21, 22, 902} alta {30, 120, 123, 903} o {76, 161, 907} baja {30, 120, 123, 903}?
+
+250 {8.1, 92, 165, 167} euros {21, 902} con {73, 156, 906} desayuno {21, 114, 902} incluido {140, 176, 904, 918}, es {94, 104, 910, 911} decir, alojamiento {21, 22, 29, 902} y {75, 161, 907} desayuno {21, 114, 902}.
+
+Agosto {21, 117, 902} es {40, 49, 141, 904} temporada {21, 22, 902} alta {30, 120, 123, 903}. ¿Habitación {21, 92, 114, 115, 165, 167, 172, 902} simple {30, 120, 123, 903} o {76, 161, 907} doble {8.3, 30, 120, 123, 903}?
+
+Todas {7, 109} las {1, 900} habitaciones {21, 114, 115, 117, 902} tienen {38, 49, 141, 904} cama {21, 114, 902} de {73, 156, 906} matrimonio {21, 22, 902}.

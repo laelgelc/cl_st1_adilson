@@ -1,0 +1,7 @@
+¡No {69, 92, 148, 165, 167, 905} mamá {21, 23, 100, 114, 902, 911}! ¡No {69, 148, 905} me {12, 206, 901} importa {38, 49, 141, 904} que {85, 159, 190, 907, 913, 915} tú {10, 110, 112, 901} hayas {39, 57, 904} estado {40, 140, 904, 918} en contra de {74, 906} ese {5} amor {21, 22, 902}!
+
+¡No {69, 148, 905} me {12, 206, 901} interesa {38, 49, 141, 166, 904, 919}! Como {163, 907} yo {10, 110, 111, 901} ya {64, 905} había {39, 53, 141, 904} dicho {41, 128, 140, 904, 918}, ¡tú {10, 110, 112, 901} te {206, 901} vas {39, 49, 137, 141, 904} a {73, 156, 906} casar {38, 138, 904, 918} con {73, 156, 906} la {1, 900} hija {21, 23, 114, 902} del {4, 906} alcalde {21, 23, 114, 902}!
+
+No {69, 92, 148, 165, 167, 905} mamá {21, 23, 100, 114, 902, 911}, no {69, 148, 905} lo {11, 19, 206, 901} haré {38, 54, 124, 141, 166, 904, 919}. ¡Que se {91, 206, 901} case {38, 57, 904} Juan Pablo {20, 117, 902} con {73, 156, 906} esa {5} loca {21, 23, 114, 902}! ¡Yo {10, 110, 111, 901} amo {38, 49, 127, 141, 904} a {73, 156, 906} Marimel {20, 902} y {75, 162, 907} voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} quedarme {38, 138, 207, 901, 904, 918} con {73, 156, 906} ella {10, 901}!
+
+*Nota:* El «Que» exhortativo de «¡Que se case…!» queda sin etiqueta porque no introduce una completiva. En «hayas estado», la etiqueta 57 corresponde a la forma del auxiliar «hayas»; el repertorio no tiene una etiqueta específica para el pretérito perfecto de subjuntivo.

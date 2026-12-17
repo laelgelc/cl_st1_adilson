@@ -1,0 +1,16 @@
+Las etiquetas de los tiempos compuestos se indican en el auxiliar; las del participio, en el verbo principal. Las etiquetas de las locuciones se colocan al final de la expresión.
+
+¿Quién {18, 171, 901} le {11, 206, 901} ha {39, 50, 141, 904} recomendado {38, 129, 140, 904, 918} para {73, 156, 906} este {5} puesto {21, 902}?  
+No {69, 148, 905} me {11, 206, 901} ha {39, 50, 141, 904} recomendado {38, 129, 140, 904, 918} nadie {16, 901}.  
+¿Tiene {38, 49, 141, 166, 172, 904, 919} alguna {7, 109} experiencia {21, 22, 902} como {73, 906} diseñador {21, 23, 902} gráfico {30, 32, 120, 123, 903}?  
+Sí {68, 905}, he {39, 50, 141, 166, 904, 919} trabajado {38, 124, 140, 904, 918} diez {8.1} años {21, 902} en {73, 156, 906} una {2, 900} empresa {21, 116, 902} de {73, 156, 906} diseño {21, 27, 29, 902}.  
+¿Ha {39, 50, 141, 166, 172, 904, 919} realizado {38, 124, 140, 904, 918} algún {7, 109} proyecto {21, 902} reconocido {30, 33, 120, 903}?  
+Sí {68, 905}, he {39, 50, 141, 166, 904, 919} tenido {38, 140, 904, 918} la {1, 900} oportunidad {21, 22, 902} de {73, 156, 906} presentarme {13, 38, 87, 91, 138, 166, 202, 207, 904, 914, 918, 919} a {73, 156, 906} algunos {7, 109} concursos {21, 902} de {73, 156, 906}  mucho {7, 109} prestigio {21, 22, 902}.  
+¿Ha {39, 50, 141, 166, 172, 904, 919} ganado {38, 140, 904, 918} alguno {16, 109, 901} de {73, 156, 906} esos {5} concursos {21, 902}?  
+No {69, 92, 148, 165, 167, 905}, todavía {64, 905} no {69, 148, 905} he {39, 50, 141, 166, 904, 919} ganado {38, 140, 904, 918} nada {16, 901}, aunque {80, 907} he {39, 50, 141, 166, 904, 919} recibido {38, 140, 904, 918} críticas {21, 22, 902} excelentes {30, 33, 120, 903}.  
+¿Ha {39, 50, 141, 166, 172, 904, 919} trabajado {38, 124, 140, 904, 918} antes {64, 905} en {73, 156, 906} alguna {7, 109} empresa {21, 116, 902} de {73, 156, 906} juguetes {21, 114, 902}?  
+No {69, 92, 148, 165, 167, 905}, en {73, 156, 906} ninguna {16, 92, 109, 165, 167, 901}.  
+Muchas {7, 109} gracias {21, 92, 165, 902} por {73, 156, 906} su {6} interés {21, 22, 902} en {73, 156, 906} nuestra {6} empresa {21, 116, 902}. Nos {13, 91, 206, 901} podremos {54, 141, 166, 904, 919} en {73, 156, 906} contacto {21, 22, 902} con {73, 156, 906} usted {10, 901} dentro de {74, 906} algunos {7, 109} días {21, 902}. Por favor {155, 905}, déjenos {12, 38, 56.1, 124, 166, 207, 901, 904, 919} algún {7, 109} teléfono {21, 902} de {73, 156, 906} contacto {21, 22, 902} y {75, 161, 907} su {6} dirección {21, 902}.  
+Muchas {7, 109} gracias {21, 92, 165, 902}. Adiós {98, 99, 910, 911}.
+
+*Nota:* Se conserva «Nos podremos en contacto» tal como aparece en el original. «Podremos» se etiqueta por su forma de futuro; «nos» se interpreta según la construcción pronominal esperable, «ponerse en contacto».

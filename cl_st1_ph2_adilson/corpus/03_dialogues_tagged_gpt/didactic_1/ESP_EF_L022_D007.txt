@@ -1,0 +1,9 @@
+Las etiquetas de hablante se conservan sin anotar. Las etiquetas de locuciones y estructuras se colocan en su núcleo o al final de la expresión.
+
+Señora: ¿Sí {68, 93, 905, 910}? ¡Diga {38, 41, 56.1, 128, 166, 904}!
+
+Antonio: - Quiero {38, 49, 127, 130, 141, 166, 904} hablar {38, 41, 87, 124, 138, 193, 904, 914, 918} con {73, 156, 906} Juan {20, 902}, por {73, 156, 906} favor {21, 22, 902, 155, 905}.
+
+Señora: Juan {20, 117, 902} no {69, 148, 905} está {40, 49, 141, 904}, ha {39, 50, 141, 166, 904} salido {38, 44, 140, 904, 918}, ¿quiere {38, 49, 127, 130, 141, 166, 172, 904} dejar {38, 87, 124, 138, 193, 904, 914, 918} recado {21, 902}?
+
+Antonio: - No {69, 92, 148, 165, 167, 905}, gracias {99, 911}, llamaré {38, 41, 54, 124, 141, 166, 904} otro {7, 109} día {21, 902}.

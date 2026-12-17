@@ -1,0 +1,11 @@
+Las etiquetas de locución se colocan en la última palabra de la expresión; las de construcción sintáctica, en su nexo o núcleo.
+
+¿Qué {18, 171, 901} espera {38, 49, 127, 130, 141, 166, 904, 919} de {73, 156, 906} este {5} trabajo {21, 902}?
+
+En {73, 156, 906} primer {8.2} lugar {21, 155, 902, 905}, poder {48, 87, 92, 132, 138, 165, 167, 904, 916, 918} aprender {38, 42, 87, 138, 196, 904, 914, 918} mucho {67, 905} de {73, 156, 906} los {1, 900} grandes {30, 33, 119, 903} profesionales {21, 23, 902} que {17, 84, 174, 901, 909} hay {46, 49, 90, 141, 904} en {73, 156, 906} esta {5} empresa {21, 116, 902} y {75, 162, 907} también {68, 905} tener {38, 87, 138, 904, 918} la {1, 900} oportunidad {21, 22, 902} de {73, 156, 906} desarrollar {38, 87, 124, 138, 202, 203, 204, 904, 914, 918} mi {6} carrera {21, 22, 902} profesional {32, 120, 123, 903} en {73, 156, 906} ella {10, 901}.
+
+¿Por {73, 156, 906} qué {18, 171, 901} se {91, 206} fijó {38, 43, 51, 141, 166, 904, 919} en {73, 156, 906} nuestro {6} anuncio {21, 902}?
+
+Porque {78, 907} ofrecen {38, 49, 141, 166, 904, 919} un {2, 900} sueldo {21, 902} muy {72, 905, 917} alto {30, 34, 120, 123, 903}.
+
+¡Ah {99, 911}! Bueno {98, 910}, muy {72, 905, 917} bien {66, 96, 165, 905, 910}, señora {21, 23, 100, 902, 911} Gutiérrez {20, 100, 902, 911}. Gracias {99, 165, 911} por {73, 156, 906} su {6} tiempo {21, 22, 902}.

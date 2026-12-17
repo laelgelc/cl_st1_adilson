@@ -1,0 +1,16 @@
+Las etiquetas de hablante se conservan sin anotar. Los rasgos de una construcción se indican en su nexo, en su núcleo o al final de la expresión si esta funciona como una unidad.
+
+Enfermero: ¡Buenas {30, 33, 119, 903} tardes {21, 902}, señor {21, 23, 100, 902, 911} Sanz {20, 100, 902, 911}! Me {13, 206, 901} llamo {38, 49, 91, 141, 166, 904, 919} Jorge {20, 902}.  
+Paciente: ¡Hola {99, 911}, Jorge {20, 100, 902, 911}! ¿Cómo {66, 171, 905} está {40, 49, 141, 166, 904, 919}?  
+Enfermero: Bien {66, 92, 165, 167, 905}, ¡gracias {99, 911}! Siéntese {13, 38, 56.1, 91, 166, 207, 904, 901, 919}, por {73, 156, 906} favor {21, 902, 155, 905}. ¿Qué {9, 171} brazo {21, 114, 902} prefiere {38, 49, 127, 130, 141, 166, 904, 919}?  
+Paciente: El {1, 900} izquierdo {30, 92, 120, 123, 165, 167, 903}.  
+Enfermero: ¿Puedo {48, 49, 132, 141, 166, 172, 904, 916, 919} atarle {12, 38, 87, 124, 138, 196, 207, 901, 904, 914, 918} un {2, 900} torniquete {21, 28, 114, 902} en {73, 156, 906} el {1, 900} brazo {21, 114, 902}?  
+Paciente: ¡Claro {68, 92, 96, 165, 167, 905, 910}!  
+Enfermero: ¿Se {13, 206, 901} siente {38, 49, 91, 127, 141, 166, 172, 904, 919} bien {66, 905}?  
+Paciente: Sí {68, 92, 165, 167, 905}, aunque {80, 907} un {2, 900} poquito {67, 152, 219, 905, 912, 917} nervioso {31, 92, 165, 167, 903}.  
+Enfermero: Quédese {13, 40, 56.1, 91, 166, 207, 901, 904, 919} tranquilo {31, 903}. Va {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} sentir {38, 43, 127, 138, 904, 918} un {2, 900} pinchacito {21, 27, 219, 902, 912}.  
+Paciente: OK {96, 910}.  
+(Algunos {7, 109} minutos {21, 902} después {64, 905}.)  
+Enfermero: Eso {15, 19, 901} es {40, 49, 141, 904} todo {16, 109, 901}. No {69, 148, 905} doble {38, 56.2, 124, 166, 904, 919} el {1, 900} brazo {21, 114, 902} por {73, 156, 906} unos {2, 900} 10 {8.1} minutos {21, 902}.  
+Paciente: ¡Muchas {7, 109} gracias {21, 902}!  
+Enfermero: ¡De {73, 156, 906} nada {16, 901, 99, 911}!

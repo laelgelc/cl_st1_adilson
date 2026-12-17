@@ -1,0 +1,6 @@
+A: &=background:speech y {75, 907} no {69, 148, 905} tiene {38, 49, 141, 166, 172, 904, 919} novia {21, 23, 114, 902} ?  
+B: tiene {38, 49, 141, 166, 904, 919} una {2, 900} miñona {21, 23, 103, 114, 902, 911} &=laugh {105, 911} una {2, 900} miñona {21, 23, 103, 114, 902, 911} de {73, 156, 906} sudona {21, 902} , me {12, 206, 901} parece {49, 131, 136, 141, 904, 916} ahora {64, 905} .  
+A: hecha {38, 92, 140, 165, 167, 904, 918} !  
+B: &=laugh {105, 911} pero {77, 162, 907} novia {21, 23, 114, 170, 902, 919} no {69, 92, 148, 165, 167, 905} .
+
+*«Miñona», «sudona» y «hecha» se conservan tal como aparecen en la transcripción; su etiquetado es provisional.*

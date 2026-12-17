@@ -1,0 +1,9 @@
+Las etiquetas de construcción se colocan en la palabra que introduce la estructura o en su núcleo. En las locuciones y los tiempos compuestos, la etiqueta compartida se indica en sus componentes.
+
+Siéntese {904, 38, 56.1, 166, 207, 901, 13, 919}, por {906, 73, 156, 905, 155} favor {902, 21, 22, 905, 155}, señor {902, 21, 23, 100, 911} Martín {902, 20, 100, 911}.  
+Gracias {99, 911}.  
+En {906, 73, 156} su {6} curriculum {902, 21, 114} he {904, 39, 50, 141, 166, 919} visto {904, 38, 43, 50, 140, 918} que {907, 159, 85, 179, 189, 913, 915} ha {904, 39, 50, 141} trabajado {904, 38, 124, 50, 140, 918} usted {901, 10, 110, 112, 170, 919} para {906, 73, 156} la {900, 1} empresa {902, 21, 116} Winplus {902, 20, 116}.  
+Sí {905, 68, 92, 165, 167}, dos {8.1, 92, 165, 167} años {902, 21}.  
+¿Y {907, 75} por {906, 73, 156} qué {901, 18, 171} dejó {904, 38, 51, 141, 166, 919} el {900, 1} empleo {902, 21}?  
+Porque {907, 78} mi {6} jefe {902, 21, 23, 117} era {904, 40, 52, 141} insoportable {903, 31, 34}, estaba {904, 39, 52, 59, 141, 166, 919} todo {7, 109} el {900, 1} día {902, 21} gritando {904, 38, 41, 59, 124, 139, 918} y {907, 75, 162} nunca {905, 69, 149} reconocía {904, 38, 42, 52, 127, 141, 166, 919} mi {6} trabajo {902, 21, 22}.  
+Ya {910, 96, 223}, entiendo {904, 38, 42, 49, 127, 141, 166, 919}. Y {907, 75} su {6} anterior {903, 30, 35, 119, 123} trabajo {902, 21, 168, 170, 919}, ¿por {906, 73, 156} qué {901, 18, 171} lo {901, 11, 206} dejó {904, 38, 51, 141, 166, 919}?

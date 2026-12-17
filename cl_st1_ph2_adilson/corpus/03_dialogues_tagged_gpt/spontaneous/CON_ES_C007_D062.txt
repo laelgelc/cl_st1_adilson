@@ -1,0 +1,25 @@
+Los rasgos de una locución o construcción se anotan una sola vez, en la palabra que sirve de anclaje. Se conserva la grafía original: en «que que de aparte», se interpreta «de» como la forma verbal «dé». Las marcas de transcripción «(( ))» y «[noise]» se dejan sin etiqueta.
+
+```text
+﻿B: Mmm {99, 223, 910, 911}
+A: Mmm {99, 223, 910, 911}
+B: setecientos {8.1} cuarenta {8.1, 165}
+A: ajá {99, 223, 910, 911} setecientos {8.1} cuarenta {8.1} y {75, 907} que {159, 907} que {103, 159, 907, 911} de {38, 57, 166, 904, 919} aparte {66, 905} doscientos {8.1} sesenta {8.1}
+B: aparte {66, 905} doscientos {8.1} sesenta {8.1, 165}
+A: ahá {99, 223, 910, 911}
+B: (( ))
+A: que {159, 907} pague {38, 57, 166, 904, 919} ciento {8.1} ochenta {8.1} en {73, 156, 906} en {73, 156, 906} en {73, 103, 156, 906, 911} Septiembre {21, 902}
+B: Mmm {99, 223, 910, 911}
+A: antes {64, 905} el {1, 900} dos {8.1} o {76, 161, 907} antes {74, 906} del {4, 906} dos {8.1} de {73, 156, 906} Septi- {21, 902}
+B: Mmm {99, 223, 910, 911}
+A: y {75, 162, 907} el {1, 900} quince {8.1} o {76, 161, 907} el {1, 900} veinte {8.1} que {17, 84, 901, 909} le {12, 206, 901} den {38, 57, 166, 904, 919} la {1, 900} renta {21, 902}
+B: Mmm {99, 223, 910, 911}
+A: que {159, 907} pague {38, 57, 166, 904, 919} de {73, 156, 906} una {2, 900} vez {21, 66, 155, 902, 905} los {1, 900} otros {7} seis {8.1} meses {21, 902}
+B: [noise]
+B: los {1, 900} otros {7} seis {8.1} meses {21, 165, 902}
+A: de {73, 156, 906} Octubre {21, 902} a {73, 156, 906} Marzo {21, 165, 902}
+B: Mmm {99, 223, 910, 911}
+A: Mmm {99, 223, 910, 911}
+B: cómo {66, 905} no {68, 69, 96, 148, 155, 211, 905, 910} hijita {21, 23, 100, 219, 902, 911, 912}
+A: sí {68, 92, 165, 167, 905}
+```

@@ -1,0 +1,13 @@
+Las etiquetas de hablante se conservan sin anotar. Los códigos de estructuras oracionales se colocan en la palabra que las introduce o en el verbo si no hay introductor; los de las fórmulas elípticas y las locuciones, al final de la expresión.
+
+Miguel: ¡Hola {99, 911}, Carlos {20, 100, 902, 911}! ¿Cómo {66, 171, 905} estás {40, 49, 141, 166, 904, 919}?  
+Carlos: ¡Hola {99, 911}, Miguel {20, 100, 902, 911}! Mira {97, 223, 910}, tenemos {38, 49, 141, 166, 904, 919} muchos {7, 109} amigos {21, 23, 902}…  
+Miguel: ¡Ah {99, 911} sí {68, 905}! Ya {64, 905} veo {38, 43, 49, 141, 166, 904, 919}.  
+Carlos: Este {15, 901} es {40, 49, 141, 904} Miguel {20, 902}, un {2, 900} amigo {21, 23, 902} de {73, 156, 906} Madrid {20, 115, 902}. Miguel {20, 100, 902, 911}, esta {15, 901} es {40, 49, 141, 904} Eva {20, 902}. Es {40, 49, 141, 166, 904, 919} italiana {31, 37, 123, 903}.  
+Miguel: Mucho {7, 109} gusto {21, 22, 92, 165, 167, 902}, Eva {20, 100, 902, 911}.  
+Carlos: Y {75, 162, 907} este {15, 901} es {40, 49, 141, 904} Robert {20, 902}. Es {40, 49, 141, 166, 904, 919} inglés {31, 37, 123, 903}. Habla {38, 41, 49, 124, 141, 166, 904, 919} bien {66, 905} español {21, 902}. Es {40, 49, 141, 166, 904, 919} profesor {21, 23, 902} de {73, 156, 906} inglés {21, 902}.  
+Miguel: ¡Hola {99, 911}, Robert {20, 100, 902, 911}!  
+Carlos: Y {75, 162, 907} estas {15, 901} son {40, 49, 141, 904} Yvette {20, 902} y {75, 161, 907} Brigitte {20, 902}. Son {40, 49, 141, 166, 904, 919} francesas {31, 37, 123, 903} y {75, 162, 907} estudian {38, 49, 124, 141, 166, 904, 919} español {21, 902}.  
+Miguel: Encantado {31, 92, 165, 167, 903}.  
+Carlos: Bueno {93, 910}, pues {93, 223, 910} ya {64, 905} estamos {38, 49, 141, 166, 904, 919} todos {109}. ¿Vamos {38, 44, 49, 141, 166, 172, 904, 919}?  
+Todos: De {73, 156, 906} acuerdo {92, 96, 165, 167, 910}. Sí {68, 905}, vamos {38, 44, 49, 141, 166, 904, 919}.

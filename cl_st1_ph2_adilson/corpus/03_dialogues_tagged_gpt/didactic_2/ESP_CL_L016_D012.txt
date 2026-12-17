@@ -1,0 +1,9 @@
+Se han corregido los caracteres dañados por la codificación. Las etiquetas de las construcciones se colocan en la palabra que las introduce o en su núcleo.
+
+Perdone {38, 56.1, 166, 904, 919} que {85, 159, 190, 907, 913} le {12, 206, 901} moleste {38, 57, 166, 904, 919}.
+
+¿Qué {18, 171, 901} pasa {38, 49, 125, 141, 904}?
+
+Necesito {38, 49, 134, 141, 166, 904, 916, 919} un {2, 900} par {21, 25, 902} de {73, 156, 906} documentos {21, 114, 902} que {17, 84, 173, 901, 909} están {40, 49, 141, 904} en {73, 156, 906} un {2, 900} archivo {21, 114, 902} cerrado {30, 120, 140, 176, 903, 918} con {73, 156, 906} llave {21, 114, 902}. ¿Me {12, 172, 206, 208, 901} lo {11, 206, 901} puede {48, 49, 132, 141, 166, 904, 916, 919} abrir {38, 87, 124, 138, 196, 904, 914, 918}?
+
+Claro {68, 92, 96, 165, 167, 905, 910}. Ahora {64, 92, 155, 165, 167, 905} mismo {153, 905, 917}.

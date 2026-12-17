@@ -1,0 +1,6 @@
+Y {75, 907} vosotros {10, 110, 112, 168, 901, 919}, ¿Cómo {66, 171, 905} os {13, 206, 901} llamáis {38, 49, 141, 904}?  
+Yo {10, 110, 111, 901}, Javier {20, 92, 165, 167, 902}.  
+Y {75, 907} yo {10, 110, 111, 901}, pedro {20, 92, 165, 167, 902}.  
+T {} tú {10, 110, 112, 168, 901, 919}, ¿Cómo {66, 171, 905} te {13, 206, 901} llamas {38, 49, 141, 904}?
+
+**Nota:** Se conserva «T» tal como aparece en el original y se deja sin etiqueta por ser una probable errata.

@@ -1,0 +1,11 @@
+Las etiquetas de las construcciones de varias palabras se colocan en su núcleo o, en el caso de las locuciones, al final. El «que» de réplica se marca como partícula conversacional, sin postular un verbo principal omitido.
+
+¿te {13, 206, 901} has {39, 50, 141, 166, 172, 904, 919} enterado {38, 42, 140, 904, 918} de {73, 156, 906} los {1, 900} coches {21, 114, 902} que {17, 84, 173, 901, 909} tienen {38, 49, 141, 904} más {67, 154, 905} de {73, 156, 906} 15 {8.1} años {21, 902}?
+
+No {69, 92, 148, 165, 167, 905}, ¿qué {18, 171, 901} pasa {38, 46, 49, 125, 141, 904}?
+
+Que {211, 223, 910} no {69, 148, 905} van {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} poder {48, 132, 138, 904, 916, 918} entrar {38, 44, 87, 138, 196, 904, 914, 918} en {73, 156, 906} la {1, 900} ciudad {21, 114, 115, 902} porque {78, 907} contaminan {38, 49, 124, 141, 166, 904, 919}.
+
+¿En {73, 156, 906} serio {66, 92, 155, 165, 167, 172, 905}? ¡No {69, 148, 905} puede {48, 49, 132, 141, 904, 916} ser {40, 87, 138, 196, 904, 914, 918}!
+
+Que {211, 223, 910} sí {68, 92, 165, 167, 905}, de {73, 156, 906} verdad {146, 153, 155, 905, 917}, lo {11, 19, 206, 901} he {39, 50, 141, 166, 904, 919} leído {38, 124, 140, 904, 918}…

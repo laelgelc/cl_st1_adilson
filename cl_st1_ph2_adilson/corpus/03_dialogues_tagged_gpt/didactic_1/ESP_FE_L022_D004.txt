@@ -1,0 +1,23 @@
+Las etiquetas de locuciones y estructuras de varias palabras se anotan una sola vez, junto a su núcleo o a su última palabra. Los nombres de los interlocutores se conservan como rótulos, sin etiquetar.
+
+Turista: Disculpe {38, 56.1, 166, 904, 919}, ¿podría {48, 55, 132, 141, 166, 172, 904, 916, 919} encender {38, 87, 124, 138, 196, 904, 914, 918} el {1, 900} aire {21, 114, 902} acondicionado {30, 120, 903}?
+
+Conductor: Sí {68, 92, 165, 167, 905}, claro {96, 910}.
+
+Turista: Hace {38, 49, 90, 141, 904} mucho {7, 109} calor {21, 902} hoy {64, 905}, ¿no {107, 223, 910, 911}?
+
+Conductor: Realmente {72, 146, 153, 905, 917}, estos {5} días {21, 117, 902} han {39, 50, 141, 904} sido {40, 140, 904, 918} muy {72, 905, 917} calurosos {31, 903}. ¿Le {12, 206, 901} gusta {38, 49, 127, 141, 172, 904} el {1, 900} calor {21, 117, 902}?
+
+Turista: Sí {68, 905}, me {12, 206, 901} gusta {38, 49, 127, 141, 166, 904, 919}. ¡Me {12, 206, 901} gusta {38, 49, 127, 141, 904} mucho {67, 905} el {1, 900} verano {21, 117, 902}!
+
+Conductor: A {73, 156, 906} mí {10, 901} también {68, 92, 165, 167, 905}. Los {1, 900} días {21, 117, 902} son {40, 49, 141, 904} muy {72, 905, 917} calurosos {31, 903} y {75, 162, 907} por {73, 156, 906} las {1, 900} noches {21, 64, 155, 902, 905} refresca {38, 49, 90, 141, 904} un {2, 900} poco {67, 152, 155, 905, 917}.
+
+Turista: ¿También {68, 905} podría {48, 55, 132, 141, 166, 172, 904, 916, 919} poner {38, 87, 124, 138, 196, 904, 914, 918} algo {16, 109, 901} de {73, 156, 906} música {21, 902}?
+
+Conductor: ¿Algún {7, 109} tipo {21, 902} de {73, 156, 906} música {21, 902} preferida {30, 120, 140, 165, 172, 903, 918}?
+
+Turista: Sí {68, 905}, quiero {38, 49, 127, 130, 141, 166, 904, 919} oír {38, 43, 87, 138, 193, 904, 914, 918} música {21, 902} popular {32, 120, 122, 123, 903} brasileña {32, 37, 120, 123, 903}.
+
+Conductor: Tengo {38, 49, 141, 166, 904, 919} un {2, 900} CD {21, 114, 902} con {73, 156, 906} música {21, 902} brasileña {32, 37, 120, 123, 903} aquí {65, 905}.
+
+Turista: ¡Qué {72, 905, 917} bien {66, 165, 211, 905}!

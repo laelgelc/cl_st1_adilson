@@ -1,0 +1,7 @@
+Pues {93, 223, 910} ayer {64, 905} fui {38, 44, 51, 141, 166, 904, 919} al {4, 906} médico {21, 23, 114, 902} porque {78, 907} me {13, 206, 901} encontraba {38, 52, 141, 166, 904, 919} peor {66, 154, 905}.
+
+¡Vaya {99, 911}! Además {71, 905} este {5} tiempo {21, 117, 902} no {69, 148, 905} te {12, 206, 901} debe {48, 49, 141, 904, 916} de {73, 156, 906} favorecer {38, 87, 126, 138, 196, 904, 914, 918} nada {67, 69, 149, 905}, ¿no {107, 223, 910, 911}?
+
+¡Desde {68, 73, 146, 155, 156, 165, 905, 906, 917} luego {64, 905}! Es {40, 49, 141, 904} que {85, 159, 189, 907, 913} la {1, 900} primavera {21, 117, 902} es {40, 49, 141, 904} malísima {31, 33, 121, 903} para {73, 156, 906} las {1, 900} alergias {21, 902}. Con {73, 156, 906} este {5} polen {21, 114, 117, 902} flotando {38, 88, 139, 904, 918} or {65, 73, 155, 156, 905, 906} todas {7, 109} partes {21, 902} em {102, 911} escuecen {38, 49, 141, 904} muchísimo {67, 72, 905, 917} los {1, 900} ojos {21, 114, 117, 902} y {75, 162, 907} ahora {64, 905}, además {71, 905}, tengo {38, 49, 141, 166, 904, 919} unas {2, 900} irritaciones {21, 29, 902} en {73, 156, 906} la {1, 900} piel {21, 114, 902} que {17, 84, 173, 901, 909} me {12, 206, 901} pican {38, 49, 141, 904} una {2, 67, 72, 155, 900, 905, 917} barbaridad {21, 25, 902}.
+
+Nota: Se conserva «or» tal como aparece en el original y se etiqueta según su interpretación contextual como «por» en «por todas partes». Las etiquetas de las locuciones se anclan en su primera palabra.

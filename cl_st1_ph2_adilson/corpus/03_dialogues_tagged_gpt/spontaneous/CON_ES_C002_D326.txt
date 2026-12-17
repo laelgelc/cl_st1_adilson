@@ -1,0 +1,13 @@
+Las etiquetas de las locuciones se colocan tras su primera palabra y las de las perífrasis, tras el verbo que las encabeza. En «te vas a quedar» y «me voy a quedar», la etiqueta 13 indica el clítico pronominal de «quedarse», no un valor reflexivo literal.
+
+```text
+B: te {13, 206, 901} vas {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} quedar {38, 138, 904, 918} a {73, 156, 906} vivir {38, 87, 138, 203, 904, 914, 918} allá {65, 905} .
+A: &=laughter {105, 911} .
+A1: pues {93, 223, 910} me {13, 206, 901} voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} quedar {38, 138, 904, 918} aquí {65, 905} hasta {81, 192, 907, 913} que usted {10, 110, 112, 901} me {11, 206, 901} llame {38, 41, 57, 904} que {85, 159, 178, 189, 907, 913} ya {64, 905} me {12, 206, 901} tiene {38, 49, 141, 166, 904, 919} un {2, 900} bebé {21, 23, 114, 902} .
+B: &=laughter {105, 911} bueno {93, 223, 910} pero {77, 162, 907} por {64, 73, 155, 156, 905, 906} ahora {64, 905} vamos {38, 49, 141, 166, 904, 919} atrasados {31, 903} todavía {64, 905} porque {78, 907} acabo {39, 47, 49, 141, 166, 904, 919} de {73, 156, 906} comenzar {47, 60, 138, 904, 918} a {73, 156, 906} trabajar {38, 124, 138, 904, 918} .
+A1: &=laughter {105, 911} .
+A: &=laughter {105, 911} .
+B: así {82, 95, 160, 907, 910} que espéreme {11, 38, 56.1, 166, 207, 901, 904, 919} por {73, 156, 906} allá {65, 905} como {147, 152, 905, 917} dentro {74, 906} de cinco {8.1} meses {21, 902} más {147, 152, 155, 905, 917} o menos .
+A: &=laughter {105, 911} .
+A1: &=laughter {105, 911} no {69, 92, 103, 148, 165, 167, 905, 911} , no {69, 92, 103, 148, 165, 167, 905, 911} muy {72, 905, 917} atrasado {31, 903} , no {69, 92, 103, 148, 165, 167, 905, 911} muy {72, 905, 917} atrasado {31, 903} .
+```

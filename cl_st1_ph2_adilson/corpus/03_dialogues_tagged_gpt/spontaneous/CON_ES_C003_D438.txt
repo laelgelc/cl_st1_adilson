@@ -1,0 +1,17 @@
+P'os {93, 212, 223, 910, 912} habrá {48, 54, 90, 133, 141, 904, 916} que {} ir {39, 59, 87, 138, 196, 904, 914, 918} recogiendo {38, 59, 88, 124, 139, 904, 918}, la {1, 900} una {8.1} menos {} cinco {8.1}.
+
+La {1, 900} una {8.1} menos {} cinco {8.1} ¿ya {64, 92, 165, 167, 172, 905}?
+
+Como {78, 907} estáis {40, 49, 141, 166, 904, 919} tan {72, 905, 917} calladas {31, 903}.
+
+No {69, 92, 148, 165, 167, 905}, sí {68, 905} yo {10, 110, 111, 901} ya {64, 905} me {13, 206, 901} voy {39, 49, 137, 141, 904} a {73, 156, 906} recoger {38, 87, 124, 137, 138, 904, 914, 918}.
+
+Ay {99, 911}, Dios {20, 100, 902, 911}.
+
+Tengo {48, 49, 133, 141, 166, 904, 916, 919} que {} ponerme {12, 13, 38, 87, 124, 138, 196, 207, 901, 904, 914, 918} el {1, 900} pescadito {21, 114, 219, 902, 912} ahora {64, 905} para {73, 156, 906} mí {10, 901}.
+
+Hoy {64, 905} que {78, 907} es {40, 49, 141, 166, 904, 919} para {73, 156, 906} mí {10, 901} sola {31, 903}.
+
+Nadie {16, 901} me- {901}
+
+`{}` indica que el repertorio no ofrece una etiqueta específica para ese uso: *menos* en la expresión horaria y *que* como enlace fijo en *haber que* y *tener que*. El corte tras *me-* no permite distinguir su función.

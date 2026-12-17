@@ -1,0 +1,21 @@
+Las etiquetas de construcción se colocan en la palabra que sirve de anclaje. `{}` indica que no se puede asignar una etiqueta con seguridad o que la palabra forma parte de una construcción ya etiquetada. Se conservan las grafías y las marcas de transcripción del original.
+
+A: sí {68, 905, 92, 165, 167, 107, 172, 911} ?  
+B: el {1, 900} doctorado {21, 902, 92, 165, 167} del {4, 906} Centro {20, 116, 902} de {73, 156, 906} Ecología {20, 902} .  
+B: si {68, 905} es {40, 49, 141, 166, 904, 919} el {1, 900} primer {8.2} doctorado {21, 902} de {73, 156, 906} cinco {8.1} años {21, 902} .  
+A: mmm {99, 102, 911} .  
+B: este {101, 102, 911} .  
+B: y {75, 162, 907} también {68, 905} entra {38, 44, 49, 141, 166, 904, 919} direquito {66, 219, 905, 912} , y {75, 162, 907} &=throat clear no {69, 148, 905} haces {38, 49, 124, 141, 166, 904, 919} tesis {21, 902} , no {69, 148, 905} se {63, 91, 206, 908} hace {38, 49, 124, 141, 904} .  
+A: ah {99, 911} , no {69, 148, 905, 92, 165, 167} , aquí {65, 905} sí {68, 905} haces {38, 49, 124, 141, 166, 904, 919} tesis {21, 902} y {75, 161, 907} todo {16, 109, 211, 901} .  
+B: no {69, 148, 905, 92, 165, 167} , acá {65, 905} tienes {48, 49, 133, 141, 166, 904, 916, 919} que {} presentar {38, 87, 124, 138, 196, 904, 914, 918} tres {8.1} publicaciones {21, 29, 902} en {73, 156, 906} revista {21, 902} internacional {30, 32, 120, 123, 903} arbitral {30, 32, 120, 123, 903} +...  
+A: mmm {99, 102, 911} .  
+A: bueno {93, 223, 910} aquí {65, 905} .  
+B: que {17, 84, 173, 901, 909} concurren {38, 49, 141, 904} con- {73, 156, 906} .  
+A: bueno {93, 223, 910} aquí {65, 905} tu {6} tesis {21, 117, 902} tiene {48, 49, 133, 141, 904, 916} que {} aparecer {38, 46, 87, 125, 138, 196, 904, 914, 918} publicada {31, 140, 903, 918} .  
+B: sí {68, 905, 92, 165, 167} , también {68, 905, 92, 165, 167, 172} ?  
+A: mmm {99, 102, 911} .  
+B: sí {68, 905, 92, 165, 167} , pues {223, 910} .  
+B: &=noise pero {77, 162, 907} bueno {101, 223, 910, 911} , ya {64, 905} vas {39, 49, 59, 141, 166, 904, 919} progresando {38, 139, 904, 918} , que {} xxx {} .  
+A: está {40, 49, 141, 166, 904, 919} bien {66, 905} , está {40, 49, 141, 166, 904, 919} bien {66, 103, 905, 911} .  
+B: está {40, 49, 141, 166, 904, 919} bien {66, 905} , también {68, 905} .  
+A: sí {68, 905, 92, 165, 167} , pues {223, 910} .

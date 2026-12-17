@@ -1,0 +1,6 @@
+Mira {904, 38, 43, 56.1, 97, 166, 223, 910} cómo {86} le {901, 12, 206} da {904, 38, 49, 124, 141, 166} de {906, 73, 156} comer {904, 38, 87, 124, 138, 203, 914, 918}.  
+Ahora {905, 64} verá' {904, 38, 43, 54, 141, 166}, la {901, 11, 206} voy {904, 39, 49, 137, 141, 166} a {906, 73, 156} sentenciar {904, 38, 87, 124, 137, 138, 914, 918}.  
+Como { } le {901, 12, 206} da {904, 38, 49, 124, 141, 166} de {906, 73, 156} comer {904, 38, 87, 124, 138, 203, 914, 918} señores {902, 21, 23, 100, 911}.  
+Vamos {904, 39, 49, 137, 141, 166} a {906, 73, 156} dar {904, 38, 87, 124, 137, 138, 914, 918} ficha {902, 21, 114} nueva {903, 30, 35, 120, 123}.
+
+Las llaves vacías indican que el tagset no incluye una etiqueta específica para el adverbio exclamativo «cómo», escrito «Como» en la tercera línea. En la primera línea, {86} marca la subordinada introducida por «cómo».

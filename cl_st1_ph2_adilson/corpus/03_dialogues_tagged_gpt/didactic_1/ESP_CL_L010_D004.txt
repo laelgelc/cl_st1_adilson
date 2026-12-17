@@ -1,0 +1,17 @@
+Le {12, 206, 901} voy {39, 49, 137, 141, 166, 904, 919} a {73, 156, 906} enseñar {38, 124, 138, 904, 918} la {1, 900} empresa {21, 116, 902}. Este {15, 901} es {40, 49, 141, 904} el {1, 900} Sr. {21, 23, 902} Ramírez {20, 902}, director {21, 23, 902} de {73, 156, 906} recursos {21, 902} Humanos {32, 120, 122, 123, 903}. Y {75, 162, 907} esa {5} señora {21, 23, 117, 902} de {73, 156, 906} gafas {21, 114, 902} es {40, 49, 141, 904} su {6} secretaria {21, 23, 902}. Aquel {15, 901} es {40, 49, 141, 904} de {73, 156, 906} informática {21, 28, 902}, Arturo {20, 902} Hernández {20, 902}.
+
+¿Quién {18, 92, 165, 167, 171, 901}, el {1, 900} rubio {21, 23, 92, 165, 167, 172, 902}?
+
+No {69, 92, 148, 165, 167, 905}, ése {15, 901} es {40, 49, 141, 904} Enrique {20, 902}, de {73, 156, 906} Finanzas {20, 116, 902}. Arturo {20, 117, 902} es {40, 49, 141, 904} aquel {15, 901} de {73, 156, 906} bigote {21, 114, 902}.
+
+Ah {99, 911}, ya {223, 910}.
+
+Esta {15, 92, 165, 167, 901}. Es {40, 49, 141, 166, 904, 919} si {6} compañera {21, 23, 902} del {4, 906} departamento {21, 116, 902} comercial {32, 120, 122, 123, 903}: Pilar {20, 902} sánchez {20, 902}.  Pilar {20, 100, 902, 911}, te {12, 206, 901} presento {38, 41, 49, 124, 141, 166, 904, 919} a {73, 156, 906} Yolanda {20, 902} Ruiz {20, 902}, nuestra {6} nueva {30, 35, 119, 123, 903} colaboradora {21, 23, 902}.
+
+Mucho {7, 109} gusto {21, 22, 92, 165, 167, 902}.
+
+Encantada {31, 92, 140, 165, 167, 903, 918}
+
+Pilar {20, 117, 902} es {40, 49, 141, 904} muy {72, 905, 917} trabajadora {31, 33, 903} y {75, 161, 907} eficaz {31, 33, 903}
+
+*Se conserva «si» tal como aparece en el original y se etiqueta como posesivo (6), interpretándolo como una errata por «su».*

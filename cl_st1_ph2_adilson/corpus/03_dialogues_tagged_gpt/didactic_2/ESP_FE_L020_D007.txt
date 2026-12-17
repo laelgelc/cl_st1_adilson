@@ -1,0 +1,10 @@
+Las etiquetas de construcciones se colocan en la palabra que las introduce o en su núcleo. Los nombres de los interlocutores se conservan como rótulos.
+
+Turista: Me {901, 12, 206} gustó {904, 38, 51, 127, 141} mucho {905, 67} el {900, 1} postre {902, 21, 114, 117} que {901, 909, 17, 84, 174} me {901, 12, 206} recomendó {904, 919, 38, 51, 129, 141, 166}.  
+Camarero: ¡Qué {905, 917, 72} bueno {903, 31, 33, 92, 165, 167, 211}, señor {902, 911, 21, 23, 100}! ¿Quiere {904, 919, 38, 49, 127, 130, 141, 166, 172} un {900, 2} café {902, 21, 114}?  
+Turista: Sí {905, 68}, me {901, 12, 206} gustaría {904, 38, 55, 92, 127, 141, 167}... y {907, 75, 162}, por {906, 73, 156} favor {905, 155}, tráigame {904, 901, 919, 38, 56.1, 124, 166, 207, 12} la {900, 1} cuenta {902, 21, 114}.  
+(Algunos {7, 109} minutos {902, 21} después {905, 64}.)  
+Camarero: Aquí {905, 65} está {904, 919, 38, 49, 141, 170} su {6} café {902, 21, 114, 117} y {907, 75, 161} la {900, 1} cuenta {902, 21, 114, 117}, señor {902, 911, 21, 23, 100}.  
+Turista: ¿Ustedes {901, 10, 110, 112} aceptan {904, 38, 49, 124, 141, 172} todas {7, 109} las {900, 1} tarjetas {902, 21, 114} de {906, 73, 156} crédito {902, 21, 22}?  
+Camarero: Sí {905, 68}, todas {901, 16, 92, 109, 165, 167}, señor {902, 911, 21, 23, 100}.  
+Turista: ¡Aquí {905, 65} está {904, 919, 38, 49, 141, 166}!

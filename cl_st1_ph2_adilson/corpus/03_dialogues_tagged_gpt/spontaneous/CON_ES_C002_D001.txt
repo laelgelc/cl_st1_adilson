@@ -1,0 +1,5 @@
+A: sí {905, 68} , eso {901, 15, 19} es {904, 40, 49, 141} para {906, 73, 156} eso {901, 15, 19} , de {906, 73, 156} seguro {905, 917, 146, 155} .
+A: no {905, 69, 148} importa {904, 919, 38, 49, 141, 166} .
+B: no {905, 69, 148} importa {904, 919, 38, 49, 141, 166} .
+
+Las etiquetas adverbiales en «seguro» corresponden a la locución completa «de seguro».

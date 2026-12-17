@@ -1,0 +1,9 @@
+Bueno {93, 910}, ¿qué tal {155, 165, 171, 905} la {1, 900} fiesta {21, 902}?
+  
+Muy {72, 103, 905, 911, 917}, muy {72, 103, 905, 911, 917} bien {66, 92, 165, 167, 905}. Nos {13, 206, 208, 901} lo {11, 206, 208, 901} hemos {39, 50, 141, 166, 904, 919} pasado {38, 140, 904, 918} genial {66, 214, 905, 912}....
+  
+¿Había {46, 52, 90, 141, 172, 904} mucha {7, 109} gente {21, 23, 24, 902}?
+  
+No {69, 148, 905} sé {42, 49, 92, 127, 141, 166, 167, 904, 919}, unas {2, 900} cuarenta {8.1} personas {21, 23, 902} más o menos {92, 147, 155, 165, 167, 905, 917}. Hemos {39, 50, 141, 166, 904, 919} bailado {38, 124, 140, 904, 918} un {2, 900} montón {21, 25, 67, 155, 902, 905}, la {1, 900} gente {21, 23, 24, 117, 902} estaba {40, 52, 141, 904} muy {72, 905, 917} animada {31, 903}. ¡Qué {9} pena {21, 22, 165, 902} que {85, 159, 187, 190, 907, 913, 915} no {69, 148, 905} hayas {39, 50, 57, 166, 904, 919} venido {38, 44, 140, 904, 918}!
+
+Las etiquetas de las locuciones se colocan al final de la expresión. En los tiempos compuestos, `{50}` se anota en el auxiliar y `{140}` en el participio; en *hayas venido*, `{57}` indica el subjuntivo del auxiliar.

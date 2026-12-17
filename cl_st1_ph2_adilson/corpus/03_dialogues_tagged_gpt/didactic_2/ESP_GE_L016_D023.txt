@@ -1,0 +1,10 @@
+Las etiquetas de las locuciones y de las construcciones que abarcan varias palabras se colocan en su última palabra o en el elemento que las introduce. Los nombres de los interlocutores antes de los dos puntos se mantienen sin etiquetar.
+
+Consultorio: Consultorio {21, 115, 116, 902} del {4, 906} doctor {21, 23, 902} Herrera {20, 902}, buenos {30, 33, 119, 903} días {21, 165, 902}.  
+Sra. Ferrero: Buenos {30, 33, 119, 903} días {21, 165, 902}, ¿sería {40, 55, 141, 166, 172, 904, 919} tan {72, 154, 905, 917} amable {31, 33, 903} de {73, 156, 906} pasarme {12, 38, 87, 124, 138, 198, 207, 901, 904, 914, 918} al {4, 906} doctor {21, 23, 902}?  
+Consultorio: ¿De {73, 156, 906} parte {21, 902} de {73, 74, 156, 906} quién {18, 92, 165, 167, 171, 901}?  
+Sra. Ferrero: Soy {40, 49, 141, 166, 904, 919} la {1, 900} Sra. {21, 23, 902} Ferrero {20, 902}, el {1, 900} doctor {21, 23, 117, 902} es {40, 49, 141, 904} nuestro {6} médico {21, 23, 902} familiar {32, 120, 123, 903} hace {38, 49, 90, 141, 904} 10 {8.1} años {21, 902}.  
+Consultorio: Ahora {64, 905} no {69, 148, 905} puede {48, 49, 132, 141, 166, 904, 916, 919} ponerse {13, 38, 87, 91, 138, 196, 207, 901, 904, 914, 918}, está {40, 49, 141, 166, 904, 919} en {73, 156, 906} una {2, 900} cirugía {21, 28, 902}.  
+Sra. Ferrero: ¿Le {12, 206, 901} pediría {38, 41, 55, 129, 141, 166, 172, 904, 919} al {4, 906} doctor {21, 23, 902} que {85, 159, 178, 190, 907, 913} me {11, 206, 901} llamase {38, 41, 58, 166, 904, 919} más {154, 905} tarde {64, 905}, por {73, 156, 906} favor {155, 905}?  
+Consultora: Por {73, 156, 906} supuesto {68, 96, 146, 155, 905, 910, 917} señora {21, 23, 100, 902, 911}, se {12, 206, 901} lo {11, 19, 206, 208, 901} diré {38, 41, 54, 128, 141, 166, 904, 919}.  
+Sra. Ferrero: Muchas {7, 109} gracias {21, 22, 165, 902}.

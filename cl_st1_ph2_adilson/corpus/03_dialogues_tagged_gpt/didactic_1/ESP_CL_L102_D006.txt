@@ -1,0 +1,15 @@
+Las etiquetas de estructuras con varias palabras se colocan una sola vez, en su nexo o núcleo. Los nombres que identifican los turnos se conservan sin etiquetar.
+
+Paula: María {902, 20, 911, 100}, ¿qué {901, 18, 171} piensas {904, 38, 42, 127, 49, 141, 166, 919} sobre {906, 73, 156} la {900, 1} restricción {902, 21, 22, 27, 29} de {906, 73, 156} horario {902, 21} para {906, 73, 156} las {900, 1} propagandas {902, 21} de {906, 73, 156} cigarrillos {902, 21, 114} en {906, 73, 156} la {900, 1} tele {902, 21, 114}?
+
+María: Bueno {910, 93, 223}, creo {904, 38, 42, 127, 49, 141, 166, 919} que {907, 159, 85, 178, 179, 189, 913, 915} es {904, 40, 49, 141, 166, 919} importante {903, 31, 33} porque {907, 78} los {900, 1} niños {902, 21, 23, 117} no {905, 69, 148} tienen {904, 48, 133, 916, 49, 141} que ver {904, 38, 43, 87, 138, 196, 914, 918} ese {5} tipo {902, 21} de {906, 73, 156} propaganda {902, 21}.
+
+Paula: ¿Y {907, 75, 172} no {905, 69, 148} te {901, 12, 206} parece {904, 40, 131, 136, 916, 49, 141} que {907, 159, 85, 181, 189, 913, 915} las {900, 1} fotos {902, 21, 114, 117} y {907, 75, 161} los {900, 1} mensajes {902, 21, 117} en {906, 73, 156} los {900, 1} paquetes {902, 21, 114} de {906, 73, 156} cigarrillos {902, 21, 114} también {905, 68} son {904, 40, 49, 141} importantes {903, 31, 33}?
+
+María: Sí {905, 68, 92, 165, 167}, puede {904, 48, 132, 916, 49, 141, 166, 919} ser {904, 40, 87, 138, 196, 914, 918}, pero {907, 77, 162} la {900, 1} gente {902, 21, 23, 24, 117} no {905, 69, 148} mira {904, 38, 43, 49, 141} las {900, 1} fotos {902, 21, 114} ni {907, 75, 149, 162} lee {904, 38, 49, 141, 166, 919} los {900, 1} mensajes {902, 21}. No {905, 69, 148} creo {904, 38, 42, 127, 49, 141, 166, 919} que {907, 159, 85, 179, 190, 913, 915} funcione {904, 38, 57, 166, 919} realmente {905, 72, 146, 153, 917}.
+
+Paula: No {905, 69, 148} estoy {904, 40, 49, 141, 166, 919} de {906, 73, 156} acuerdo {903, 31} contigo {901, 10}. A {906, 73, 156, 168, 919} mí {901, 10} me {901, 12, 206} parece {904, 40, 131, 136, 916, 49, 141} que {907, 159, 85, 181, 189, 913, 915} las {900, 1} fotos {902, 21, 114, 117} impresionan {904, 38, 45, 49, 141} y {907, 75, 162} que {907, 159, 85, 181, 189, 913, 915} eso {901, 15, 19} nos {901, 11, 206} lleva {904, 38, 45, 49, 141} a {906, 73, 156} pensar {904, 38, 42, 127, 87, 138, 195, 203, 914, 918} sobre {906, 73, 156} el {900, 1} vicio {902, 21, 22} del {906, 4} cigarrillo {902, 21, 114}.
+
+María: Puede {904, 48, 132, 916, 49, 141, 166, 919} ser {904, 40, 87, 138, 196, 914, 918}, de {906, 73, 156} que {907, 159, 165} las {900, 1} fotos {902, 21, 114} ni {907, 75, 149, 161} los {900, 1} mensajes {902, 21}. A {906, 73, 156, 168, 170, 919} los {900, 1} que {901, 17, 84, 173, 909} fuman {904, 38, 124, 49, 141} no {905, 69, 148} les {901, 12, 206} afectan {904, 38, 45, 49, 141} mucho {905, 67} las {900, 1} fotos {902, 21, 114, 117} ni {907, 75, 149, 161} los {900, 1} mensajes {902, 21, 117}.
+
+En el último turno, «de que las fotos ni los mensajes» se etiqueta como fragmento sin verbo expreso, sin atribuirle una regencia no estándar que el fragmento por sí solo no permite confirmar.

@@ -1,0 +1,7 @@
+﻿Buenos {30, 33, 119, 903} días {21, 902}, señor {21, 23, 100, 114, 902, 911}. ¿En {73, 156, 906} qué {18, 171, 901} puedo {48, 49, 132, 141, 166, 904, 916, 919} servirlo {11, 38, 87, 138, 196, 207, 901, 904, 914, 918}?
+Perdón {99, 911}, ¿dónde {65, 171, 905} está {40, 49, 141, 904} la {1, 900} catedral {21, 114, 115, 117, 902}?
+Al {4, 92, 165, 167, 906} final {21, 902} de {73, 156, 906} esta {5} calle {21, 114, 115, 902}, señor {21, 23, 100, 114, 902, 911}.
+Gracias {99, 911}, chico {21, 23, 100, 114, 902, 911} Adiós {98, 99, 910, 911}.
+¡Qué {907} le {12, 206, 901} vaya {38, 57, 904} bien {66, 905}, señor {21, 23, 100, 114, 902, 911}!
+
+En la última línea se conserva la grafía original «Qué», que funciona como conjunción optativa («que»), no como interrogativo ni exclamativo.

@@ -1,0 +1,9 @@
+Clara {902, 20, 911, 100}... Enhorabuena {911, 99} por {906, 73, 156} tu {6} graduación {902, 21, 27, 29}.
+
+Hola {911, 99}, Maite {902, 20, 911, 100}, muchas {7, 109} gracias {902, 21, 22}. Mira {910, 97, 223, 211}, Pablo {902, 20, 911, 100}, esta {901, 15} es {904, 40, 49, 141} Maite {902, 20}, la {900, 1} profesora {902, 21, 23, 114} de {906, 73, 156} la {900, 1} que {901, 17, 108, 909, 84, 175} siempre {905, 64} te {901, 12, 206} hablo {904, 38, 41, 49, 141, 166, 919}. Pablo {902, 20, 117} es {904, 40, 49, 141} mi {6} novio {902, 21, 23, 114}.
+
+Hola {911, 99}, Pablo {902, 20, 911, 100}, ¿qué {901, 18, 171, 92, 165} tal {905, 66}?
+
+Hola {911, 99}, encantando {904, 38, 918, 139}. Es {904, 40, 49, 141} verdad {902, 21, 22} que {907, 159, 85, 189, 913, 915} Clara {902, 20, 117} habla {904, 38, 41, 49, 141} mucho {905, 67} de {906, 73, 156} ti {901, 10} (…)
+
+*Nota: Se conserva «encantando» y se etiqueta como gerundio según su forma, aunque en este saludo probablemente se quiso decir «encantado».*
