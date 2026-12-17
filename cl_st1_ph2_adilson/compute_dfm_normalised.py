@@ -25,6 +25,8 @@ plain text: comments are not removed and numeric groups inside them are counted.
 
 By default, counts are normalised per 1,000 annotated tokens. Use --raw-count
 to output raw counts.
+
+A warning manifest is written beside the matrix as <output>.warnings.tsv.
 """
 
 from __future__ import annotations
@@ -346,6 +348,7 @@ def main() -> int:
         fieldnames = ["filename", "subcorpus", "wcount", *variable_names]
 
         rows: list[dict[str, str]] = []
+        warning_rows: list[dict[str, str]] = []
         all_unknown_counts: Counter[str] = Counter()
         files_with_zero_tokens: list[Path] = []
 
@@ -362,6 +365,18 @@ def main() -> int:
 
             if annotated_token_count == 0:
                 files_with_zero_tokens.append(file_path)
+                warning_rows.append({
+                    "warning": "zero_annotation_groups", "filepath": str(file_path),
+                    "tag": "", "count": "",
+                })
+
+            for tag, count in sorted(
+                unknown_counts.items(), key=lambda item: tag_sort_key(item[0])
+            ):
+                warning_rows.append({
+                    "warning": "unknown_tag", "filepath": str(file_path),
+                    "tag": tag, "count": str(count),
+                })
 
             all_unknown_counts.update(unknown_counts)
 
@@ -378,9 +393,12 @@ def main() -> int:
             )
 
         write_tsv(output_path, fieldnames, rows)
+        manifest_path = output_path.with_name(output_path.name + ".warnings.tsv")
+        write_tsv(manifest_path, ["warning", "filepath", "tag", "count"], warning_rows)
 
         mode = "raw counts" if raw_count else "normalised counts per 1,000 annotated tokens"
         print(f"Wrote DFM: {output_path}")
+        print(f"Wrote warning manifest: {manifest_path}")
         print(f"Mode: {mode}")
         print(f"Input files processed: {len(input_files)}")
         print(f"Variables from tagset: {len(tags)}")
