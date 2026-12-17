@@ -1,0 +1,23 @@
+[2026-12-16 21:22:17] INFO  Starting tag_dialogues.py run_id=20261217T002216Z_1808cafc
+[2026-12-16 21:22:17] INFO  Input dir: corpus/01_dialogues
+[2026-12-16 21:22:17] INFO  Output dir: corpus/03_dialogues_tagged_gpt_teste
+[2026-12-16 21:22:17] INFO  Prompt: gelc_llm_taggers/llm_tagging_prompt_es.md
+[2026-12-16 21:22:17] INFO  Tagset: gelc_llm_taggers/tagset_es.md
+[2026-12-16 21:22:17] INFO  Model: gpt-6.2-sol
+[2026-12-16 21:22:17] INFO  Discovered 5859 supported input files recursively; planned 5.
+[2026-12-16 21:22:18] INFO  Processing file: didactic_1/ESP_CL_L001_D001.txt
+[2026-12-16 21:22:41] INFO  HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+[2026-12-16 21:22:41] INFO  SUCCESS didactic_1/ESP_CL_L001_D001.txt -> didactic_1/ESP_CL_L001_D001.txt
+[2026-12-16 21:22:41] INFO  Processing file: didactic_1/ESP_CL_L001_D002.txt
+[2026-12-16 21:23:05] INFO  HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+[2026-12-16 21:23:05] INFO  SUCCESS didactic_1/ESP_CL_L001_D002.txt -> didactic_1/ESP_CL_L001_D002.txt
+[2026-12-16 21:23:05] INFO  Processing file: didactic_1/ESP_CL_L001_D005.txt
+[2026-12-16 21:23:48] INFO  HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+[2026-12-16 21:23:48] INFO  SUCCESS didactic_1/ESP_CL_L001_D005.txt -> didactic_1/ESP_CL_L001_D005.txt
+[2026-12-16 21:23:48] INFO  Processing file: didactic_1/ESP_CL_L001_D006.txt
+[2026-12-16 21:24:03] INFO  HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+[2026-12-16 21:24:03] INFO  SUCCESS didactic_1/ESP_CL_L001_D006.txt -> didactic_1/ESP_CL_L001_D006.txt
+[2026-12-16 21:24:03] INFO  Processing file: didactic_1/ESP_CL_L001_D008.txt
+[2026-12-16 21:24:35] INFO  HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+[2026-12-16 21:24:35] INFO  SUCCESS didactic_1/ESP_CL_L001_D008.txt -> didactic_1/ESP_CL_L001_D008.txt
+[2026-12-16 21:24:35] INFO  Finished run_id=20261217T002216Z_1808cafc succeeded=5 failed=0 skipped_existing=0
