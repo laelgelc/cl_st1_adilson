@@ -1,6 +1,6 @@
 [2026-12-16 21:22:17] INFO  Starting tag_dialogues.py run_id=20261217T002216Z_1808cafc
 [2026-12-16 21:22:17] INFO  Input dir: corpus/01_dialogues
-[2026-12-16 21:22:17] INFO  Output dir: corpus/03_dialogues_tagged_gpt_teste
+[2026-12-16 21:22:17] INFO  Output dir: corpus/03_dialogues_tagged_gpt_test
 [2026-12-16 21:22:17] INFO  Prompt: gelc_llm_taggers/llm_tagging_prompt_es.md
 [2026-12-16 21:22:17] INFO  Tagset: gelc_llm_taggers/tagset_es.md
 [2026-12-16 21:22:17] INFO  Model: gpt-6.2-sol

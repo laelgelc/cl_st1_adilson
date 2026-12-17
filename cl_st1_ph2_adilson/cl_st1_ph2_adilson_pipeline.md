@@ -29,7 +29,7 @@ This is a live, billable API run over the first five naturally sorted files, not
 ```shell
 python tag_dialogues.py \
   --input-dir corpus/01_dialogues \
-  --output-dir corpus/03_dialogues_tagged_gpt_teste \
+  --output-dir corpus/03_dialogues_tagged_gpt_test \
   --model gpt-6.2-sol \
   --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
   --tagset gelc_llm_taggers/tagset_es.md \
