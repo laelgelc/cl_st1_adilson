@@ -27,7 +27,7 @@ python tag_dialogues.py \
   --input-dir corpus/01_dialogues \
   --output-dir corpus/03_dialogues_tagged_gpt_teste \
   --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt.md \
+  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
   --tagset gelc_llm_taggers/tagset_es.md \
   --test-mode
 ```
@@ -39,7 +39,7 @@ python tag_dialogues.py \
   --input-dir corpus/01_dialogues \
   --output-dir corpus/03_dialogues_tagged_gemini_teste \
   --model gemini-4-neon \
-  --prompt gelc_llm_taggers/llm_tagging_prompt.md \
+  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
   --tagset gelc_llm_taggers/tagset_es.md \
   --test-mode \
   --test-limit 10
@@ -54,7 +54,7 @@ python tag_dialogues.py \
   --input-dir corpus/01_dialogues \
   --output-dir corpus/03_dialogues_tagged_gpt \
   --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt.md \
+  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
   --tagset gelc_llm_taggers/tagset_es.md
 ```
 
@@ -81,7 +81,7 @@ bash run_python_ec2.sh -- \
   --input-dir corpus/01_dialogues \
   --output-dir corpus/03_dialogues_tagged_gpt \
   --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt.md \
+  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
   --tagset gelc_llm_taggers/tagset_es.md \
   --workers 10 > tagging_ec2.log 2>&1
 ```
@@ -94,7 +94,7 @@ bash run_python_ec2.sh -- \
   --input-dir corpus/01_dialogues \
   --output-dir corpus/03_dialogues_tagged_gpt \
   --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt.md \
+  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
   --tagset gelc_llm_taggers/tagset_es.md \
   --workers 10 > tagging_ec2.log 2>&1
 ```
