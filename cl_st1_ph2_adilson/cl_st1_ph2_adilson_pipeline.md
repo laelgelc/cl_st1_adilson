@@ -1,13 +1,17 @@
 # Corpus Linguistics - Study 1 - Phase 2 - Adilson
 
-Run commands from the repository root; all input and output paths are relative to it.
+Run the commands from the project phase directory, e.g.:
+
+```text
+cl_st1_ph2_adilson/
+```
 
 ## 1. Subcorpus selection
 
-Selection belongs to Phase 2. From the repository root:
+Selection belongs to Phase 2.
 
 ```shell
-python cl_st1_ph2_adilson/select_dialogues.py
+python select_dialogues.py
 ```
 
 The selector samples sorted source paths from `cl_st1_ph1_adilson/corpus/00_sources/` with seed `20261216`, copying 1,953 texts each to `didactic_1`, `didactic_2` and `spontaneous` in `cl_st1_ph2_adilson/corpus/01_dialogues/`; the didactic selections do not overlap. One didactic and seven spontaneous texts were unselected, and sources remain unchanged. `cl_st1_ph2_adilson/corpus/01_dialogues/manifest.json` records each source, SHA-256 checksum and repository-relative destination or null if unselected. The selector refuses to overwrite an existing output directory. Selection was not stratified by related source groups or other metadata; provenance and permissions remain considerations for subsequent use.
@@ -72,21 +76,6 @@ tmuxinator start -p .tmuxinator.yml
 ```
 
 Before starting, review `env/.tmuxinator.yml`: it switches to `main` and pulls, activates `my_env`, and creates and pushes the fixed branch `feature/ec2_job_1`. Set the environment and a unique branch name for the run, ensure the working tree is safe to switch, and verify the pull and branch creation succeeded. The configuration's `root: ../` is intended to place the session in the phase directory; verify with `pwd` and `git branch --show-current` in the workspace pane. Configure `sns_topic_arn` in `run_python_ec2.conf`, ensure the provider API key is available in the pane, and check that the corpus and dependencies are present on EC2.
-
-Run **one** of the following commands in the workspace pane. Both use the adjacent launcher configuration file. With the tagging wrapper:
-
-```shell
-bash run_python_ec2.sh -- \
-  python -u run_checked_annotation.py --manifest-dir corpus/03_dialogues_tagged_gpt --require-full -- \
-  --input-dir corpus/01_dialogues \
-  --output-dir corpus/03_dialogues_tagged_gpt \
-  --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
-  --tagset gelc_llm_taggers/tagset_es.md \
-  --workers 10 > tagging_ec2.log 2>&1
-```
-
-Alternatively, run tagging directly without the wrapper:
 
 ```shell
 bash run_python_ec2.sh -- \
