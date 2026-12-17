@@ -143,6 +143,48 @@ class ComputeDfmNormalisedTests(unittest.TestCase):
         self.assertIn("No input files found", result.stderr)
         self.assertFalse(output_path.exists())
 
+    def test_warning_manifest_records_per_file_counts_and_zero_groups(self):
+        input_dir = self.root / "input"
+        nested_dir = input_dir / "nested"
+        nested_dir.mkdir(parents=True)
+        (input_dir / "same.txt").write_text("{1, 999, 999} {9.1}", encoding="utf-8")
+        (nested_dir / "same.txt").write_text("{999}", encoding="utf-8")
+        (nested_dir / "empty.txt").write_text("{FO: text}", encoding="utf-8")
+        output_path = self.root / "out" / "counts.tsv"
+
+        result = self.run_script(input_dir, output_path, "--recursive")
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("999: 3", result.stderr)
+        self.assertIn(str(nested_dir / "empty.txt"), result.stderr)
+        fieldnames, rows = self.read_rows(self.root / "out" / "counts.tsv.warnings.tsv")
+        self.assertEqual(fieldnames, ["warning", "filepath", "tag", "count"])
+        self.assertEqual(
+            {(row["warning"], row["filepath"], row["tag"], row["count"]) for row in rows},
+            {
+                ("unknown_tag", str(input_dir / "same.txt"), "999", "2"),
+                ("unknown_tag", str(input_dir / "same.txt"), "9.1", "1"),
+                ("unknown_tag", str(nested_dir / "same.txt"), "999", "1"),
+                ("zero_annotation_groups", str(nested_dir / "empty.txt"), "", ""),
+            },
+        )
+
+    def test_warning_manifest_is_replaced_on_clean_rerun(self):
+        input_dir = self.root / "input"
+        input_dir.mkdir()
+        source = input_dir / "dialogue.txt"
+        source.write_text("{999}", encoding="utf-8")
+        output_path = self.root / "counts.tsv"
+        manifest = self.root / "counts.tsv.warnings.tsv"
+
+        self.assertEqual(self.run_script(input_dir, output_path).returncode, 0)
+        source.write_text("{1}", encoding="utf-8")
+        result = self.run_script(input_dir, output_path)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        self.assertEqual(self.read_rows(manifest)[1], [])
+
 
 if __name__ == "__main__":
     unittest.main()
