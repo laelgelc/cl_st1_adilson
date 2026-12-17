@@ -104,13 +104,17 @@ python compute_dfm_normalised.py \
   --output-dir sas/didactic_1_counts.tsv \
   --tagset gelc_llm_taggers/tagset_es.md \
   --extensions .txt
+```
 
+```shell
 python compute_dfm_normalised.py \
   --input-dir corpus/03_dialogues_tagged_gpt/didactic_2 \
   --output-dir sas/didactic_2_counts.tsv \
   --tagset gelc_llm_taggers/tagset_es.md \
   --extensions .txt
+```
 
+```shell
 python compute_dfm_normalised.py \
   --input-dir corpus/03_dialogues_tagged_gpt/spontaneous \
   --output-dir sas/spontaneous.tsv \
