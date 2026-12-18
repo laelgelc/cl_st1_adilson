@@ -98,18 +98,20 @@ A pipeline should:
 - document prerequisites, inputs and outputs, and any live, billable, overwriting, destructive or otherwise consequential side effects.
 - provide commands for applicable dry-run, test, individual, full and production runs. Describe EC2 production operation only when the project supports it.
 
-Before running a programme, consult the relevant project and phase documentation, especially its pipeline, for the current command, working directory, prerequisites and safeguards. Treat those documents and the programme's actual behaviour as authoritative; do not infer safety from a command name or from examples in another project.
+Before running a programme, consult the relevant project and phase documentation, especially its pipeline, for the current command, working directory, prerequisites and safeguards. Check these against the programme's actual behaviour; do not infer safety from a command name or from examples in another project.
 
-## Safe local agent runs
+If the pipeline is missing, incomplete, a draft or a template, consult available documentation and inspect the programme, dependencies and relevant tests to establish the command, working directory, prerequisites and side effects. Treat draft or template commands as unverified. If these details or the necessary permissions cannot be established, ask the researcher before the affected run; continue other safe, relevant work where possible. The authorisation requirements below still apply.
+
+## Safe Local Agent Runs
 
 - Local execution is not necessarily offline. A programme may send corpus text or other data to an external service, and an agent may process project context through its configured model provider. Do not send corpus data, prompts, credentials or other sensitive material to an agent or external service without the researcher's explicit authorisation and confirmation that the relevant permissions allow it.
 - Obtain explicit authorisation before making external or billable API calls, uploading or sharing data, starting a production or full-corpus run, overwriting research data or outputs, or performing destructive actions. This applies to test and dry-run modes too if they have side effects; first verify what the selected mode actually does.
 - Do not display, copy into prompts or command history, log, commit or otherwise expose credentials. Prefer the approved secret manager or securely supplied process environment. If a programme supports a phase `env/.env` file, it may be used if access-controlled and excluded from version control; never print its contents. Do not assume a local `.env` file exists or is safe to share.
-- Establish the repository and phase working directories from the project documentation before executing commands. Inspect relevant dependency files and use the project's documented environment and setup instructions; do not install or upgrade dependencies unnecessarily.
+- Establish the repository and phase working directories from available project documentation and programme behaviour before executing commands. Inspect relevant dependency files and use available environment and setup instructions; do not install or upgrade dependencies unnecessarily.
 - Prefer narrow, non-destructive checks and targeted tests. Use only tests and commands that are relevant to the requested work, and do not run a pipeline merely to validate an unrelated code or documentation change. Check whether outputs already exist and whether a command modifies source data before running it.
 - Report the checks actually run, their results, and any unverified assumptions, remaining risks or required researcher decisions. Do not claim that a pipeline, model, data permission or research result is validated unless it has been checked.
 
-For jobs explicitly run on EC2, inspect the phase-specific launcher and configuration before use: a launcher may stop the instance on completion or failure. Follow the phase pipeline's safeguards and verify the resulting instance state. Do not assume a local workstation is EC2 or run an EC2 launcher for an ordinary local task.
+For jobs explicitly run on EC2, inspect the phase-specific launcher and configuration before use: a launcher may stop the instance on completion or failure. Follow applicable documented safeguards and verify the resulting instance state; if the pipeline is missing or incomplete, use the fallback above and ask the researcher when safeguards cannot be established. Do not assume a local workstation is EC2 or run an EC2 launcher for an ordinary local task.
 
 ### README.md
 
@@ -143,4 +145,4 @@ Especially batch programmes that query external systems via APIs such as Large L
 
 ## Pipeline Stages Progression
 
-As the stages in a certain phase progress, the research design, the corresponding data processing pipeline and README.md should be updated accordingly.
+At each stage, consult the research design and available project documentation to understand the wider objectives. Work with the researcher to design and develop programmes and the corresponding pipeline incrementally; a missing programme or pipeline does not prevent this work. Document assumptions and unverified commands, and update the research design, pipeline and README.md as the stage progresses. Before running any programme, follow the applicable documentation, behaviour checks and authorisation safeguards above.
