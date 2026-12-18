@@ -93,118 +93,23 @@ Each phase should be conducted through at least one data processing pipeline. A 
 
 A pipeline should:
 
-- be concise and functional, focusing on explaining what each programme does and specifying the applicable command syntaxes enclosed in shell cells.
-- express the commands as running from the phase directory root, where the pipeline and the programmes are supposed to be located.
+- be concise and functional, explaining each programme and providing applicable command syntaxes in shell cells.
+- state the working directory for each command; do not assume every phase uses the same directory convention.
+- document prerequisites, inputs and outputs, and any live, billable, overwriting, destructive or otherwise consequential side effects.
+- provide commands for applicable dry-run, test, individual, full and production runs. Describe EC2 production operation only when the project supports it.
 
-The example shown below should be considered a model.
+Before running a programme, consult the relevant project and phase documentation, especially its pipeline, for the current command, working directory, prerequisites and safeguards. Treat those documents and the programme's actual behaviour as authoritative; do not infer safety from a command name or from examples in another project.
 
----
+## Safe local agent runs
 
-# Corpus Linguistics - Study 1 - Phase 2 - Adilson
+- Local execution is not necessarily offline. A programme may send corpus text or other data to an external service, and an agent may process project context through its configured model provider. Do not send corpus data, prompts, credentials or other sensitive material to an agent or external service without the researcher's explicit authorisation and confirmation that the relevant permissions allow it.
+- Obtain explicit authorisation before making external or billable API calls, uploading or sharing data, starting a production or full-corpus run, overwriting research data or outputs, or performing destructive actions. This applies to test and dry-run modes too if they have side effects; first verify what the selected mode actually does.
+- Do not display, copy into prompts or command history, log, commit or otherwise expose credentials. Prefer the approved secret manager or securely supplied process environment. If a programme supports a phase `env/.env` file, it may be used if access-controlled and excluded from version control; never print its contents. Do not assume a local `.env` file exists or is safe to share.
+- Establish the repository and phase working directories from the project documentation before executing commands. Inspect relevant dependency files and use the project's documented environment and setup instructions; do not install or upgrade dependencies unnecessarily.
+- Prefer narrow, non-destructive checks and targeted tests. Use only tests and commands that are relevant to the requested work, and do not run a pipeline merely to validate an unrelated code or documentation change. Check whether outputs already exist and whether a command modifies source data before running it.
+- Report the checks actually run, their results, and any unverified assumptions, remaining risks or required researcher decisions. Do not claim that a pipeline, model, data permission or research result is validated unless it has been checked.
 
-Run the commands from the project phase directory, e.g.:
-
-```text
-cl_st1_ph2_adilson/
-```
-
-## 1. Subcorpus selection
-
-```shell
-python select_dialogues.py
-```
-
-## 2. Tag the target corpus with the GELC LLM Tagger
-
-### Test run
-
-```shell
-python tag_dialogues.py \
-  --input-dir corpus/01_dialogues \
-  --output-dir corpus/03_dialogues_tagged_gpt_test \
-  --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
-  --tagset gelc_llm_taggers/tagset_es.md \
-  --test-mode
-```
-
-Optional Gemini test, with separate results:
-
-```shell
-python tag_dialogues.py \
-  --input-dir corpus/01_dialogues \
-  --output-dir corpus/03_dialogues_tagged_gemini_teste \
-  --model gemini-4-neon \
-  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
-  --tagset gelc_llm_taggers/tagset_es.md \
-  --test-mode \
-  --test-limit 10
-```
-
-### Full run
-
-After the pilot is accepted, run locally with a fresh production directory:
-
-```shell
-python tag_dialogues.py \
-  --input-dir corpus/01_dialogues \
-  --output-dir corpus/03_dialogues_tagged_gpt \
-  --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
-  --tagset gelc_llm_taggers/tagset_es.md
-```
-
-### Production mode on an EC2 instance
-
-Start a `tmux` session
-
-```shell
-cd env
-tmuxinator start .
-```
-
-```shell
-bash run_python_ec2.sh -- \
-  python -u tag_dialogues.py \
-  --input-dir corpus/01_dialogues \
-  --output-dir corpus/03_dialogues_tagged_gpt \
-  --model gpt-6.2-sol \
-  --prompt gelc_llm_taggers/llm_tagging_prompt_es.md \
-  --tagset gelc_llm_taggers/tagset_es.md \
-  --workers 10 > tagging_ec2.log 2>&1
-```
-
-## 3. Compute the Normed Document Feature Matrix
-
-From the phase directory, compute one matrix for each tagged subcorpus:
-
-```shell
-python compute_dfm_normalised.py \
-  --input-dir corpus/03_dialogues_tagged_gpt/didactic_1 \
-  --output-dir sas/didactic_1_counts.tsv \
-  --tagset gelc_llm_taggers/tagset_es.md \
-  --extensions .txt
-```
-
-```shell
-python compute_dfm_normalised.py \
-  --input-dir corpus/03_dialogues_tagged_gpt/didactic_2 \
-  --output-dir sas/didactic_2_counts.tsv \
-  --tagset gelc_llm_taggers/tagset_es.md \
-  --extensions .txt
-```
-
-```shell
-python compute_dfm_normalised.py \
-  --input-dir corpus/03_dialogues_tagged_gpt/spontaneous \
-  --output-dir sas/spontaneous.tsv \
-  --tagset gelc_llm_taggers/tagset_es.md \
-  --extensions .txt
-```
-
----
-
-Note: `run_python_ec2.sh` (and its corresponding configuration file) is a Bash script designed to automatically stop the EC2 instance upon the batch programme completion or failure. It is usually run in a `tmux` session to protect the production run from terminal disconnection. If it is not present, the user should be notified.
+For jobs explicitly run on EC2, inspect the phase-specific launcher and configuration before use: a launcher may stop the instance on completion or failure. Follow the phase pipeline's safeguards and verify the resulting instance state. Do not assume a local workstation is EC2 or run an EC2 launcher for an ordinary local task.
 
 ### README.md
 
@@ -222,7 +127,7 @@ Manifests meant for data inspection should be provided in NDJSON, TSV, and XLSX 
 
 Especially batch programmes that query external systems via APIs such as Large Language Models (LLMs) and social media platforms should:
 
-- Load the required environment variables from the respective phase directory's `env/.env` file.
+- Obtain required environment variables from the respective phase directory's `env/.env` file or from a securely supplied process environment; do not expose credentials.
 - Support multiple models from varied LLM providers (OpenAI, Gemini, Claude, Grok, etc.) to be agreed during programme design.
 - Consider that some LLM models (as the latest from OpenAI) no longer accept the `temperature` parameter.
 - Support configurable automatic retries of invalid responses or other unsuccessful cases.
@@ -234,7 +139,7 @@ Especially batch programmes that query external systems via APIs such as Large L
 - Provide a log file.
 - Provide a current run manifest automatically backed up with a timestamped one.
 - Provide manifests for unsuccessful or invalid cases.
-- In the respective pipeline, command syntaxes should be provided for the applicable runs, including dry-run, test, individual run, full run, and production run on an EC2 instance (see the previous pipeline example).
+- In the respective pipeline, provide command syntaxes for applicable dry-run, test, individual, full and production runs, including EC2 production only when supported. State each command's working directory, prerequisites and consequential side effects.
 
 ## Pipeline Stages Progression
 
