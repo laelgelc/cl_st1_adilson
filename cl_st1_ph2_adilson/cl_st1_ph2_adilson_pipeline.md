@@ -130,13 +130,21 @@ The tagged corpus has three subcorpora with 1,953 files each. Successful countin
 
 ## 4. Run SAS
 
-**The inherited SAS program is not compatible with the three matrices above as currently written.** Its import and downstream code expect the previous single TSV without a `subcorpus` column. Do not upload one of these matrices and run the program unchanged; adapt `%import_dfm`, account for the added column, and decide how the separate subcorpora should be analysed first. Confirm permission to upload the data before using SAS OnDemand for Academics.
+### Stage 1: ingest and check the three Spanish matrices
 
-**The inherited ZIP block deletes top-level PNG, HTML, TSV and CSV files in the project directory after attempting to archive them**, including the input TSV; it does not delete the SAS script. The cleanup does not verify that archiving succeeded, so keep a separate copy of the input and download and inspect the ZIP and SAS log. Existing outputs from the previous project are not phase results.
+Use `sas/cl_st1_ph2_adilson.sas` in SAS OnDemand for Academics. It imports the TSVs created in section 3 and checks the complete ordered header (three metadata columns and 247 feature columns), row width, expected `subcorpus` value, missing numeric values and duplicate filenames within each subcorpus. It creates `WORK.didactic_1`, `WORK.didactic_2` and `WORK.spontaneous`; `WORK.base_corpus` combines `didactic_1` with `spontaneous`, while `WORK.all_subcorpora` retains all three groups. Identical filenames across different subcorpora are allowed.
 
-The inherited script's old input schema was `filename`, `wcount` and 253 feature columns, without `subcorpus`; those expectations and its prior 3,806-record validation do not apply to the new outputs. After adapting it, confirm that records and columns import as intended and align with the TSV headers. Check the log, factorability, retained variables, loadings, correlations, scores and plots before interpretation. The script retains the outlier bypass and hard-coded nine-factor selection; extraction is currently set to nine to match it, not because nine has been validated as optimal. Changing the factor count requires revising the selection logic. Review unknown tags, annotation quality and the scoring method before relying on results.
+The SAS script's `%let project_root` must be changed to the project directory in the SAS OnDemand home. By default, `input_dir` points to its `sas/` directory, where the three input matrices are expected. The datasets remain in the SAS `WORK` library for the current session only: this stage does not export data, run TMDA, or archive or delete files. The expected matrix schema reflects the Spanish tagset, including `v008_1`–`v008_4`, `v056_1`–`v056_2` and `v900`–`v919`; the Portuguese reference script is retained unchanged and is not the executable for this stage.
 
-Boxplots summarise factor-score distributions across the corpus; they are descriptive and not a substitute for group tests. SAS execution and the resulting model remain unverified.
+First generate a small synthetic fixture from the phase directory:
+
+```shell
+python tests/create_sas_ingestion_fixture.py --output-dir sas/sas_ingestion_fixture
+```
+
+The command refuses to overwrite an existing output directory. Transfer only the generated synthetic files and the SAS script to SAS OnDemand, set `input_dir` in the script to the fixture directory, submit the script, and confirm the SAS log reports two records per group and four in `base_corpus` and six in `all_subcorpora`. The fixture has six rows with synthetic values and deliberately repeats one filename across groups to exercise that rule.
+
+Before transferring any real matrix to SAS OnDemand, obtain the researcher's explicit authorisation and confirm that the relevant permissions allow the upload; the matrices contain document identifiers as well as derived data. When authorised, use the normal `sas/` input directory and check the SAS log for successful imports and the expected 1,953 rows per subcorpus, 3,906 in `base_corpus` and 5,859 in `all_subcorpora`. SAS execution has not yet been performed, so SAS OnDemand compatibility remains to be verified. This stage does not implement the factor analysis, additive analysis, ANOVA or visualisations in the subsequent planned stages.
 
 ## 5. Generate Markdown example extracts
 
