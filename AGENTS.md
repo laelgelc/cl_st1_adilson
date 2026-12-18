@@ -96,7 +96,7 @@ A pipeline should:
 - be concise and functional, focusing on explaining what each programme does and specifying the applicable command syntaxes enclosed in shell cells.
 - express the commands as running from the phase directory root, where the pipeline and the programmes are supposed to be located.
 
-The example shown below should be used as a model.
+The example shown below should be considered a model.
 
 ---
 
