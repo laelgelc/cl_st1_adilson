@@ -15,7 +15,7 @@ FIXTURE_SCRIPT = PHASE_DIR / "tests" / "create_sas_ingestion_fixture.py"
 MATRIX_PATHS = (
     PHASE_DIR / "sas" / "didactic_1_counts.tsv",
     PHASE_DIR / "sas" / "didactic_2_counts.tsv",
-    PHASE_DIR / "sas" / "spontaneous.tsv",
+    PHASE_DIR / "sas" / "spontaneous_counts.tsv",
 )
 TAG_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\.\s+", re.MULTILINE)
 

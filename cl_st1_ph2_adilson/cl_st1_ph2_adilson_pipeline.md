@@ -126,7 +126,7 @@ python compute_dfm_normalised.py \
 
 Each run also writes `<output TSV>.warnings.tsv` beside the matrix, replacing any previous manifest, even when there are no warnings. Its columns are `warning`, `filepath`, `tag`, and `count`: `unknown_tag` rows give the occurrence count for a tag in a file, while `zero_annotation_groups` rows identify files without numerical annotation groups and leave `tag` and `count` empty. Filepaths follow the supplied input directory path. Terminal warnings remain available.
 
-The tagged corpus has three subcorpora with 1,953 files each. Successful counting does not establish linguistic accuracy or text preservation. Check annotation quality, commentary and malformed groups, and validate compatibility with downstream analyses before relying on the matrices.
+The tagged corpus has three subcorpora with 1,953 files each. The warning manifests record eight `unknown_tag` rows (four in `didactic_1`, one in `didactic_2` and three in `spontaneous`) and one `zero_annotation_groups` row in `didactic_2`. The researcher considers these annotation errors attributable to the LLM annotator; this assessment has not independently validated or corrected them. The zero-annotation text produces an all-zero matrix row, whose treatment is deferred to the next analysis stage and has not yet been implemented. Successful counting does not establish linguistic accuracy or text preservation; validate compatibility with downstream analyses before relying on the matrices.
 
 ## 4. Run SAS
 
@@ -144,7 +144,7 @@ python tests/create_sas_ingestion_fixture.py --output-dir sas/sas_ingestion_fixt
 
 The command refuses to overwrite an existing output directory. Transfer only the generated synthetic files and the SAS script to SAS OnDemand, set `input_dir` in the script to the fixture directory, submit the script, and confirm the SAS log reports two records per group and four in `base_corpus` and six in `all_subcorpora`. The fixture has six rows with synthetic values and deliberately repeats one filename across groups to exercise that rule.
 
-Before transferring any real matrix to SAS OnDemand, obtain the researcher's explicit authorisation and confirm that the relevant permissions allow the upload; the matrices contain document identifiers as well as derived data. When authorised, place the matrices in the SAS OnDemand project directory and check the SAS log for successful imports and the expected 1,953 rows per subcorpus, 3,906 in `base_corpus` and 5,859 in `all_subcorpora`. A previous SAS OnDemand run reported these counts; this confirms ingestion, not the correctness of every imported value. This stage does not implement the factor analysis, additive analysis, ANOVA or visualisations in the subsequent planned stages.
+For any future transfer of real matrices to SAS OnDemand, obtain the researcher's explicit authorisation and confirm that the relevant permissions allow the upload; the matrices contain document identifiers as well as derived data. A previous SAS OnDemand run reported successful imports with 1,953 rows per subcorpus, 3,906 in `base_corpus` and 5,859 in `all_subcorpora`. These counts confirm ingestion, not the correctness of every imported value. This stage does not implement the factor analysis, additive analysis, ANOVA or visualisations in the subsequent planned stages.
 
 ## 5. Generate Markdown example extracts
 
