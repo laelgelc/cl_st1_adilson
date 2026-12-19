@@ -1,35 +1,33 @@
-/* =====================================================================
-   Phase 2, Section 4 — Spanish DFM ingestion and base-corpus TMDA
+/* ==========================================================================
+   Traditional Multi-Dimensional Analysis
+   ========================================================================== */
 
-   Imports the three Spanish TSV matrices, checks their schema and labels,
-   and prepares separate and combined WORK datasets. The TMDA estimates its
-   dimensions from didactic_1 and spontaneous only; didactic_2 is retained
-   unchanged for the later additive analysis. The analysis sections mirror
-   the Ednalvo reference after ingestion. Results remain in WORK unless
-   explicitly exported. Each run clears its own prior TMDA tables in WORK;
-   it does not archive or delete source or export files.
-   ===================================================================== */
+/* ==========================================================================
+   SECTION 1: ENVIRONMENT SETUP AND MACROS
+   ========================================================================== */
 
-/* =====================================================================
-   SECTION 1 — ENVIRONMENT SETUP AND ANALYSIS CONTROLS
-   ===================================================================== */
+%let project = cl_st1_ph2_adilson ;
+%let myfolder = &project ;
+%let sasusername = u63529080 ;
+%let whereisit = /home/&sasusername ;  /* Online */
 
-/* Set this to the project directory in your SAS OnDemand home. */
-%let project_root = /home/u63529080/cl_st1_ph2_adilson;
-%let input_dir = &project_root;
+libname gelc "&whereisit/&myfolder";
 
-/* TMDA controls. FULL runs extraction, both rotations, scoring and diagnostics;
-   DIAGNOSTICS stops after unrotated scree/communalities; OFF imports only. */
-%let tmda_mode = FULL;
-%let extractfactors = 9;
-%let max_unrotated_factors = 100;
-%let minloading = .3;
-%let communalcutoff = .15;
-%let multipl = 1;
-%let export_results = N;
-%let export_dir = &project_root;
+/* Files will NOT be saved to the folder above unless you put in 'gelc.' before every destination */
+/* Otherwise files are going to the work library and not saved to the current folder */
+/* This is needed to enable SGPLOT. Otherwise, SAS will throw up an error message */
 
+options fmtsearch=(work library);
 options validvarname=any;
+
+/* Extraction & cutoff parameters */
+/* NOTE: Section 6 currently contains loading-selection logic hard-coded
+   for exactly 9 factors. If &extractfactors changes, revise Section 6. */
+%let extractfactors = 9 ;
+%let factorvars = f1-f&extractfactors ;
+%let minloading = .3 ;
+%let communalcutoff = .15 ;
+
 
 /* =====================================================================
    SECTION 2 — DATA INGESTION: THREE SPANISH SUBCORPORA
@@ -191,9 +189,9 @@ run;
     expected_subcorpus=spontaneous
 );
 
-/* =====================================================================
-   SECTION 3 — BASE CORPUS PREPARATION
-   ===================================================================== */
+/* ==========================================================================
+   SECTION 3: BASE CORPUS PREPARATION & INITIAL EXPORTS
+   ========================================================================== */
 
 /* The TMDA base is didactic_1 plus spontaneous; didactic_2 stays separate. */
 data base_corpus;
@@ -227,1142 +225,1552 @@ proc freq data=all_subcorpora;
     tables subcorpus / missing;
 run;
 
-/* =====================================================================
-   Stage 2 — Spanish traditional multidimensional analysis
 
-   The extraction and signed-sum scoring sequence follows the Portuguese
-   reference script. Metadata (filename, subcorpus and wcount) and the
-   derived summary variables v900-v919 are not factor indicators.
-   ===================================================================== */
+/* Quick visual check of filenames */
+ODS EXCLUDE NONE;
+PROC PRINT DATA=base_corpus (FIRSTOBS=1 OBS=20);
+    VAR filename;
+RUN;
 
-%macro run_tmda;
-    %local base_count model_count feature_count scree_factor_count
-        scree_plot_count eigenvalue_row_count scree_count missing_scree_count
-        communality_count missing_communality_count pattern_count
-        preliminary_pattern_count
-        missing_pattern_count low_communal_vars zero_vars
-        retained_vars selected_loading_count populated_factors
-        zero_base_count score_count bad_base_group_count
-        bad_model_denominator_count didactic2_count didactic2_combined_count
-        forbidden_factor_fields missing_feature_labels factor_index
-        outlier_index valid_fence_count lower_fence upper_fence
-        existing_tmda_tables;
+ODS EXCLUDE NONE;
+PROC PRINT DATA=all_subcorpora (FIRSTOBS=1 OBS=20);
+    VAR filename;
+RUN;
 
-    %if %upcase(&tmda_mode) ne FULL and
-        %upcase(&tmda_mode) ne DIAGNOSTICS and
-        %upcase(&tmda_mode) ne OFF %then %do;
-        %put ERROR: tmda_mode must be FULL, DIAGNOSTICS or OFF.;
-        %abort cancel;
+/* Export initial corpus dataset */
+PROC EXPORT
+    DATA=WORK.base_corpus
+    DBMS=CSV
+    OUTFILE="&whereisit/&myfolder/base_corpus.csv"
+    REPLACE;
+RUN;
+
+PROC EXPORT
+    DATA=WORK.all_subcorpora
+    DBMS=CSV
+    OUTFILE="&whereisit/&myfolder/all_subcorpora.csv"
+    REPLACE;
+RUN;
+
+/* --------------------------------------------------------------------------
+   Summary-variable and metadata-variable handling
+
+   The 9xx variables are aggregate/summary variables derived from specific
+   variables in the tagset. In traditional MDA/factor analysis, allowing a
+   summary variable to coexist with the specific variables from which it is
+   computed can introduce artificial covariance, overweight a linguistic domain,
+   and complicate interpretation.
+
+   The variable wcount is retained in the full project dataset for descriptive
+   corpus-size reporting, but it is excluded from factor extraction because it is
+   document metadata rather than a linguistic feature count to be interpreted as
+   a factor-loading variable.
+
+   Therefore, for the primary TMDA model, wcount and all summary variables
+   v900-v919 are excluded from factor extraction.
+   -------------------------------------------------------------------------- */
+
+DATA &project._no_sum_v (
+    DROP = wcount v900-v919
+);
+    SET &project;
+RUN;
+
+
+/* --------------------------------------------------------------------------
+   Remove zero-variance variables before factor analysis.
+
+   PROC FACTOR requires a usable, non-singular correlation matrix. Variables with
+   zero variance cannot be correlated meaningfully and may cause PROC FACTOR to
+   stop with a singular-correlation-matrix error.
+
+   These variables are removed before the unrotated analysis and before the
+   communality cutoff is applied.
+   -------------------------------------------------------------------------- */
+
+ODS EXCLUDE ALL;
+
+PROC MEANS DATA=&project._no_sum_v NOPRINT;
+    VAR _NUMERIC_;
+    OUTPUT OUT=variance_check(DROP=_TYPE_ _FREQ_) STD=;
+RUN;
+
+ODS EXCLUDE NONE;
+
+PROC TRANSPOSE DATA=variance_check OUT=variance_check_t;
+RUN;
+
+%let zerovar=;
+
+PROC SQL NOPRINT;
+    SELECT _NAME_ INTO :zerovar SEPARATED BY ' '
+    FROM variance_check_t
+    WHERE COL1 = 0 OR MISSING(COL1);
+QUIT;
+
+%put NOTE: Zero-variance variables to be dropped before factor analysis: &zerovar.;
+
+%macro drop_zero_variance_vars;
+
+    %if %superq(zerovar) ne %then %do;
+
+        DATA &project._factor_input;
+            SET &project._no_sum_v;
+            DROP &zerovar;
+        RUN;
+
     %end;
-    %if %upcase(&export_results) ne Y and
-        %upcase(&export_results) ne N %then %do;
-        %put ERROR: export_results must be Y or N.;
-        %abort cancel;
+    %else %do;
+
+        DATA &project._factor_input;
+            SET &project._no_sum_v;
+        RUN;
+
+        %put NOTE: No zero-variance variables found.;
+
     %end;
 
-    /* Remove this script's previous analysis tables so a failed rerun
-       cannot leave stale WORK results that look current. */
-    %let existing_tmda_tables=;
-    proc sql noprint;
-        select memname into :existing_tmda_tables separated by ' '
-        from dictionary.tables
-        where libname='WORK' and upcase(memname) in (
-            'ZERO_DENOMINATOR_ROWS', 'TMDA_BASE_CORPUS',
-            'TMDA_FEATURE_SOURCE', 'TMDA_VARIANCE_CHECK',
-            'TMDA_VARIANCE_TRANSPOSED', 'ZERO_VARIANCE_DROPPED',
-            'TMDA_FACTOR_SOURCE', 'TMDA_UNROTATED_OUT',
-            'TMDA_COMMUNAL_OUT', 'COMMUNALITIES',
-            'COMMUNALITIES_DROPPED', 'TMDA_MODEL_INPUT',
-            'TMDA_FEATURE_STATISTICS', 'TMDA_PRELIMINARY_ROTATED_OUT',
-            'TMDA_PRELIMINARY_PATTERN', 'TMDA_ROTATED_OUT',
-            'TMDA_PATTERN_OUT', 'PATTERN_LOADINGS',
-            '_TMDA_MISSING_PATTERN', 'LOADINGS_LONG',
-            'PRIMARY_LOADINGS', 'SELECTED_LOADINGS',
-            'TMDA_PRIMARY_LOADINGS_LABELLED',
-            '_TMDA_PRIMARY_BY_FEATURE',
-            'LOADTABLE_FOR_INTERPRETATION',
-            '_TMDA_INTERPRETATION_SORTED', 'TMDA_SCREE_TRANSPOSED',
-            'TMDA_SCREE',
-            '_TMDA_FACTOR_LIST', 'FACTOR_COVERAGE',
-            '_TMDA_SELECTED_SORTED', 'TMDA_SCORE_SOURCE',
-            'TMDA_STANDARDISED', 'TMDA_STANDARDISATION_STATS',
-            'SCORE_WEIGHTS', '_TMDA_SCORES_RAW', 'TMDA_SCORES',
-            'SCORES_ONLY', 'TMDA_OUTLIERS_LONG', 'TMDA_OUTLIER_DOCUMENTS',
-            '_TMDA_IQR_F1', '_TMDA_IQR_F2', '_TMDA_IQR_F3',
-            '_TMDA_IQR_F4', '_TMDA_IQR_F5', '_TMDA_IQR_F6',
-            '_TMDA_IQR_F7', '_TMDA_IQR_F8', '_TMDA_IQR_F9',
-            '_TMDA_OUTLIERS_F1', '_TMDA_OUTLIERS_F2', '_TMDA_OUTLIERS_F3',
-            '_TMDA_OUTLIERS_F4', '_TMDA_OUTLIERS_F5', '_TMDA_OUTLIERS_F6',
-            '_TMDA_OUTLIERS_F7', '_TMDA_OUTLIERS_F8', '_TMDA_OUTLIERS_F9'
-        );
-    quit;
-    %if %superq(existing_tmda_tables) ne %then %do;
-        proc datasets library=work nolist;
-            delete &existing_tmda_tables;
-        quit;
+%mend drop_zero_variance_vars;
+
+%drop_zero_variance_vars;
+
+
+/* Save zero-variance variables dropped before factor analysis */
+DATA zero_variance_dropped;
+    SET variance_check_t;
+    IF COL1 = 0 OR MISSING(COL1);
+RUN;
+
+ODS EXCLUDE NONE;
+PROC EXPORT
+    DATA=WORK.zero_variance_dropped
+    DBMS=CSV
+    OUTFILE="&whereisit/&myfolder/zero_variance_dropped.csv"
+    REPLACE;
+RUN;
+ODS EXCLUDE ALL;
+
+
+/* ==========================================================================
+   SECTION 4: UNROTATED FACTOR ANALYSIS & COMMUNALITY CUTOFF
+   ========================================================================== */
+
+/* Unrotated Factor Analysis without metadata, summary, or zero-variance
+   variables, before dropping low-communality variables.
+
+   The input dataset &project._factor_input excludes wcount, all 9xx summary
+   variables (v900-v919), and any zero-variance variables detected above. */
+OPTIONS VALIDVARNAME=ANY;
+
+ODS EXCLUDE NONE;
+ods html file="&whereisit/&myfolder/unrotated.html";
+ods trace on;
+
+proc factor
+OUTSTAT=fout
+data=&project._factor_input
+method=principal scree
+mineigen=0
+nfactors=100
+priors=smc
+heywood;
+var
+_NUMERIC_ ;
+run;
+quit;
+
+ods trace off;
+ods html close;
+ODS EXCLUDE ALL;
+
+
+/*** Find low communalities ***/
+
+data fout2;
+    set fout (where=(_TYPE_="COMMUNAL"));
+run;
+
+proc transpose data=fout2 out=communal;
+    id _TYPE_;
+run;
+
+/* Identify variables with communality below the cutoff.
+
+   Robustness note:
+   &names is explicitly initialized before PROC SQL. If no variables fall below
+   the cutoff, &names remains empty. The macro below then creates
+   &project._no_low_c without issuing an empty DROP statement. */
+%let names=;
+
+proc sql noprint;
+    select _name_ into :names separated by ' '
+    from communal
+    where communal < &communalcutoff ;
+quit;
+
+
+/* Drop low-communality variables only when such variables exist. */
+%macro drop_low_communality_vars;
+
+    %if %superq(names) ne %then %do;
+
+        data &project._no_low_c ;
+            set &project._factor_input ;
+            drop &names;
+        run;
+
+    %end;
+    %else %do;
+
+        data &project._no_low_c ;
+            set &project._factor_input ;
+        run;
+
+        %put NOTE: No variables had communalities below &communalcutoff..;
+        %put NOTE: Dataset &project._no_low_c created without dropping variables.;
+
     %end;
 
-    %if %upcase(&tmda_mode) ne OFF %then %do;
-
-        /* Record non-positive denominators in all groups. The two base
-           groups alone are filtered for model estimation; didactic_2 is
-           never altered or included in the factor input. */
-        data zero_denominator_rows;
-            set all_subcorpora;
-            if missing(wcount) or wcount <= 0;
-        run;
-
-        data tmda_base_corpus;
-            set base_corpus;
-            if not missing(wcount) and wcount > 0;
-        run;
-
-        proc sql noprint;
-            select count(*) into :base_count trimmed from base_corpus;
-            select count(*) into :model_count trimmed from tmda_base_corpus;
-            select count(*) into :zero_base_count trimmed
-                from base_corpus where missing(wcount) or wcount <= 0;
-            select count(*) into :bad_base_group_count trimmed
-                from base_corpus
-                where subcorpus not in ('didactic_1', 'spontaneous');
-            select count(*) into :bad_model_denominator_count trimmed
-                from tmda_base_corpus
-                where missing(wcount) or wcount <= 0;
-            select count(*) into :didactic2_count trimmed from didactic_2;
-            select count(*) into :didactic2_combined_count trimmed
-                from all_subcorpora where subcorpus='didactic_2';
-        quit;
-
-        %if &bad_base_group_count > 0 %then %do;
-            %put ERROR: base_corpus contains a group other than didactic_1 or spontaneous.;
-            %abort cancel;
-        %end;
-        %if &bad_model_denominator_count > 0 %then %do;
-            %put ERROR: Non-positive wcount rows reached the TMDA input.;
-            %abort cancel;
-        %end;
-        %if &didactic2_count ne &didactic2_combined_count %then %do;
-            %put ERROR: didactic_2 was not retained intact in all_subcorpora.;
-            %abort cancel;
-        %end;
-
-        %put NOTE: Base corpus documents before denominator check: &base_count.;
-        %put NOTE: Base corpus documents excluded for non-positive wcount: &zero_base_count.;
-        %put NOTE: Base corpus documents entering TMDA: &model_count.;
-
-        %if &model_count = 0 %then %do;
-            %put ERROR: No base-corpus rows with a positive wcount are available.;
-            %abort cancel;
-        %end;
-
-        /* Remove metadata and aggregate summary variables from the feature
-           data. Character identifiers are retained for downstream scores. */
-        data tmda_feature_source;
-            set tmda_base_corpus;
-            drop wcount v900-v919;
-        run;
-
-        proc means data=tmda_feature_source noprint;
-            var _numeric_;
-            output out=tmda_variance_check(drop=_TYPE_ _FREQ_) std=;
-        run;
-
-        proc transpose data=tmda_variance_check out=tmda_variance_transposed;
-        run;
-
-        %let zero_vars=;
-        proc sql noprint;
-            select _NAME_ into :zero_vars separated by ' '
-            from tmda_variance_transposed
-            where missing(COL1) or COL1 = 0;
-        quit;
-
-        data zero_variance_dropped;
-            set tmda_variance_transposed;
-            if missing(COL1) or COL1 = 0;
-            rename _NAME_=feature COL1=standard_deviation;
-        run;
-
-        %if %superq(zero_vars) ne %then %do;
-            data tmda_factor_source;
-                set tmda_feature_source;
-                drop &zero_vars;
-            run;
-        %end;
-        %else %do;
-            data tmda_factor_source;
-                set tmda_feature_source;
-            run;
-        %end;
-
-        proc sql noprint;
-            select count(*) into :feature_count trimmed
-            from dictionary.columns
-            where libname='WORK' and memname='TMDA_FACTOR_SOURCE'
-                and type='num';
-            select count(*) into :forbidden_factor_fields trimmed
-            from dictionary.columns
-            where libname='WORK' and memname='TMDA_FACTOR_SOURCE'
-                and upcase(name) in ('WCOUNT', 'V900', 'V901', 'V902', 'V903',
-                    'V904', 'V905', 'V906', 'V907', 'V908', 'V909', 'V910',
-                    'V911', 'V912', 'V913', 'V914', 'V915', 'V916', 'V917',
-                    'V918', 'V919');
-        quit;
-
-        %if &forbidden_factor_fields > 0 %then %do;
-            %put ERROR: Metadata or summary variables remain in the factor input.;
-            %abort cancel;
-        %end;
-
-        %if &feature_count < 2 %then %do;
-            %put ERROR: Fewer than two non-constant Spanish features remain.;
-            %abort cancel;
-        %end;
-        %if &model_count <= &feature_count %then %do;
-            %put ERROR: TMDA requires more usable base documents than varying features.;
-            %abort cancel;
-        %end;
-
-        %let scree_factor_count=%sysfunc(min(&max_unrotated_factors,%eval(&feature_count-1)));
-        %let scree_plot_count=%sysfunc(min(20,&scree_factor_count));
-        %put NOTE: Unrotated principal-factor diagnostics will consider up to &scree_factor_count factors.;
-
-        /* =================================================================
-           SECTION 4 — UNROTATED FACTOR ANALYSIS, SCREE PLOT AND COMMUNALITY
-           ================================================================= */
-
-        /* Retain the reference's unrotated principal-factor analysis with
-           SMC priors. OUTSTAT remains available in WORK for review. */
-        proc factor data=tmda_factor_source outstat=tmda_unrotated_out
-            method=principal scree mineigen=0
-            nfactors=&scree_factor_count priors=smc heywood;
-            var _numeric_;
-        run;
-        quit;
-
-        %if &syserr > 4 %then %do;
-            %put ERROR: Unrotated PROC FACTOR failed with SYSERR=&syserr..;
-            %abort cancel;
-        %end;
-
-        %if %sysfunc(exist(work.tmda_unrotated_out)) = 0 %then %do;
-            %put ERROR: Unrotated PROC FACTOR did not create its OUTSTAT dataset.;
-            %abort cancel;
-        %end;
-
-        proc sql noprint;
-            select count(*) into :eigenvalue_row_count trimmed
-            from tmda_unrotated_out where upcase(_TYPE_)='EIGENVAL';
-        quit;
-        %if &eigenvalue_row_count ne 1 %then %do;
-            %put ERROR: Expected one EIGENVAL row from unrotated PROC FACTOR; found &eigenvalue_row_count.;
-            %abort cancel;
-        %end;
-
-        /* Transpose the eigenvalue row into factor/eigenvalue observations,
-           then draw the reference's first-20-factor scree plot in Results. */
-        proc transpose data=tmda_unrotated_out(
-            where=(upcase(_TYPE_)='EIGENVAL'))
-            out=tmda_scree_transposed(drop=_NAME_);
-            id _TYPE_;
-            var factor1-factor&scree_factor_count;
-        run;
-
-        data tmda_scree;
-            set tmda_scree_transposed;
-            factor=_n_;
-            eigenvalue=EIGENVAL;
-            if factor <= &scree_plot_count;
-            keep factor eigenvalue;
-        run;
-
-        proc sql noprint;
-            select count(*) into :scree_count trimmed from tmda_scree;
-            select count(*) into :missing_scree_count trimmed
-            from tmda_scree where missing(eigenvalue);
-        quit;
-        %if &scree_count ne &scree_plot_count or &missing_scree_count > 0 %then %do;
-            %put ERROR: Scree plot requires &scree_plot_count non-missing eigenvalues; found &scree_count observations and &missing_scree_count missing values.;
-            %abort cancel;
-        %end;
-
-        ods graphics on;
-        title "Unrotated principal-factor scree plot (first &scree_plot_count factors)";
-        proc sgplot data=tmda_scree;
-            series x=factor y=eigenvalue / markers datalabel=factor;
-            xaxis integer label="Factor";
-            yaxis label="Eigenvalue";
-        run;
-        title;
-
-        data tmda_communal_out;
-            set tmda_unrotated_out(where=(upcase(_TYPE_)='COMMUNAL'));
-        run;
-
-        proc transpose data=tmda_communal_out out=communalities;
-            id _TYPE_;
-        run;
-
-        proc sql noprint;
-            select count(*) into :communality_count trimmed from communalities;
-            select count(*) into :missing_communality_count trimmed
-            from communalities where missing(COMMUNAL);
-        quit;
-        %if &communality_count = 0 %then %do;
-            %put ERROR: Unrotated PROC FACTOR did not produce communalities.;
-            %abort cancel;
-        %end;
-        %if &missing_communality_count > 0 %then %do;
-            %put ERROR: Unrotated PROC FACTOR returned missing communalities; review singularity or convergence warnings.;
-            %abort cancel;
-        %end;
-
-        %let low_communal_vars=;
-        proc sql noprint;
-            select _NAME_ into :low_communal_vars separated by ' '
-            from communalities
-            where COMMUNAL < &communalcutoff;
-        quit;
-
-        data communalities_dropped;
-            set communalities;
-            if COMMUNAL < &communalcutoff;
-            rename _NAME_=feature;
-        run;
-
-        %if %superq(low_communal_vars) ne %then %do;
-            data tmda_model_input;
-                set tmda_factor_source;
-                drop &low_communal_vars;
-            run;
-        %end;
-        %else %do;
-            data tmda_model_input;
-                set tmda_factor_source;
-            run;
-            %put NOTE: No features fell below the communality cutoff &communalcutoff.;
-        %end;
-
-        proc means data=tmda_model_input n mean std min max;
-            var _numeric_;
-            output out=tmda_feature_statistics(drop=_TYPE_ _FREQ_)
-                n= mean= std= min= max= / autoname;
-        run;
-
-        %if %upcase(&tmda_mode) = FULL %then %do;
-            proc sql noprint;
-                select count(*) into :feature_count trimmed
-                from dictionary.columns
-                where libname='WORK' and memname='TMDA_MODEL_INPUT'
-                    and type='num';
-            quit;
-            %if &feature_count <= &extractfactors %then %do;
-                %put ERROR: extractfactors must be lower than the number of retained features (&feature_count).;
-                %abort cancel;
-            %end;
-
-            %let retained_vars=;
-            proc sql noprint;
-                select name into :retained_vars separated by ' '
-                from dictionary.columns
-                where libname='WORK' and memname='TMDA_MODEL_INPUT'
-                    and type='num';
-            quit;
-
-            /* =============================================================
-               SECTION 5 — INITIAL ROTATED ANALYSIS AND SELECTION PLACEHOLDER
-               This preliminary Promax run mirrors the reference. Its
-               post-communality feature-selection placeholder adds no further
-               variable filter before the final rotated analysis.
-               ============================================================= */
-            proc factor data=tmda_model_input
-                    outstat=tmda_preliminary_rotated_out
-                method=principal scree msa mineigen=0 priors=smc
-                nfactors=&extractfactors rotate=promax heywood;
-                var &retained_vars;
-            run;
-            quit;
-
-            %if &syserr > 4 %then %do;
-                %put ERROR: Preliminary Promax PROC FACTOR failed with SYSERR=&syserr..;
-                %abort cancel;
-            %end;
-            %if %sysfunc(exist(work.tmda_preliminary_rotated_out)) = 0 %then %do;
-                %put ERROR: Preliminary Promax analysis did not create OUTSTAT.;
-                %abort cancel;
-            %end;
-
-            data tmda_preliminary_pattern;
-                set tmda_preliminary_rotated_out(
-                    where=(upcase(_TYPE_)='PATTERN'));
-            run;
-            proc sql noprint;
-                select count(*) into :preliminary_pattern_count trimmed
-                from tmda_preliminary_pattern;
-            quit;
-            %if &preliminary_pattern_count ne &extractfactors %then %do;
-                %put ERROR: Preliminary Promax analysis returned &preliminary_pattern_count pattern rows; expected &extractfactors.;
-                %abort cancel;
-            %end;
-
-            /* =============================================================
-               SECTION 6 — FINAL ROTATED FACTOR ANALYSIS AND LOADINGS
-               Pattern loadings from this second reference-style Promax run
-               drive the interpretation tables and signed-sum scores.
-               ============================================================= */
-            proc factor data=tmda_model_input outstat=tmda_rotated_out
-                method=principal scree msa mineigen=0 priors=smc
-                nfactors=&extractfactors rotate=promax heywood;
-                var &retained_vars;
-            run;
-            quit;
-
-            %if &syserr > 4 %then %do;
-                %put ERROR: Final Promax PROC FACTOR failed with SYSERR=&syserr..;
-                %abort cancel;
-            %end;
-
-            %if %sysfunc(exist(work.tmda_rotated_out)) = 0 %then %do;
-                %put ERROR: Promax PROC FACTOR did not create its OUTSTAT dataset.;
-                %abort cancel;
-            %end;
-
-            data tmda_pattern_out;
-                set tmda_rotated_out(where=(upcase(_TYPE_)='PATTERN'));
-            run;
-
-            proc sql noprint;
-                select count(*) into :pattern_count trimmed from tmda_pattern_out;
-            quit;
-            %if &pattern_count ne &extractfactors %then %do;
-                %put ERROR: Promax analysis returned &pattern_count pattern rows; expected &extractfactors.;
-                %abort cancel;
-            %end;
-
-            proc transpose data=tmda_pattern_out out=pattern_loadings;
-                id _NAME_;
-            run;
-
-            data _tmda_missing_pattern;
-                set pattern_loadings;
-                array factor_loading {*} factor1-factor&extractfactors;
-                do factor_index=1 to dim(factor_loading);
-                    if missing(factor_loading[factor_index]) then output;
-                end;
-                keep _NAME_;
-            run;
-            proc sql noprint;
-                select count(*) into :missing_pattern_count trimmed
-                from _tmda_missing_pattern;
-            quit;
-            %if &missing_pattern_count > 0 %then %do;
-                %put ERROR: Promax returned missing pattern loadings; review singularity or convergence warnings.;
-                %abort cancel;
-            %end;
-
-            data loadings_long;
-                set pattern_loadings;
-                length factor $8;
-                array factor_loading {*} factor1-factor&extractfactors;
-                do factor_index=1 to dim(factor_loading);
-                    factor=cats('f',put(factor_index,best.));
-                    loading=factor_loading[factor_index];
-                    output;
-                end;
-                keep _NAME_ factor loading;
-                rename _NAME_=feature;
-            run;
-
-            /* A tied strongest loading is left unassigned; this prevents
-               arbitrary factor assignment. Negative primary loadings carry
-               a -1 weight in the signed z-score sum. */
-            data primary_loadings;
-                set pattern_loadings;
-                length factor $8 selection_status $16;
-                array factor_loading {*} factor1-factor&extractfactors;
-                max_abs_loading=-1;
-                max_factor=.;
-                maximum_count=0;
-                selected=0;
-                do factor_index=1 to dim(factor_loading);
-                    if not missing(factor_loading[factor_index]) then do;
-                        if abs(factor_loading[factor_index]) > max_abs_loading then do;
-                            max_abs_loading=abs(factor_loading[factor_index]);
-                            max_factor=factor_index;
-                            maximum_count=1;
-                        end;
-                        else if abs(factor_loading[factor_index]) = max_abs_loading then
-                            maximum_count+1;
-                    end;
-                end;
-                factor='';
-                pole=.;
-                primary_loading=.;
-                if max_abs_loading < 0 then selection_status='missing';
-                else if maximum_count > 1 and max_abs_loading >= &minloading then
-                    selection_status='tied';
-                else if max_abs_loading < &minloading then
-                    selection_status='below_cutoff';
-                else do;
-                    factor=cats('f',put(max_factor,best.));
-                    primary_loading=factor_loading[max_factor];
-                    pole=sign(primary_loading);
-                    selected=1;
-                    selection_status='selected';
-                end;
-                keep _NAME_ factor primary_loading max_abs_loading pole selected selection_status;
-                rename _NAME_=feature;
-            run;
-
-            data selected_loadings;
-                set primary_loadings;
-                if selected=1;
-            run;
-
-            /* =============================================================
-               SECTION 6 — SPANISH FEATURE LABELS AND LOADING TABLES
-               ============================================================= */
-            proc format library=work;
-                value $featurelabels
-                    "V001" = "Artículos definidos"
-                    "V002" = "Artículos indefinidos"
-                    "V003" = "Artículo neutro"
-                    "V004" = "Contracciones"
-                    "V005" = "Determinantes demostrativos"
-                    "V006" = "Determinantes posesivos"
-                    "V007" = "Determinantes indefinidos"
-                    "V008_1" = "Numerales cardinales"
-                    "V008_2" = "Numerales ordinales"
-                    "V008_3" = "Numerales multiplicativos"
-                    "V008_4" = "Numerales partitivos o fraccionarios"
-                    "V009" = "Determinantes interrogativos y exclamativos"
-                    "V010" = "Pronombres personales tónicos"
-                    "V011" = "Pronombres de complemento directo"
-                    "V012" = "Pronombres de complemento indirecto"
-                    "V013" = "Pronombres reflexivos"
-                    "V014" = "Pronombres posesivos"
-                    "V015" = "Pronombres demostrativos"
-                    "V016" = "Pronombres indefinidos"
-                    "V017" = "Pronombres relativos"
-                    "V018" = "Pronombres interrogativos y exclamativos"
-                    "V019" = "Formas pronominales neutras"
-                    "V020" = "Sustantivos propios"
-                    "V021" = "Sustantivos comunes"
-                    "V022" = "Sustantivos abstractos"
-                    "V023" = "Sustantivos animados"
-                    "V024" = "Sustantivos colectivos"
-                    "V025" = "Sustantivos de cantidad"
-                    "V026" = "Sustantivos cognitivos"
-                    "V027" = "Sustantivos de proceso"
-                    "V028" = "Sustantivos técnicos"
-                    "V029" = "Nominalizaciones"
-                    "V030" = "Adjetivos calificativos atributivos"
-                    "V031" = "Adjetivos calificativos predicativos"
-                    "V032" = "Adjetivos relacionales"
-                    "V033" = "Adjetivos evaluativos"
-                    "V034" = "Adjetivos de tamaño"
-                    "V035" = "Adjetivos de edad y tiempo"
-                    "V036" = "Adjetivos de color"
-                    "V037" = "Adjetivos de nacionalidad"
-                    "V038" = "Verbos léxicos"
-                    "V039" = "Verbos auxiliares"
-                    "V040" = "Verbos copulativos"
-                    "V041" = "Verbos de comunicación"
-                    "V042" = "Verbos cognitivos"
-                    "V043" = "Verbos de percepción"
-                    "V044" = "Verbos de movimiento"
-                    "V045" = "Verbos causativos"
-                    "V046" = "Verbos existenciales"
-                    "V047" = "Verbos aspectuales"
-                    "V048" = "Verbos modales perifrásticos"
-                    "V049" = "Presente"
-                    "V050" = "Pretérito perfecto compuesto"
-                    "V051" = "Pretérito perfecto simple"
-                    "V052" = "Pretérito imperfecto"
-                    "V053" = "Pluscuamperfecto"
-                    "V054" = "Futuro"
-                    "V055" = "Condicional"
-                    "V056_1" = "Imperativo afirmativo"
-                    "V056_2" = "Imperativo negativo"
-                    "V057" = "Presente de subjuntivo"
-                    "V058" = "Subjuntivo pasado"
-                    "V059" = "Perífrasis progresivas"
-                    "V060" = "Perífrasis incoativas"
-                    "V061" = "Perífrasis terminativas"
-                    "V062" = "Pasiva perifrástica"
-                    "V063" = "Pasiva refleja"
-                    "V064" = "Adverbios de tiempo"
-                    "V065" = "Adverbios de lugar"
-                    "V066" = "Adverbios de modo"
-                    "V067" = "Adverbios de cantidad"
-                    "V068" = "Adverbios de afirmación"
-                    "V069" = "Adverbios de negación"
-                    "V070" = "Adverbios de duda"
-                    "V071" = "Adverbios focalizadores"
-                    "V072" = "Adverbios intensificadores"
-                    "V073" = "Preposiciones"
-                    "V074" = "Locuciones preposicionales"
-                    "V075" = "Conjunciones coordinantes copulativas"
-                    "V076" = "Conjunciones coordinantes disyuntivas"
-                    "V077" = "Conjunciones coordinantes adversativas"
-                    "V078" = "Conjunciones subordinantes causales"
-                    "V079" = "Conjunciones subordinantes condicionales"
-                    "V080" = "Conjunciones subordinantes concesivas"
-                    "V081" = "Conjunciones subordinantes temporales"
-                    "V082" = "Conjunciones subordinantes consecutivas"
-                    "V083" = "Conjunciones subordinantes finales"
-                    "V084" = "Oraciones relativas"
-                    "V085" = "Oraciones completivas con que"
-                    "V086" = "Oraciones interrogativas indirectas"
-                    "V087" = "Oraciones de infinitivo"
-                    "V088" = "Oraciones de gerundio"
-                    "V089" = "Oraciones de participio"
-                    "V090" = "Oraciones impersonales"
-                    "V091" = "Construcciones con se"
-                    "V092" = "Elipsis"
-                    "V093" = "Marcadores de apertura"
-                    "V094" = "Marcadores de reformulación"
-                    "V095" = "Marcadores de consecuencia"
-                    "V096" = "Marcadores de acuerdo"
-                    "V097" = "Marcadores apelativos"
-                    "V098" = "Marcadores de cierre"
-                    "V099" = "Interjecciones"
-                    "V100" = "Vocativos"
-                    "V101" = "Muletillas"
-                    "V102" = "Hesitaciones"
-                    "V103" = "Repeticiones"
-                    "V104" = "Reformulaciones"
-                    "V105" = "Risas"
-                    "V106" = "Solapamientos"
-                    "V107" = "Preguntas de confirmación"
-                    "V108" = "Pronombres relativos precedidos de preposición"
-                    "V109" = "Cuantificadores pronominales o determinativos"
-                    "V110" = "Pronombres personales en posición de sujeto"
-                    "V111" = "Pronombres de primera persona en posición de sujeto"
-                    "V112" = "Pronombres de segunda persona en posición de sujeto"
-                    "V113" = "Pronombres de tercera persona en posición de sujeto"
-                    "V114" = "Sustantivos concretos"
-                    "V115" = "Sustantivos de lugar"
-                    "V116" = "Sustantivos institucionales"
-                    "V117" = "Sustantivos en posición de sujeto"
-                    "V118" = "Nominalizaciones en posición de sujeto"
-                    "V119" = "Adjetivos atributivos prenominales"
-                    "V120" = "Adjetivos atributivos posnominales"
-                    "V121" = "Adjetivos superlativos"
-                    "V122" = "Adjetivos temáticos"
-                    "V123" = "Adjetivos no evaluativos"
-                    "V124" = "Verbos de acción o actividad"
-                    "V125" = "Verbos de ocurrencia"
-                    "V126" = "Verbos de facilitación"
-                    "V127" = "Verbos privados o mentales"
-                    "V128" = "Verbos públicos"
-                    "V129" = "Verbos persuasivos o suasivos"
-                    "V130" = "Verbos de deseo o volición"
-                    "V131" = "Verbos de probabilidad o apariencia"
-                    "V132" = "Modales de posibilidad"
-                    "V133" = "Modales de obligación"
-                    "V134" = "Modales de necesidad"
-                    "V135" = "Modales de capacidad"
-                    "V136" = "Modales de evidencialidad o apariencia"
-                    "V137" = "Futuro perifrástico"
-                    "V138" = "Formas verbales de infinitivo"
-                    "V139" = "Formas verbales de gerundio"
-                    "V140" = "Formas verbales de participio"
-                    "V141" = "Modo indicativo"
-                    "V142" = "Pasiva perifrástica con agente"
-                    "V143" = "Pasiva perifrástica sin agente"
-                    "V144" = "Auxiliares separados del verbo por adverbio"
-                    "V145" = "Adverbios actitudinales"
-                    "V146" = "Adverbios y locuciones de certeza o factualidad"
-                    "V147" = "Adverbios y expresiones de mitigación"
-                    "V148" = "Adverbio de negación no"
-                    "V149" = "Expresiones negativas excepto no"
-                    "V150" = "Adverbios y expresiones de probabilidad"
-                    "V151" = "Adverbios y expresiones evidenciales o no factuales"
-                    "V152" = "Adverbios y expresiones atenuadoras"
-                    "V153" = "Adverbios y expresiones enfatizadoras"
-                    "V154" = "Adverbios comparativos"
-                    "V155" = "Locuciones adverbiales"
-                    "V156" = "Preposiciones simples"
-                    "V157" = "Regencia o preposición variable o no estándar"
-                    "V158" = "Conjunciones y expresiones comparativas"
-                    "V159" = "Conjunciones completivas"
-                    "V160" = "Conectores conclusivos"
-                    "V161" = "Coordinación de constituyentes"
-                    "V162" = "Coordinación de oraciones"
-                    "V163" = "Conjunciones y expresiones conformativas"
-                    "V164" = "Conjunciones y expresiones proporcionales"
-                    "V165" = "Oraciones sin verbo o elípticas"
-                    "V166" = "Elipsis de sujeto o sujeto tácito"
-                    "V167" = "Elipsis de otros constituyentes"
-                    "V168" = "Tópico-comentario o desplazamiento a la izquierda"
-                    "V169" = "Relativas resumptivas"
-                    "V170" = "Orden no canónico de constituyentes"
-                    "V171" = "Interrogativas directas con elemento interrogativo"
-                    "V172" = "Interrogativas directas polares"
-                    "V173" = "Relativas con hueco de sujeto"
-                    "V174" = "Relativas con hueco de objeto"
-                    "V175" = "Relativas con preposición"
-                    "V176" = "Participios posnominales reducidos"
-                    "V177" = "Omisión de que en completivas"
-                    "V178" = "Completivas con que regidas por verbo de comunicación"
-                    "V179" = "Completivas con que regidas por verbo cognitivo o mental"
-                    "V180" = "Completivas con que regidas por verbo de deseo o volición"
-                    "V181" = "Completivas con que regidas por verbo de probabilidad o apariencia"
-                    "V182" = "Completivas con que regidas por adjetivo evaluativo"
-                    "V183" = "Completivas con que regidas por adjetivo de certeza"
-                    "V184" = "Completivas con que regidas por adjetivo de probabilidad"
-                    "V185" = "Completivas con que regidas por sustantivo factual"
-                    "V186" = "Completivas con que regidas por sustantivo no factual"
-                    "V187" = "Completivas con que regidas por sustantivo de actitud"
-                    "V188" = "Completivas con que regidas por sustantivo de probabilidad"
-                    "V189" = "Completivas con que en indicativo"
-                    "V190" = "Completivas con que en subjuntivo"
-                    "V191" = "Construcciones con que introducidas por expresión adverbial"
-                    "V192" = "Subordinadas con que introducidas por preposición"
-                    "V193" = "Infinitivo regido por verbo de deseo o volición"
-                    "V194" = "Infinitivo regido por verbo cognitivo o mental"
-                    "V195" = "Infinitivo regido por verbo causativo"
-                    "V196" = "Infinitivo regido por verbo modal o semimodal"
-                    "V197" = "Infinitivo regido por verbo de probabilidad o apariencia"
-                    "V198" = "Infinitivo regido por adjetivo evaluativo"
-                    "V199" = "Infinitivo regido por adjetivo de facilidad o dificultad"
-                    "V200" = "Infinitivo regido por adjetivo de certeza o probabilidad"
-                    "V201" = "Infinitivo regido por adjetivo actitudinal o afectivo"
-                    "V202" = "Infinitivo regido por sustantivo"
-                    "V203" = "Infinitivo introducido por preposición"
-                    "V204" = "Infinitivo regido por sustantivo factual o no factual"
-                    "V205" = "Infinitivo regido por sustantivo de actitud"
-                    "V206" = "Proclisis"
-                    "V207" = "Enclisis"
-                    "V208" = "Combinaciones de clíticos"
-                    "V209" = "Formas no estándar de concordancia"
-                    "V210" = "Formas no estándar de regencia o complemento verbal"
-                    "V211" = "Construcciones de oralidad informal"
-                    "V212" = "Abreviaciones y formas reducidas"
-                    "V213" = "Grafías expresivas o alargadas"
-                    "V214" = "Jerga y expresiones evaluativas"
-                    "V215" = "Préstamos y términos de redes sociales"
-                    "V216" = "Expresiones evaluativas recientes"
-                    "V217" = "Hashtags y marcadores de tema digital"
-                    "V218" = "Emojis y emoticonos discursivos o evaluativos"
-                    "V219" = "Sufijos y formaciones productivas"
-                    "V220" = "Alternancia de código"
-                    "V221" = "Marcadores de oralidad en escritura digital"
-                    "V222" = "Expresiones digitales multimodales o performativas"
-                    "V223" = "Partículas discursivas o conversacionales"
-                    "V900" = "Agregado: artículos"
-                    "V901" = "Agregado: pronombres"
-                    "V902" = "Agregado: sustantivos"
-                    "V903" = "Agregado: adjetivos"
-                    "V904" = "Agregado: verbos"
-                    "V905" = "Agregado: adverbios"
-                    "V906" = "Agregado: preposiciones"
-                    "V907" = "Agregado: conjunciones"
-                    "V908" = "Agregado: pasivas"
-                    "V909" = "Agregado: relativas"
-                    "V910" = "Agregado: marcadores discursivos"
-                    "V911" = "Agregado: rasgos conversacionales"
-                    "V912" = "Agregado: rasgos digitales"
-                    "V913" = "Agregado: oraciones con que"
-                    "V914" = "Agregado: oraciones de infinitivo"
-                    "V915" = "Agregado: oraciones de posicionamiento"
-                    "V916" = "Agregado: modales"
-                    "V917" = "Agregado: adverbios de posicionamiento y grado"
-                    "V918" = "Agregado: formas verbales no finitas"
-                    "V919" = "Fenómenos variables del español"
-                ;
-            run;
-
-            data tmda_primary_loadings_labelled;
-                set primary_loadings;
-                length feature_label $120 pole_label $8;
-                feature_label=put(upcase(feature), $featurelabels.);
-                if pole=1 then pole_label='positive';
-                else if pole=-1 then pole_label='negative';
-            run;
-
-            proc sql noprint;
-                select count(*) into :missing_feature_labels trimmed
-                from tmda_primary_loadings_labelled
-                where missing(feature_label);
-            quit;
-            %if &missing_feature_labels > 0 %then %do;
-                %put ERROR: Spanish labels are missing for &missing_feature_labels primary features.;
-                %abort cancel;
-            %end;
-
-            data _tmda_primary_by_feature;
-                set primary_loadings(keep=feature factor selection_status max_abs_loading);
-                rename factor=primary_factor;
-            run;
-            proc sort data=loadings_long;
-                by feature;
-            run;
-            proc sort data=_tmda_primary_by_feature;
-                by feature;
-            run;
-
-            /* Secondary and tied loadings are kept for interpretation only;
-               the score weights continue to use selected primary loadings. */
-            data loadtable_for_interpretation;
-                merge loadings_long(in=in_loading)
-                    _tmda_primary_by_feature;
-                by feature;
-                if in_loading and abs(loading) >= &minloading;
-                length feature_label $120 loading_role $12 pole_label $8;
-                feature_label=put(upcase(feature), $featurelabels.);
-                pole=sign(loading);
-                if selection_status='tied' and abs(loading)=max_abs_loading then
-                    loading_role='tied';
-                else if selection_status='selected' and factor=primary_factor then
-                    loading_role='primary';
-                else loading_role='secondary';
-                if pole=1 then pole_label='positive';
-                else if pole=-1 then pole_label='negative';
-                keep feature feature_label factor loading pole pole_label
-                    loading_role selection_status;
-            run;
-
-            proc sql noprint;
-                select count(*) into :missing_feature_labels trimmed
-                from loadtable_for_interpretation
-                where missing(feature_label);
-            quit;
-            %if &missing_feature_labels > 0 %then %do;
-                %put ERROR: Spanish labels are missing for &missing_feature_labels interpretation rows.;
-                %abort cancel;
-            %end;
-
-            data _tmda_interpretation_sorted;
-                set loadtable_for_interpretation;
-                abs_loading=abs(loading);
-            run;
-            proc sort data=tmda_primary_loadings_labelled;
-                by factor descending pole descending max_abs_loading;
-            run;
-            proc sort data=_tmda_interpretation_sorted;
-                by factor descending pole descending abs_loading;
-            run;
-
-            proc print data=tmda_primary_loadings_labelled noobs label;
-                where selected=1;
-                by factor;
-                var pole_label feature feature_label primary_loading;
-                label pole_label='Pole' feature='Feature code'
-                    feature_label='Feature' primary_loading='Primary loading';
-                title "Primary loadings by factor and pole (|loading| >= &minloading)";
-            run;
-            proc print data=_tmda_interpretation_sorted noobs label;
-                by factor;
-                var pole_label loading_role feature feature_label loading;
-                label pole_label='Pole' loading_role='Loading role'
-                    feature='Feature code' feature_label='Feature'
-                    loading='Pattern loading';
-                title "Primary, tied and secondary interpretation loadings";
-            run;
-            title;
-
-            data _tmda_factor_list;
-                length factor $8;
-                do factor_number=1 to &extractfactors;
-                    factor=cats('f',put(factor_number,best.));
-                    output;
-                end;
-                keep factor;
-            run;
-
-            proc sql;
-                create table factor_coverage as
-                select f.factor, count(s.feature) as selected_feature_count
-                from _tmda_factor_list as f
-                left join selected_loadings as s on f.factor=s.factor
-                group by f.factor
-                order by f.factor;
-            quit;
-
-            proc freq data=primary_loadings;
-                tables selection_status / missing;
-            run;
-            proc print data=factor_coverage;
-                title "Primary-loading coverage by TMDA factor";
-            run;
-            title;
-
-            proc sql noprint;
-                select count(*) into :selected_loading_count trimmed
-                    from selected_loadings;
-                select factor into :populated_factors separated by ' '
-                    from factor_coverage where selected_feature_count > 0;
-            quit;
-
-            /* Keep group and document metadata unchanged while standardising
-               exactly the variables retained for the final factor solution. */
-            /* =============================================================
-               SECTION 7 — SCORING
-               ============================================================= */
-            data tmda_score_source;
-                set tmda_base_corpus;
-                drop v900-v919 &zero_vars &low_communal_vars;
-            run;
-
-            proc stdize data=tmda_score_source method=std
-                out=tmda_standardised outstat=tmda_standardisation_stats;
-                var &retained_vars;
-            run;
-
-            %if &selected_loading_count > 0 %then %do;
-                proc sort data=selected_loadings out=_tmda_selected_sorted;
-                    by factor;
-                run;
-
-                proc transpose data=_tmda_selected_sorted
-                    out=score_weights(drop=_NAME_);
-                    by factor;
-                    id feature;
-                    var pole;
-                run;
-
-                data score_weights;
-                    set score_weights;
-                    length _TYPE_ $8 _NAME_ $8;
-                    _TYPE_='SCORE';
-                    _NAME_=factor;
-                    drop factor;
-                run;
-
-                proc score data=tmda_standardised score=score_weights
-                    out=_tmda_scores_raw;
-                    var &retained_vars;
-                run;
-
-                data tmda_scores;
-                    set _tmda_scores_raw;
-                    %do factor_index=1 %to &extractfactors;
-                        %if %sysfunc(indexw(%superq(populated_factors),f&factor_index)) = 0 %then %do;
-                            f&factor_index=.;
-                        %end;
-                    %end;
-                run;
-            %end;
-            %else %do;
-                %put WARNING: No features meet the primary-loading cutoff; all factor scores will be missing.;
-                data tmda_scores;
-                    set tmda_standardised;
-                    %do factor_index=1 %to &extractfactors;
-                        f&factor_index=.;
-                    %end;
-                run;
-                data score_weights;
-                    length _TYPE_ $8 _NAME_ $8;
-                    stop;
-                run;
-            %end;
-
-            data scores_only;
-                set tmda_scores;
-                keep filename subcorpus wcount f1-f&extractfactors;
-            run;
-
-            proc sql noprint;
-                select count(*) into :score_count trimmed from tmda_scores;
-            quit;
-            %if &score_count ne &model_count %then %do;
-                %put ERROR: Score row count (&score_count) does not match usable base rows (&model_count).;
-                %abort cancel;
-            %end;
-
-            /* =============================================================
-               SECTION 8 — OUTLIER IDENTIFICATION FOR DIAGNOSTIC INSPECTION
-               Outliers are flagged by factor with the reference IQR rule;
-               they remain in scores and in all subsequent visualisations.
-               Document identity uses both group and filename.
-               ============================================================= */
-            data tmda_outliers_long;
-                length subcorpus $16 filename $256 factor $8;
-                length score lower_fence upper_fence 8;
-                stop;
-            run;
-
-            %do outlier_index=1 %to &extractfactors;
-                %if %sysfunc(indexw(%superq(populated_factors),f&outlier_index)) > 0 %then %do;
-                    proc univariate data=tmda_scores noprint;
-                        var f&outlier_index;
-                        output out=_tmda_iqr_f&outlier_index
-                            q1=q1 q3=q3 qrange=iqr;
-                    run;
-
-                    proc sql noprint;
-                        select count(*) into :valid_fence_count trimmed
-                        from _tmda_iqr_f&outlier_index
-                        where not missing(q1) and not missing(q3) and
-                            not missing(iqr);
-                    quit;
-
-                    %if &valid_fence_count > 0 %then %do;
-                        proc sql noprint;
-                            select q1 - &multipl * iqr,
-                                q3 + &multipl * iqr
-                            into :lower_fence trimmed, :upper_fence trimmed
-                            from _tmda_iqr_f&outlier_index
-                            where not missing(q1) and not missing(q3) and
-                                not missing(iqr);
-                        quit;
-
-                        data _tmda_outliers_f&outlier_index;
-                            length factor $8;
-                            set tmda_scores;
-                            factor=cats('f',put(&outlier_index,best.));
-                            score=f&outlier_index;
-                            lower_fence=&lower_fence;
-                            upper_fence=&upper_fence;
-                            if not missing(score) and
-                                (score < lower_fence or score > upper_fence);
-                            keep subcorpus filename factor score
-                                lower_fence upper_fence;
-                        run;
-                    %end;
-                    %else %do;
-                        data _tmda_outliers_f&outlier_index;
-                            length factor $8;
-                            set tmda_scores;
-                            factor=cats('f',put(&outlier_index,best.));
-                            score=f&outlier_index;
-                            lower_fence=.;
-                            upper_fence=.;
-                            if 0;
-                            keep subcorpus filename factor score
-                                lower_fence upper_fence;
-                        run;
-                    %end;
-
-                    proc append base=tmda_outliers_long
-                        data=_tmda_outliers_f&outlier_index force;
-                    run;
-                %end;
-            %end;
-
-            proc sort data=tmda_outliers_long(
-                    keep=subcorpus filename)
-                out=tmda_outlier_documents nodupkey;
-                by subcorpus filename;
-            run;
-
-            proc sql;
-                title "IQR outlier diagnostics (records retained in scores)";
-                select count(*) as factor_outlier_records
-                    from tmda_outliers_long;
-                select count(*) as unique_outlier_documents
-                    from tmda_outlier_documents;
-            quit;
-            title;
-
-            /* =============================================================
-               SECTION 9 — CORPUS-WIDE FACTOR BOXPLOTS
-               Results show the full scored base corpus, grouped by the two
-               subcorpora; flagged outliers are not removed.
-               ============================================================= */
-            ods graphics on;
-            %do outlier_index=1 %to &extractfactors;
-                %if %sysfunc(indexw(%superq(populated_factors),f&outlier_index)) > 0 %then %do;
-                    title "Corpus-wide factor f&outlier_index scores by subcorpus";
-                    proc sgplot data=tmda_scores;
-                        vbox f&outlier_index / category=subcorpus;
-                        xaxis label="Subcorpus";
-                        yaxis label="Factor &outlier_index score";
-                    run;
-                %end;
-            %end;
-            title;
-
-            /* Optional CSV exports are guarded as a batch: if any destination
-               already exists, none of the files are overwritten. */
-            %if %upcase(&export_results)=Y %then %do;
-                %if %sysfunc(fileexist("&export_dir./tmda_zero_denominator_rows.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_zero_variance_dropped.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_communalities.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_communalities_dropped.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_feature_statistics.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_unrotated_outstat.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_preliminary_outstat.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_pattern_loadings.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_primary_loadings.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_loadtable_for_interpretation.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_factor_coverage.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_standardisation_stats.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_score_weights.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_scores.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_outliers_long.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_outlier_documents.csv")) or
-                    %sysfunc(fileexist("&export_dir./tmda_scores_only.csv")) %then %do;
-                    %put ERROR: At least one TMDA export file already exists in &export_dir.;
-                    %abort cancel;
-                %end;
-
-                proc export data=zero_denominator_rows dbms=csv
-                    outfile="&export_dir./tmda_zero_denominator_rows.csv";
-                run;
-                proc export data=zero_variance_dropped dbms=csv
-                    outfile="&export_dir./tmda_zero_variance_dropped.csv";
-                run;
-                proc export data=communalities dbms=csv
-                    outfile="&export_dir./tmda_communalities.csv";
-                run;
-                proc export data=communalities_dropped dbms=csv
-                    outfile="&export_dir./tmda_communalities_dropped.csv";
-                run;
-                proc export data=tmda_feature_statistics dbms=csv
-                    outfile="&export_dir./tmda_feature_statistics.csv";
-                run;
-                proc export data=tmda_unrotated_out dbms=csv
-                    outfile="&export_dir./tmda_unrotated_outstat.csv";
-                run;
-                proc export data=tmda_preliminary_rotated_out dbms=csv
-                    outfile="&export_dir./tmda_preliminary_outstat.csv";
-                run;
-                proc export data=pattern_loadings dbms=csv
-                    outfile="&export_dir./tmda_pattern_loadings.csv";
-                run;
-                proc export data=tmda_primary_loadings_labelled dbms=csv
-                    outfile="&export_dir./tmda_primary_loadings.csv";
-                run;
-                proc export data=loadtable_for_interpretation dbms=csv
-                    outfile="&export_dir./tmda_loadtable_for_interpretation.csv";
-                run;
-                proc export data=factor_coverage dbms=csv
-                    outfile="&export_dir./tmda_factor_coverage.csv";
-                run;
-                proc export data=tmda_standardisation_stats dbms=csv
-                    outfile="&export_dir./tmda_standardisation_stats.csv";
-                run;
-                proc export data=score_weights dbms=csv
-                    outfile="&export_dir./tmda_score_weights.csv";
-                run;
-                proc export data=tmda_scores dbms=csv
-                    outfile="&export_dir./tmda_scores.csv";
-                run;
-                proc export data=tmda_outliers_long dbms=csv
-                    outfile="&export_dir./tmda_outliers_long.csv";
-                run;
-                proc export data=tmda_outlier_documents dbms=csv
-                    outfile="&export_dir./tmda_outlier_documents.csv";
-                run;
-                proc export data=scores_only dbms=csv
-                    outfile="&export_dir./tmda_scores_only.csv";
-                run;
-            %end;
-            %else %do;
-                %put NOTE: TMDA results remain in WORK; set export_results=Y to export CSVs.;
-            %end;
-        %end;
-        %else %do;
-            %put NOTE: DIAGNOSTICS mode completed the unrotated analysis only; Promax and scoring were not run.;
-        %end;
-    %end;
-    %if %upcase(&tmda_mode) = OFF %then
-        %put NOTE: TMDA_MODE=OFF; only matrix ingestion and group preparation were run.;
-%mend run_tmda;
-
-%run_tmda;
-
+%mend drop_low_communality_vars;
+
+%drop_low_communality_vars;
+
+
+/* Save variables dropped because of low communality */
+PROC SORT DATA=communal;
+    BY _NAME_;
+RUN;
+
+data communal_dropped ;
+    set communal ;
+    if COMMUNAL < &communalcutoff ;
+RUN;
+
+ODS EXCLUDE NONE;
+PROC EXPORT
+  DATA=WORK.communal_dropped
+  DBMS=CSV
+  OUTFILE="&whereisit/&myfolder/communalities_dropped.csv"
+  REPLACE;
+RUN;
+ODS EXCLUDE ALL;
+
+
+/* Scree plot */
+data fout2;
+  set fout (where=(_TYPE_="EIGENVAL"));
+run;
+
+proc transpose data=fout2 out=fout3 (drop=_NAME_);
+    id _TYPE_;
+run;
+
+data fout4 ;
+    set fout3 ;
+    factor = _n_;
+    if factor <= 20 ;
+run;
+
+ODS EXCLUDE NONE;
+ods listing gpath="&whereisit/&myfolder/";
+ods graphics / imagename="scree" imagefmt=png;
+
+title "Scree plot";
+proc sgplot data=fout4 ;
+    series x=factor y=EIGENVAL / datalabel=factor;
+run;
 title;
+
+ODS EXCLUDE ALL;
+
+
+/* ==========================================================================
+   SECTION 5: INITIAL ROTATED FACTOR ANALYSIS & VAR SELECTION PLACEHOLDER
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Preliminary rotated factor analysis.
+
+   This diagnostic rotated analysis uses the low-communality-filtered,
+   summary-free, zero-variance-filtered dataset: &project._no_low_c.
+
+   Because rotate=promax requests an oblique rotation, the rotated factor
+   pattern is read from _TYPE_="PATTERN".
+   -------------------------------------------------------------------------- */
+
+ODS EXCLUDE ALL;
+OPTIONS VALIDVARNAME=ANY;
+
+proc factor
+OUTSTAT = rotated
+data=&project._no_low_c
+method=principal
+scree
+msa
+mineigen=0
+priors=smc
+nfactors= &extractfactors
+rotate=promax
+heywood;
+var
+_NUMERIC_ ;
+run;
+quit;
+ods html close;
+
+
+/* Preserve the preliminary rotated pattern for possible inspection or future
+   variable-selection logic. */
+OPTIONS VALIDVARNAME=ANY;
+
+data rotated1;
+  set rotated (where=(_TYPE_="PATTERN"));
+run;
+
+proc transpose data=rotated1 out=rotated2 ;
+id _NAME_ ;
+run;
+
+
+/* --------------------------------------------------------------------------
+   Variable-selection placeholder.
+
+   For the current primary TMDA model, this step intentionally performs no
+   additional selection beyond:
+   1. removing metadata variable wcount;
+   2. removing summary variables v900-v919;
+   3. removing zero-variance variables; and
+   4. removing variables below the communality cutoff.
+
+   The dataset name &project._sum_check is retained because later sections of
+   the original TMDA pipeline refer to it.
+   -------------------------------------------------------------------------- */
+
+data &project._sum_check ;
+    set &project._no_low_c ;
+run;
+
+
+/* ==========================================================================
+   SECTION 6: FINAL ROTATED FACTOR ANALYSIS & LOADINGS TABLE
+   ========================================================================== */
+
+ODS EXCLUDE NONE;
+ods html file="&whereisit/&myfolder/rotated.html";
+ods trace on;
+
+proc factor
+OUTSTAT = rotatedfinal
+data=&project._sum_check
+method=principal
+scree
+msa
+mineigen=0
+priors=smc
+nfactors= &extractfactors
+rotate=promax
+heywood;
+var
+_NUMERIC_ ;
+run;
+quit;
+
+ods trace off;
+ods html close;
+ODS EXCLUDE ALL;
+
+
+/* Reformat OUTSTAT to obtain the promax-rotated factor pattern.
+
+   Because rotate=promax is oblique, interpretation and scoring are based on
+   _TYPE_="PATTERN", not _TYPE_="PREROTAT". */
+OPTIONS VALIDVARNAME=ANY;
+
+data rotated2;
+  set rotatedfinal (where=(_TYPE_="PATTERN"));
+run;
+
+proc transpose data=rotated2 out=rotated2 ;
+id _NAME_ ;
+run;
+
+
+/* Identify the primary loading for each variable.
+
+   NOTE: This block is intentionally hard-coded for nine factors. */
+OPTIONS VALIDVARNAME=ANY;
+
+data rotated3;
+   set rotated2;
+      loaded = 0 ;
+
+        if     abs(factor1) > abs(factor2)
+           AND abs(factor1) > abs(factor3)
+           AND abs(factor1) > abs(factor4)
+           AND abs(factor1) > abs(factor5)
+           AND abs(factor1) > abs(factor6)
+           AND abs(factor1) > abs(factor7)
+           AND abs(factor1) > abs(factor8)
+           AND abs(factor1) > abs(factor9)
+           AND factor1 > 0 AND abs(factor1) >= &minloading then do; factor = 'f1'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor2) > abs(factor1)
+           AND abs(factor2) > abs(factor3)
+           AND abs(factor2) > abs(factor4)
+           AND abs(factor2) > abs(factor5)
+           AND abs(factor2) > abs(factor6)
+           AND abs(factor2) > abs(factor7)
+           AND abs(factor2) > abs(factor8)
+           AND abs(factor2) > abs(factor9)
+           AND factor2 > 0 AND abs(factor2) >= &minloading then do; factor = 'f2'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor3) > abs(factor1)
+           AND abs(factor3) > abs(factor2)
+           AND abs(factor3) > abs(factor4)
+           AND abs(factor3) > abs(factor5)
+           AND abs(factor3) > abs(factor6)
+           AND abs(factor3) > abs(factor7)
+           AND abs(factor3) > abs(factor8)
+           AND abs(factor3) > abs(factor9)
+           AND factor3 > 0 AND abs(factor3) >= &minloading then do; factor = 'f3'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor4) > abs(factor1)
+           AND abs(factor4) > abs(factor2)
+           AND abs(factor4) > abs(factor3)
+           AND abs(factor4) > abs(factor5)
+           AND abs(factor4) > abs(factor6)
+           AND abs(factor4) > abs(factor7)
+           AND abs(factor4) > abs(factor8)
+           AND abs(factor4) > abs(factor9)
+           AND factor4 > 0 AND abs(factor4) >= &minloading then do; factor = 'f4'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor5) > abs(factor1)
+           AND abs(factor5) > abs(factor2)
+           AND abs(factor5) > abs(factor3)
+           AND abs(factor5) > abs(factor4)
+           AND abs(factor5) > abs(factor6)
+           AND abs(factor5) > abs(factor7)
+           AND abs(factor5) > abs(factor8)
+           AND abs(factor5) > abs(factor9)
+           AND factor5 > 0 AND abs(factor5) >= &minloading then do; factor = 'f5'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor6) > abs(factor1)
+           AND abs(factor6) > abs(factor2)
+           AND abs(factor6) > abs(factor3)
+           AND abs(factor6) > abs(factor4)
+           AND abs(factor6) > abs(factor5)
+           AND abs(factor6) > abs(factor7)
+           AND abs(factor6) > abs(factor8)
+           AND abs(factor6) > abs(factor9)
+           AND factor6 > 0 AND abs(factor6) >= &minloading then do; factor = 'f6'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor7) > abs(factor1)
+           AND abs(factor7) > abs(factor2)
+           AND abs(factor7) > abs(factor3)
+           AND abs(factor7) > abs(factor4)
+           AND abs(factor7) > abs(factor5)
+           AND abs(factor7) > abs(factor6)
+           AND abs(factor7) > abs(factor8)
+           AND abs(factor7) > abs(factor9)
+           AND factor7 > 0 AND abs(factor7) >= &minloading then do; factor = 'f7'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor8) > abs(factor1)
+           AND abs(factor8) > abs(factor2)
+           AND abs(factor8) > abs(factor3)
+           AND abs(factor8) > abs(factor4)
+           AND abs(factor8) > abs(factor5)
+           AND abs(factor8) > abs(factor6)
+           AND abs(factor8) > abs(factor7)
+           AND abs(factor8) > abs(factor9)
+           AND factor8 > 0 AND abs(factor8) >= &minloading then do; factor = 'f8'; pole = 1;  loaded = 1; end ;
+
+   else if     abs(factor9) > abs(factor1)
+           AND abs(factor9) > abs(factor2)
+           AND abs(factor9) > abs(factor3)
+           AND abs(factor9) > abs(factor4)
+           AND abs(factor9) > abs(factor5)
+           AND abs(factor9) > abs(factor6)
+           AND abs(factor9) > abs(factor7)
+           AND abs(factor9) > abs(factor8)
+           AND factor9 > 0 AND abs(factor9) >= &minloading then do; factor = 'f9'; pole = 1;  loaded = 1; end ;
+
+  else  if     abs(factor1) > abs(factor2)
+           AND abs(factor1) > abs(factor3)
+           AND abs(factor1) > abs(factor4)
+           AND abs(factor1) > abs(factor5)
+           AND abs(factor1) > abs(factor6)
+           AND abs(factor1) > abs(factor7)
+           AND abs(factor1) > abs(factor8)
+           AND abs(factor1) > abs(factor9)
+           AND factor1 < 0 AND abs(factor1) >= &minloading then do; factor = 'f1'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor2) > abs(factor1)
+           AND abs(factor2) > abs(factor3)
+           AND abs(factor2) > abs(factor4)
+           AND abs(factor2) > abs(factor5)
+           AND abs(factor2) > abs(factor6)
+           AND abs(factor2) > abs(factor7)
+           AND abs(factor2) > abs(factor8)
+           AND abs(factor2) > abs(factor9)
+           AND factor2 < 0 AND abs(factor2) >= &minloading then do; factor = 'f2'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor3) > abs(factor1)
+           AND abs(factor3) > abs(factor2)
+           AND abs(factor3) > abs(factor4)
+           AND abs(factor3) > abs(factor5)
+           AND abs(factor3) > abs(factor6)
+           AND abs(factor3) > abs(factor7)
+           AND abs(factor3) > abs(factor8)
+           AND abs(factor3) > abs(factor9)
+           AND factor3 < 0 AND abs(factor3) >= &minloading then do; factor = 'f3'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor4) > abs(factor1)
+           AND abs(factor4) > abs(factor2)
+           AND abs(factor4) > abs(factor3)
+           AND abs(factor4) > abs(factor5)
+           AND abs(factor4) > abs(factor6)
+           AND abs(factor4) > abs(factor7)
+           AND abs(factor4) > abs(factor8)
+           AND abs(factor4) > abs(factor9)
+           AND factor4 < 0 AND abs(factor4) >= &minloading then do; factor = 'f4'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor5) > abs(factor1)
+           AND abs(factor5) > abs(factor2)
+           AND abs(factor5) > abs(factor3)
+           AND abs(factor5) > abs(factor4)
+           AND abs(factor5) > abs(factor6)
+           AND abs(factor5) > abs(factor7)
+           AND abs(factor5) > abs(factor8)
+           AND abs(factor5) > abs(factor9)
+           AND factor5 < 0 AND abs(factor5) >= &minloading then do; factor = 'f5'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor6) > abs(factor1)
+           AND abs(factor6) > abs(factor2)
+           AND abs(factor6) > abs(factor3)
+           AND abs(factor6) > abs(factor4)
+           AND abs(factor6) > abs(factor5)
+           AND abs(factor6) > abs(factor7)
+           AND abs(factor6) > abs(factor8)
+           AND abs(factor6) > abs(factor9)
+           AND factor6 < 0 AND abs(factor6) >= &minloading then do; factor = 'f6'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor7) > abs(factor1)
+           AND abs(factor7) > abs(factor2)
+           AND abs(factor7) > abs(factor3)
+           AND abs(factor7) > abs(factor4)
+           AND abs(factor7) > abs(factor5)
+           AND abs(factor7) > abs(factor6)
+           AND abs(factor7) > abs(factor8)
+           AND abs(factor7) > abs(factor9)
+           AND factor7 < 0 AND abs(factor7) >= &minloading then do; factor = 'f7'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor8) > abs(factor1)
+           AND abs(factor8) > abs(factor2)
+           AND abs(factor8) > abs(factor3)
+           AND abs(factor8) > abs(factor4)
+           AND abs(factor8) > abs(factor5)
+           AND abs(factor8) > abs(factor6)
+           AND abs(factor8) > abs(factor7)
+           AND abs(factor8) > abs(factor9)
+           AND factor8 < 0 AND abs(factor8) >= &minloading then do; factor = 'f8'; pole = -1;  loaded = 1; end ;
+
+   else if     abs(factor9) > abs(factor1)
+           AND abs(factor9) > abs(factor2)
+           AND abs(factor9) > abs(factor3)
+           AND abs(factor9) > abs(factor4)
+           AND abs(factor9) > abs(factor5)
+           AND abs(factor9) > abs(factor6)
+           AND abs(factor9) > abs(factor7)
+           AND abs(factor9) > abs(factor8)
+           AND factor9 < 0 AND abs(factor9) >= &minloading then do; factor = 'f9'; pole = -1;  loaded = 1; end ;
+run;
+
+data rotated4 ;
+    set rotated3 ;
+    if loaded = 1;
+run;
+quit;
+
+
+/* ==========================================================================
+   SECTION 6A: FEATURE LABELS
+   ========================================================================== */
+
+PROC FORMAT library=work ;
+  VALUE $featurelabels
+
+  /* A. Artigos e determinantes */
+  "v001" = "Artigos definidos"
+  "v002" = "Artigos indefinidos"
+  "v003" = "Contrações de preposição + artigo"
+  "v004" = "Determinantes demonstrativos"
+  "v005" = "Determinantes possessivos"
+  "v006" = "Determinantes indefinidos"
+  "v007_1" = "Determinantes numerais cardinais"
+  "v007_2" = "Determinantes numerais ordinais"
+  "v007_3" = "Determinantes numerais multiplicativos"
+  "v007_4" = "Determinantes numerais partitivos ou fracionários"
+  "v008" = "Determinantes interrogativos e exclamativos"
+
+  /* B. Pronomes */
+  "v009" = "Pronomes pessoais retos"
+  "v010" = "Pronomes pessoais oblíquos átonos"
+  "v011" = "Pronomes pessoais oblíquos tônicos"
+  "v012" = "Pronomes de objeto direto"
+  "v013" = "Pronomes de objeto indireto"
+  "v014" = "Pronomes reflexivos"
+  "v015" = "Pronomes possessivos"
+  "v016" = "Pronomes demonstrativos"
+  "v017" = "Pronomes indefinidos"
+  "v018" = "Pronomes relativos"
+  "v019" = "Pronomes interrogativos e exclamativos"
+  "v020" = "Formas pronominais neutras"
+  "v021" = "Pronomes relativos precedidos de preposição"
+  "v022" = "Quantificadores pronominais ou determinativos"
+  "v023" = "Pronomes pessoais em posição de sujeito"
+  "v024" = "Pronomes de primeira pessoa em posição de sujeito"
+  "v025" = "Pronomes de segunda pessoa em posição de sujeito"
+  "v026" = "Pronomes de terceira pessoa em posição de sujeito"
+
+  /* C. Substantivos */
+  "v027" = "Substantivos próprios"
+  "v028" = "Substantivos comuns"
+  "v029" = "Substantivos abstratos"
+  "v030" = "Substantivos concretos"
+  "v031" = "Substantivos animados"
+  "v032" = "Substantivos coletivos"
+  "v033" = "Substantivos de quantidade"
+  "v034" = "Substantivos cognitivos"
+  "v035" = "Substantivos de processo"
+  "v036" = "Substantivos técnicos"
+  "v037" = "Nominalizações"
+  "v038" = "Substantivos de lugar"
+  "v039" = "Substantivos institucionais"
+  "v040" = "Substantivos em posição de sujeito"
+  "v041" = "Nominalizações em posição de sujeito"
+
+  /* D. Adjetivos */
+  "v042" = "Adjetivos qualificativos atributivos"
+  "v043" = "Adjetivos qualificativos predicativos"
+  "v044" = "Adjetivos relacionais"
+  "v045" = "Adjetivos avaliativos"
+  "v046" = "Adjetivos de tamanho"
+  "v047" = "Adjetivos de idade e tempo"
+  "v048" = "Adjetivos de cor"
+  "v049" = "Adjetivos de nacionalidade e origem"
+  "v050" = "Adjetivos atributivos pré-nominais"
+  "v051" = "Adjetivos atributivos pós-nominais"
+  "v052" = "Adjetivos superlativos"
+  "v053" = "Adjetivos tópicos ou temáticos"
+  "v054" = "Adjetivos exceto avaliativos"
+
+  /* E. Verbos */
+  "v055" = "Verbos lexicais"
+  "v056" = "Verbos auxiliares"
+  "v057" = "Verbos copulativos"
+  "v058" = "Verbos de comunicação"
+  "v059" = "Verbos cognitivos/mentais"
+  "v060" = "Verbos de percepção"
+  "v061" = "Verbos de movimento"
+  "v062" = "Verbos causativos"
+  "v063" = "Verbos existenciais"
+  "v064" = "Verbos aspectuais"
+  "v065" = "Verbos modais e semimodais"
+  "v066" = "Verbos de ação/atividade"
+  "v067" = "Verbos de ocorrência"
+  "v068" = "Verbos de facilitação"
+  "v069" = "Verbos privados"
+  "v070" = "Verbos públicos"
+  "v071" = "Verbos persuasivos/suasivos"
+  "v072" = "Verbos de desejo/volição"
+  "v073" = "Verbos de probabilidade/aparência"
+  "v074" = "Modais de possibilidade"
+  "v075" = "Modais de obrigação"
+  "v076" = "Modais de necessidade"
+  "v077" = "Modais de capacidade"
+  "v078" = "Modais de evidencialidade/aparência"
+
+  /* F. Tempos, aspectos, modos e voz verbal */
+  "v079" = "Presente do indicativo"
+  "v080" = "Pretérito perfeito simples"
+  "v081" = "Pretérito imperfeito"
+  "v082" = "Pretérito mais-que-perfeito simples e composto"
+  "v083" = "Futuro do presente"
+  "v084" = "Futuro perifrástico"
+  "v085" = "Futuro do pretérito/condicional"
+  "v086" = "Imperativo afirmativo"
+  "v087" = "Imperativo negativo"
+  "v088" = "Presente do subjuntivo"
+  "v089" = "Pretérito imperfeito do subjuntivo"
+  "v090" = "Futuro do subjuntivo"
+  "v091" = "Aspecto perfeito composto"
+  "v092" = "Perífrases progressivas"
+  "v093" = "Perífrases incoativas"
+  "v094" = "Perífrases terminativas"
+  "v095" = "Voz passiva analítica"
+  "v096" = "Voz passiva sintética/pronominal"
+  "v097" = "Construções impessoais"
+  "v098" = "Verbo no infinitivo"
+  "v099" = "Infinitivo pessoal"
+  "v100" = "Verbo no gerúndio"
+  "v101" = "Particípio passado"
+  "v102" = "Modo indicativo"
+  "v103" = "Passiva analítica com agente"
+  "v104" = "Passiva analítica sem agente"
+  "v105" = "Auxiliares com clivagem por advérbio"
+
+  /* G. Advérbios */
+  "v106" = "Advérbios de tempo"
+  "v107" = "Advérbios de lugar"
+  "v108" = "Advérbios de modo"
+  "v109" = "Advérbios de quantidade/intensidade"
+  "v110" = "Advérbios de afirmação"
+  "v111" = "Advérbios de negação"
+  "v112" = "Advérbios de dúvida/probabilidade"
+  "v113" = "Advérbios focalizadores"
+  "v114" = "Advérbios intensificadores/amplificadores"
+  "v115" = "Advérbios atitudinais"
+  "v116" = "Advérbios epistêmicos/factivos"
+  "v117" = "Advérbios de mitigação/hedges"
+  "v118" = "Advérbio de negação não"
+  "v119" = "Advérbios negativos exceto não"
+  "v120" = "Advérbios de probabilidade"
+  "v121" = "Advérbios factivos/de certeza"
+  "v122" = "Advérbios não factuais/evidenciais"
+  "v123" = "Advérbios suavizadores/downtoners"
+  "v124" = "Advérbios enfatizadores"
+  "v125" = "Advérbios comparativos"
+  "v126" = "Advérbios compostos ou locuções adverbiais"
+
+  /* H. Preposições */
+  "v127" = "Todas as preposições simples"
+  "v128" = "Locuções prepositivas"
+  "v129" = "Contrações preposicionais"
+  "v130" = "Regência/preposição não padrão ou variável"
+
+  /* I. Conjunções e subordinação */
+  "v131" = "Conjunções coordenativas aditivas"
+  "v132" = "Conjunções coordenativas alternativas"
+  "v133" = "Conjunções coordenativas adversativas"
+  "v134" = "Conjunções subordinativas causais"
+  "v135" = "Conjunções subordinativas condicionais"
+  "v136" = "Conjunções subordinativas concessivas"
+  "v137" = "Conjunções subordinativas temporais"
+  "v138" = "Conjunções subordinativas consecutivas"
+  "v139" = "Conjunções subordinativas finais"
+  "v140" = "Conjunções subordinativas comparativas"
+  "v141" = "Conjunções subordinativas integrantes"
+  "v142" = "Conjunções coordenativas conclusivas"
+  "v143" = "Coordenação frasal"
+  "v144" = "Coordenação oracional"
+  "v145" = "Conjunções subordinativas conformativas"
+  "v146" = "Conjunções subordinativas proporcionais"
+
+  /* J. Orações e estruturas sintáticas */
+  "v147" = "Orações relativas"
+  "v148" = "Orações completivas com que"
+  "v149" = "Orações interrogativas indiretas"
+  "v150" = "Orações de infinitivo"
+  "v151" = "Orações de gerúndio"
+  "v152" = "Orações de particípio"
+  "v153" = "Orações sem verbo/elípticas"
+  "v154" = "Elipse de sujeito/pro-drop"
+  "v155" = "Elipse de outros constituintes"
+  "v156" = "Construções com se"
+  "v157" = "Construções de tópico-comentário/deslocamento à esquerda"
+  "v158" = "Construções relativas resumptivas"
+  "v159" = "Ordem não canônica de constituintes"
+  "v160" = "Interrogativas diretas com elemento interrogativo"
+  "v161" = "Interrogativas diretas sem elemento interrogativo/polares"
+  "v162" = "Orações relativas com lacuna de sujeito"
+  "v163" = "Orações relativas com lacuna de objeto"
+  "v164" = "Orações relativas com preposição deslocada ou omitida"
+  "v165" = "Orações reduzidas de particípio pós-nominais"
+  "v166" = "Apagamento de que em completivas"
+
+  /* K. Orações de posicionamento, complementação e controle oracional */
+  "v167" = "Completivas com que controladas por verbo dicendi/comunicação"
+  "v168" = "Completivas com que controladas por verbo cognitivo/mental"
+  "v169" = "Completivas com que controladas por verbo de desejo/volição"
+  "v170" = "Completivas com que controladas por verbo de probabilidade/aparência"
+  "v171" = "Completivas com que controladas por adjetivo avaliativo"
+  "v172" = "Completivas com que controladas por adjetivo de certeza"
+  "v173" = "Completivas com que controladas por adjetivo de probabilidade"
+  "v174" = "Completivas com que controladas por substantivo factual"
+  "v175" = "Completivas com que controladas por substantivo não factual"
+  "v176" = "Completivas com que controladas por substantivo de atitude"
+  "v177" = "Completivas com que controladas por substantivo de probabilidade"
+  "v178" = "Completivas com que no indicativo"
+  "v179" = "Completivas com que no subjuntivo"
+  "v180" = "Completivas com que controladas por advérbio ou expressão adverbial"
+  "v181" = "Completivas com que controladas por preposição ou locução prepositiva"
+  "v182" = "Infinitivo controlado por verbo de desejo/volição"
+  "v183" = "Infinitivo controlado por verbo cognitivo/mental"
+  "v184" = "Infinitivo controlado por verbo causativo"
+  "v185" = "Infinitivo controlado por verbo modal ou semimodal"
+  "v186" = "Infinitivo controlado por verbo de probabilidade/aparência"
+  "v187" = "Infinitivo controlado por adjetivo avaliativo"
+  "v188" = "Infinitivo controlado por adjetivo de facilidade/dificuldade"
+  "v189" = "Infinitivo controlado por adjetivo de certeza/probabilidade"
+  "v190" = "Infinitivo controlado por adjetivo atitudinal ou afetivo"
+  "v191" = "Infinitivo controlado por substantivo"
+  "v192" = "Infinitivo introduzido por preposição"
+  "v193" = "Infinitivo controlado por substantivo factual ou não factual"
+  "v194" = "Infinitivo controlado por substantivo de atitude"
+
+  /* L. Colocação pronominal e clíticos */
+  "v195" = "Próclise"
+  "v196" = "Ênclise"
+  "v197" = "Mesóclise"
+  "v198" = "Próclise em início de frase"
+  "v199" = "Alternância entre clítico e pronome pleno"
+  "v200" = "Contrações com pronomes clíticos"
+
+  /* M. Marcadores discursivos */
+  "v201" = "Marcadores de abertura"
+  "v202" = "Marcadores de reformulação"
+  "v203" = "Marcadores de consequência"
+  "v204" = "Marcadores de acordo/confirmação"
+  "v205" = "Marcadores apelativos"
+  "v206" = "Marcadores de fechamento"
+  "v207" = "Partículas discursivas/conversacionais"
+
+  /* N. Traços conversacionais */
+  "v208" = "Interjeições"
+  "v209" = "Vocativos"
+  "v210" = "Muletilhas"
+  "v211" = "Hesitações"
+  "v212" = "Repetições"
+  "v213" = "Reformulações"
+  "v214" = "Risos"
+  "v215" = "Sobreposições/interrupções"
+  "v216" = "Perguntas de confirmação"
+
+  /* O. Variação, informalidade e português brasileiro digital */
+  "v217" = "Formas reduzidas e abreviações comuns"
+  "v218" = "Grafias expressivas ou alongadas"
+  "v219" = "Gírias e expressões avaliativas"
+  "v220" = "Empréstimos e termos de redes sociais"
+  "v221" = "Expressões avaliativas recentes"
+  "v222" = "Hashtags e marcadores de tópico digital"
+  "v223" = "Emojis e emoticons com função discursiva ou avaliativa"
+  "v224" = "Sufixos e formações produtivas digitais"
+  "v225" = "Alternância de código"
+  "v226" = "Marcadores de oralidade em escrita digital"
+  "v227" = "Formas não padrão de concordância relevantes para PB"
+  "v228" = "Formas não padrão de regência ou complemento verbal"
+  "v229" = "Construções de oralidade informal"
+  "v230" = "Expressões digitais multimodais ou performativas"
+
+  /* P. Traços derivados/agregados */
+  "v900" = "Todos os artigos"
+  "v901" = "Todos os pronomes"
+  "v902" = "Todos os substantivos"
+  "v903" = "Todos os adjetivos"
+  "v904" = "Todos os verbos"
+  "v905" = "Todos os advérbios"
+  "v906" = "Todas as preposições"
+  "v907" = "Todas as conjunções"
+  "v908" = "Todas as passivas"
+  "v909" = "Todas as relativas"
+  "v910" = "Todos os marcadores discursivos"
+  "v911" = "Todos os traços conversacionais"
+  "v912" = "Todos os traços digitais"
+  "v913" = "Todas as orações com que"
+  "v914" = "Todas as orações de infinitivo"
+  "v915" = "Todas as orações de posicionamento"
+  "v916" = "Todos os modais"
+  "v917" = "Todos os advérbios de posicionamento e grau"
+  "v918" = "Todas as formas verbais não finitas"
+  "v919" = "Todos os fenômenos variáveis do PB"
+  ;
+RUN;
+QUIT;
+
+
+/* ==========================================================================
+   SECTION 6B: LOADINGS TABLES
+   ========================================================================== */
+
+ODS EXCLUDE NONE;
+ods html file="&whereisit/&myfolder/loadtable.html";
+
+%macro create_load_tables(howmany);
+%do i=1 %to &howmany;
+
+title "LOADINGS TABLE";
+title2 "Factor &i pos" ;
+
+data temp;
+  set rotated4 ;
+  where factor="f&i" and pole=1 ;
+run;
+
+proc sort data=temp;
+  by descending Factor&i ;
+run;
+
+proc print data=temp ;
+  FORMAT _NAME_ $featurelabels.;
+  var _NAME_ Factor&i ;
+run;
+
+title "Factor &i neg" ;
+
+data temp;
+  set rotated4 ;
+  where factor="f&i" and pole=-1 ;
+run;
+
+proc sort data=temp;
+  by Factor&i ;
+run;
+
+proc print data=temp ;
+  FORMAT _NAME_ $featurelabels.;
+  var _NAME_ Factor&i ;
+run;
+
+%end;
+%mend create_load_tables;
+
+%create_load_tables(&extractfactors)
+
+ods html close;
+quit;
+
+PROC EXPORT
+  DATA= WORK.rotated3
+  DBMS=CSV
+  OUTFILE="&whereisit/&myfolder/rotated.csv"
+  REPLACE;
+RUN;
+
+
+/* All variables that loaded, for interpretation */
+OPTIONS VALIDVARNAME=ANY;
+
+data rotatedinterpr (drop = factor pole) ;
+   set rotated3;
+
+    if factor1 > 0 AND abs(factor1) >= &minloading then do; secfactor1 = 'f1'; secpolef1 = 1;  end ;
+    if factor2 > 0 AND abs(factor2) >= &minloading then do; secfactor2 = 'f2'; secpolef2 = 1;  end ;
+    if factor3 > 0 AND abs(factor3) >= &minloading then do; secfactor3 = 'f3'; secpolef3 = 1;  end ;
+    if factor4 > 0 AND abs(factor4) >= &minloading then do; secfactor4 = 'f4'; secpolef4 = 1;  end ;
+    if factor5 > 0 AND abs(factor5) >= &minloading then do; secfactor5 = 'f5'; secpolef5 = 1;  end ;
+    if factor6 > 0 AND abs(factor6) >= &minloading then do; secfactor6 = 'f6'; secpolef6 = 1;  end ;
+    if factor7 > 0 AND abs(factor7) >= &minloading then do; secfactor7 = 'f7'; secpolef7 = 1;  end ;
+    if factor8 > 0 AND abs(factor8) >= &minloading then do; secfactor8 = 'f8'; secpolef8 = 1;  end ;
+    if factor9 > 0 AND abs(factor9) >= &minloading then do; secfactor9 = 'f9'; secpolef9 = 1;  end ;
+
+    if factor1 < 0 AND abs(factor1) >= &minloading then do; secfactor1 = 'f1'; secpolef1 = -1;  end ;
+    if factor2 < 0 AND abs(factor2) >= &minloading then do; secfactor2 = 'f2'; secpolef2 = -1;  end ;
+    if factor3 < 0 AND abs(factor3) >= &minloading then do; secfactor3 = 'f3'; secpolef3 = -1;  end ;
+    if factor4 < 0 AND abs(factor4) >= &minloading then do; secfactor4 = 'f4'; secpolef4 = -1;  end ;
+    if factor5 < 0 AND abs(factor5) >= &minloading then do; secfactor5 = 'f5'; secpolef5 = -1;  end ;
+    if factor6 < 0 AND abs(factor6) >= &minloading then do; secfactor6 = 'f6'; secpolef6 = -1;  end ;
+    if factor7 < 0 AND abs(factor7) >= &minloading then do; secfactor7 = 'f7'; secpolef7 = -1;  end ;
+    if factor8 < 0 AND abs(factor8) >= &minloading then do; secfactor8 = 'f8'; secpolef8 = -1;  end ;
+    if factor9 < 0 AND abs(factor9) >= &minloading then do; secfactor9 = 'f9'; secpolef9 = -1;  end ;
+
+    if factor = secfactor1 then do; secfactor1 = ' ' ; end;
+    if factor = secfactor2 then do; secfactor2 = ' ' ; end;
+    if factor = secfactor3 then do; secfactor3 = ' ' ; end;
+    if factor = secfactor4 then do; secfactor4 = ' ' ; end;
+    if factor = secfactor5 then do; secfactor5 = ' ' ; end;
+    if factor = secfactor6 then do; secfactor6 = ' ' ; end;
+    if factor = secfactor7 then do; secfactor7 = ' ' ; end;
+    if factor = secfactor8 then do; secfactor8 = ' ' ; end;
+    if factor = secfactor9 then do; secfactor9 = ' ' ; end;
+run;
+
+
+/* Delete temporary TEMP_ tables only if any exist */
+%let names=;
+
+proc sql noprint;
+    select memname into :names separated by ' '
+    from dictionary.tables
+    where libname = 'WORK'
+      and substr(memname, 1, 5) = 'TEMP_';
+quit;
+
+%macro deltemp_rotint;
+    %if %superq(names) ne %then %do;
+        proc datasets library=work nolist;
+            delete &names;
+        quit;
+    %end;
+    %else %do;
+        %put NOTE: No TEMP_ tables found for deletion after rotatedinterpr.;
+    %end;
+%mend deltemp_rotint;
+
+%deltemp_rotint;
+
+
+/* Create interpretation tables */
+%macro create_interpretation_tables(howmany);
+%do i=1 %to &howmany;
+
+data temp_f&i._prim_pos
+    (keep = Factor&i factor pole type table _NAME_
+     rename = (Factor&i=loading));
+    set rotated4 (where=(factor = "f&i" AND pole = 1));
+    type = 'primary';
+    table = "f&i.pos" ;
+run;
+
+proc sort data=temp_f&i._prim_pos;
+    by descending loading;
+run;
+
+data temp_f&i._sec_pos
+    (keep = Factor&i secfactor&i secpolef&i type table _NAME_
+     rename = (Factor&i=loading secfactor&i=factor secpolef&i=pole));
+    set rotatedinterpr (where=(secfactor&i = "f&i" AND secpolef&i = 1));
+    type = 'secondary';
+    table = "f&i.pos" ;
+run;
+
+proc sort data=temp_f&i._sec_pos;
+    by descending loading;
+run;
+
+data temp_f&i._prim_neg
+    (keep = Factor&i factor pole type table _NAME_
+     rename = (Factor&i=loading));
+    set rotated4 (where=(factor = "f&i" AND pole = -1));
+    type = 'primary';
+    table = "f&i.neg" ;
+run;
+
+proc sort data=temp_f&i._prim_neg;
+    by loading;
+run;
+
+data temp_f&i._sec_neg
+    (keep = Factor&i secfactor&i secpolef&i type table _NAME_
+     rename = (Factor&i=loading secfactor&i=factor secpolef&i=pole));
+    set rotatedinterpr (where=(secfactor&i = "f&i" AND secpolef&i = -1));
+    type = 'secondary';
+    table = "f&i.neg" ;
+run;
+
+proc sort data=temp_f&i._sec_neg;
+    by loading;
+run;
+
+%end;
+%mend create_interpretation_tables;
+
+%create_interpretation_tables(&extractfactors)
+quit;
+
+
+/* Combine interpretation tables */
+proc sql;
+  create table mytables as
+  select *
+  from dictionary.tables
+  where libname = "WORK"
+    and substr(memname, 1, 6) = 'TEMP_F'
+  order by memname ;
+quit;
+
+%let names=;
+
+proc sql noprint;
+    select memname into :names separated by ' '
+    from mytables;
+quit;
+
+%macro create_loadtableinterpr;
+
+    %if %superq(names) ne %then %do;
+
+        data loadtableinterpr (drop = factor pole);
+            length type $15;
+            set &names ;
+        run;
+
+    %end;
+    %else %do;
+
+        data loadtableinterpr;
+            length _NAME_ $32 type $15 table $15 loading 8;
+            stop;
+        run;
+
+        %put NOTE: No TEMP_F interpretation tables found. Empty loadtableinterpr created.;
+
+    %end;
+
+%mend create_loadtableinterpr;
+
+%create_loadtableinterpr;
+
+ODS EXCLUDE NONE;
+ods html file="&whereisit/&myfolder/loadtable_for_interpretation.html";
+PROC PRINT data=loadtableinterpr ;
+    FORMAT _NAME_ $featurelabels. loading 9.2 ;
+run;
+ods html close;
+
+PROC EXPORT
+  DATA= WORK.loadtableinterpr
+  DBMS=CSV
+  OUTFILE="&whereisit/&myfolder/loadtable_for_interpretation.csv"
+  REPLACE;
+RUN;
+
+
+/* Delete temporary TEMP_ tables only if any exist */
+%let names=;
+
+proc sql noprint;
+    select memname into :names separated by ' '
+    from dictionary.tables
+    where libname = 'WORK'
+      and substr(memname, 1, 5) = 'TEMP_';
+quit;
+
+%macro deltemp_loadint;
+    %if %superq(names) ne %then %do;
+        proc datasets library=work nolist;
+            delete &names;
+        quit;
+    %end;
+    %else %do;
+        %put NOTE: No TEMP_ tables found for deletion after loadtableinterpr export.;
+    %end;
+%mend deltemp_loadint;
+
+%deltemp_loadint;
+
+
+/* Adding metadata */
+DATA &project._meta;
+    SET &project ;
+RUN;
+
+
+/* ==========================================================================
+   SECTION 7: SCORING
+   ========================================================================== */
+
+ODS EXCLUDE NONE;
+ods html file="&whereisit/&myfolder/scoring.html";
+proc print data=rotated3 ; run;
+ods html close;
+ODS EXCLUDE ALL;
+
+
+/* Automatic scoring */
+
+/* Standardize the same feature set used in the final factor model.
+
+   The dataset &project._sum_check excludes:
+   - wcount;
+   - summary variables v900-v919;
+   - zero-variance variables;
+   - low-communality variables.
+
+   Character metadata variables such as filename are retained
+   automatically and are not standardized. */
+PROC STDIZE DATA=&project._sum_check METHOD=STD OUT=mdz OUTSTAT=meta_stats;
+    var _NUMERIC_ ;
+RUN;
+
+
+/* Factor scores */
+data rotated4;
+    set rotated3;
+    if loaded = 1;
+run;
+
+proc sort data=rotated4;
+    by factor ;
+run;
+
+proc transpose data=rotated4 out=score;
+    by factor ;
+    id _NAME_ ;
+    var pole;
+run;
+
+data score;
+    _type_='SCORE';
+    set score;
+    drop _name_;
+    rename factor=_name_;
+run;
+
+
+/* Score the corpus */
+proc score data=mdz score=score out=scores;
+run;
+
+proc sort data=scores;
+    by filename;
+run;
+
+
+/* Keep only the columns needed for interpretation/statistical testing */
+DATA scores_only
+    (KEEP = filename &factorvars);
+    SET scores;
+RUN;
+
+
+/* Preserve downstream dataset names used by Section 8 */
+DATA scores_combined;
+    SET scores;
+RUN;
+
+DATA scores_only_combined;
+    SET scores_only;
+RUN;
+
+
+/* Overview of corpus */
+ODS EXCLUDE NONE;
+ods html file="&whereisit/&myfolder/corpus_size.html";
+
+proc means data=&project n sum mean min max stddev;
+    var wcount;
+run;
+
+ods html close;
+ODS EXCLUDE ALL;
+
+
+/* TMDA exports */
+PROC EXPORT
+    DATA=WORK.scores
+    DBMS=CSV
+    OUTFILE="&whereisit/&myfolder/&project._scores.csv"
+    REPLACE;
+RUN;
+
+PROC EXPORT
+    DATA=WORK.scores_only
+    DBMS=CSV
+    OUTFILE="&whereisit/&myfolder/&project._scores_only.csv"
+    REPLACE;
+RUN;
+
+
+/* ==========================================================================
+   SECTION 8: OUTLIER IDENTIFICATION FOR DIAGNOSTIC INSPECTION
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Outlier handling
+
+   Outliers are identified separately for each factor score using the IQR rule.
+   The outlier lists are exported for qualitative inspection.
+
+   IMPORTANT:
+   In this version of the script, the outlier-removal bypass is intentionally
+   active. Therefore, outliers are NOT removed from the final statistical
+   analyses or from the scores used for ranking compositions.
+
+   The exported outlier files should be interpreted as diagnostic files.
+   -------------------------------------------------------------------------- */
+
+%let multipl=1;
+
+
+/* Identify outlier texts for each factor */
+%macro identify_outliers(howmany);
+
+%do i=1 %to &howmany;
+
+    %let VariableOfInterest=f&i;
+    %let dsn=scores_combined;
+
+    data temp;
+        set &dsn;
+    run;
+
+    proc univariate data=temp noprint;
+        var &VariableOfInterest;
+        output out=IQRData
+            Q1=Q1
+            Q3=Q3
+            QRANGE=IQR;
+    run;
+
+    proc sql noprint;
+        select
+            Q1 - &multipl * IQR,
+            Q3 + &multipl * IQR
+        into
+            :lowerfence trimmed,
+            :upperfence trimmed
+        from IQRData;
+    quit;
+
+    %put NOTE: For &VariableOfInterest, outliers are observations below &lowerfence or above &upperfence.;
+
+    data outliers_f&i;
+        set temp;
+        if &VariableOfInterest gt &upperfence
+            or &VariableOfInterest lt &lowerfence;
+    run;
+
+%end;
+
+%mend identify_outliers;
+
+%identify_outliers(&extractfactors);
+quit;
+
+
+/* Isolate all outlier texts for possible removal */
+data outliers_to_del
+    (keep=filename &factorvars);
+    set outliers_f1 - outliers_f&extractfactors;
+run;
+
+proc sort data=outliers_to_del nodupkey;
+    by filename;
+run;
+
+
+/* Create outlier-trimmed dataset */
+data &project._no_outliers;
+    set scores_combined;
+run;
+
+proc sql;
+    delete from &project._no_outliers as a
+    where exists (
+        select 1
+        from outliers_to_del as b
+        where a.filename = b.filename
+    );
+quit;
+
+
+/* Save outlier lists by factor */
+%macro export_outliers(howmany);
+
+%do i=1 %to &howmany;
+
+    data outliers_f&i
+        (keep=filename f&i);
+        set outliers_f&i;
+    run;
+
+    proc sort data=outliers_f&i;
+        by f&i;
+    run;
+
+    PROC EXPORT
+        DATA=WORK.outliers_f&i
+        DBMS=CSV
+        OUTFILE="&whereisit/&myfolder/outliers_f&i..csv"
+        REPLACE;
+    RUN;
+
+%end;
+
+%mend export_outliers;
+
+%export_outliers(&extractfactors);
+quit;
+
+
+/* Save combined outlier list */
+PROC EXPORT
+    DATA=WORK.outliers_to_del
+    DBMS=CSV
+    OUTFILE="&whereisit/&myfolder/outliers_all.csv"
+    REPLACE;
+RUN;
+
+
+/* ========================================================================= */
+/* ⚠️ OPTIONAL BYPASS: OUTLIER REMOVAL                                       */
+/* ------------------------------------------------------------------------- */
+/* The bypass is intentionally active in this analysis.                       */
+/*                                                                           */
+/* Therefore, &project._no_outliers is overwritten with the full scored       */
+/* corpus, and outliers are retained in the final boxplots and              */
+/* ranking workflow.                                                         */
+/* ========================================================================= */
+
+data &project._no_outliers;
+    set scores_combined;
+run;
+
+
+/* ==========================================================================
+   SECTION 9: CORPUS-WIDE FACTOR BOXPLOTS
+   ========================================================================== */
+
+/* Because the outlier bypass is active, &project._no_outliers currently
+   contains the full scored corpus, including outliers. */
+
+/* Boxplots across the entire corpus */
+
+ODS EXCLUDE NONE;
+
+%macro create_boxplots(howmany);
+
+%do i=1 %to &howmany;
+
+    ods listing gpath="&whereisit/&myfolder/";
+    ods graphics / imagename="boxplot_f&i" imagefmt=png reset=index;
+
+    title "Corpus-wide boxplot of f&i";
+
+    proc sgplot data=&project._no_outliers;
+        vbox f&i;
+        yaxis label="Factor &i score";
+    run;
+
+    title;
+
+%end;
+
+%mend create_boxplots;
+
+%create_boxplots(&extractfactors);
+
+ODS EXCLUDE ALL;
+
+
+/* ==========================================================================
+   ZIP OUTPUT FILES
+   ========================================================================== */
+
+%let addcntzip = /home/u63529080/zip/output_&project..zip;
+
+FILENAME temp "&addcntzip";
+
+DATA _NULL_;
+  rc=FDELETE('temp');
+RUN;
+
+data filelist;
+run;
+
+data filelist;
+  length root dname $ 2048 filename $ 256 dir level 8;
+  input root;
+  retain filename dname ' ' level 0 dir 1;
+cards4;
+/home/u63529080/cl_st1_ph2_adilson
+;;;;
+run;
+
+data filelist;
+  modify filelist;
+  rc1=filename('tmp',catx('/',root,dname,filename));
+  rc2=dopen('tmp');
+  dir = 1 & rc2;
+
+  if dir then do;
+      dname=catx('/',dname,filename);
+      filename=' ';
+  end;
+
+  replace;
+
+  if dir;
+
+  level=level+1;
+
+  do i=1 to dnum(rc2);
+    filename=dread(rc2,i);
+    output;
+  end;
+
+  rc3=dclose(rc2);
+run;
+
+proc sort data=filelist;
+  by root dname filename;
+run;
+
+proc print data=filelist;
+run;
+
+data _null_;
+
+  set filelist;
+
+  if dir=0;
+
+  rc1=filename("in" , catx('/',root,dname,filename), "disk", "lrecl=1 recfm=n");
+  rc1txt=sysmsg();
+
+  rc2=filename(
+      "out",
+      "&addcntzip.",
+      "ZIP",
+      "lrecl=1 recfm=n member='" !! catx('/',dname,filename) !! "'"
+  );
+  rc2txt=sysmsg();
+
+  do _N_ = 1 to 6;
+    rc3=fcopy("in","out");
+    rc3txt=sysmsg();
+
+    if fexist("out") then leave;
+    else sleeprc=sleep(0.5,1);
+  end;
+
+  rc4=fexist("out");
+  rc4txt=sysmsg();
+
+  put _N_ @12 (rc:) (=);
+
+run;
+
+
+/* Delete top-level png, html, tsv, and csv files after zipping.
+
+   Note:
+   This cleanup scans only &whereisit/&myfolder, not subdirectories.
+   Input files stored in subdirectories are not deleted by this step. */
+
+%let path=&whereisit/&myfolder;
+
+FILENAME _folder_ "%bquote(&path.)";
+
+data filenames(keep=memname);
+  handle=dopen( '_folder_' );
+
+  if handle > 0 then do;
+    count=dnum(handle);
+
+    do i=1 to count;
+      memname=dread(handle,i);
+
+      if scan(memname, 2, '.')='png'
+      OR scan(memname, 2, '.')='html'
+      OR scan(memname, 2, '.')='tsv'
+      OR scan(memname, 2, '.')='csv'
+      then output filenames;
+    end;
+  end;
+
+  rc=dclose(handle);
+run;
+
+filename _folder_ clear;
+
+data _null_;
+set filenames;
+fname = 'todelete';
+rc = filename(fname, quote(cats("&path",'/',memname)));
+rc = fdelete(fname);
+rc = filename(fname);
+run;
+
+
+/* END OF PROGRAM */
