@@ -74,7 +74,7 @@ class SasIngestionContractTests(unittest.TestCase):
                         next(csv.reader(matrix, delimiter="\t")), expected_header
                     )
 
-    def test_import_only_stage_keeps_groups_separate_without_legacy_cleanup(self):
+    def test_sas_script_keeps_groups_separate_and_adds_tmda_without_legacy_cleanup(self):
         source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
 
         self.assertIn("data base_corpus;", source)
@@ -82,7 +82,10 @@ class SasIngestionContractTests(unittest.TestCase):
         self.assertIn("data all_subcorpora;", source)
         self.assertIn("set didactic_1 didactic_2 spontaneous;", source)
         self.assertIn("having count(*) > 1", source)
-        self.assertNotRegex(source, r"\bproc\s+(factor|corr|reg)\b")
+        self.assertIn("%let tmda_mode = full;", source)
+        self.assertIn("proc factor data=tmda_factor_source", source)
+        self.assertIn("rotate=promax", source)
+        self.assertNotRegex(source, r"\bproc\s+(corr|reg)\b")
         self.assertNotRegex(source, r"\bproc\s+zip\b|\bfdelete\s*\(")
 
     def test_synthetic_fixture_has_full_schema_group_labels_and_sentinels(self):
