@@ -164,7 +164,7 @@ run;
 
 %import_dfm(
     dataset=spontaneous,
-    filename=spontaneous.tsv,
+    filename=spontaneous_counts.tsv,
     expected_subcorpus=spontaneous
 );
 

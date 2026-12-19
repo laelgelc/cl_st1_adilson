@@ -117,7 +117,7 @@ python compute_dfm_normalised.py \
 ```shell
 python compute_dfm_normalised.py \
   --input-dir corpus/03_dialogues_tagged_gpt/spontaneous \
-  --output-dir sas/spontaneous.tsv \
+  --output-dir sas/spontaneous_counts.tsv \
   --tagset gelc_llm_taggers/tagset_es.md \
   --extensions .txt
 ```

@@ -54,12 +54,12 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              712.71k
-       OS Memory           19872.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              715.48k
+       OS Memory           20128.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        24  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     118
+       Page Reclaims                     108
        Page Swaps                        0
        Voluntary Context Switches        0
        Involuntary Context Switches      0
@@ -192,12 +192,12 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              598.90k
-       OS Memory           20128.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              608.43k
+       OS Memory           20384.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        25  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     45
+       Page Reclaims                     66
        Page Swaps                        0
        Voluntary Context Switches        6
        Involuntary Context Switches      0
@@ -221,14 +221,14 @@
        real time           0.03 seconds
        user cpu time       0.03 seconds
        system cpu time     0.00 seconds
-       memory              2322.87k
-       OS Memory           22948.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              2171.29k
+       OS Memory           23204.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        26  Switch Count  2
        Page Faults                       0
-       Page Reclaims                     441
+       Page Reclaims                     410
        Page Swaps                        0
-       Voluntary Context Switches        19
+       Voluntary Context Switches        18
        Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           8712
@@ -238,12 +238,12 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              6895.18k
-       OS Memory           28328.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              6895.96k
+       OS Memory           28584.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        27  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     500
+       Page Reclaims                     513
        Page Swaps                        0
        Voluntary Context Switches        0
        Involuntary Context Switches      0
@@ -255,17 +255,17 @@
  
  NOTE: Table WORK._SAS_DUPLICATE_FILENAMES has been dropped.
  NOTE: PROCEDURE SQL used (Total process time):
-       real time           0.00 seconds
-       user cpu time       0.00 seconds
-       system cpu time     0.00 seconds
-       memory              6857.10k
-       OS Memory           29096.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.01 seconds
+       memory              6858.28k
+       OS Memory           29352.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        28  Switch Count  4
        Page Faults                       0
-       Page Reclaims                     827
+       Page Reclaims                     855
        Page Swaps                        0
-       Voluntary Context Switches        41
+       Voluntary Context Switches        38
        Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           264
@@ -294,15 +294,15 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              593.68k
-       OS Memory           23712.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              598.10k
+       OS Memory           23968.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        29  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     44
+       Page Reclaims                     42
        Page Swaps                        0
        Voluntary Context Switches        5
-       Involuntary Context Switches      1
+       Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           8
        
@@ -322,16 +322,16 @@
  NOTE: DATA statement used (Total process time):
        real time           0.03 seconds
        user cpu time       0.03 seconds
-       system cpu time     0.01 seconds
-       memory              2323.50k
-       OS Memory           24484.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       system cpu time     0.00 seconds
+       memory              2312.14k
+       OS Memory           24740.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        30  Switch Count  2
        Page Faults                       0
-       Page Reclaims                     143
+       Page Reclaims                     135
        Page Swaps                        0
-       Voluntary Context Switches        18
-       Involuntary Context Switches      1
+       Voluntary Context Switches        19
+       Involuntary Context Switches      2
        Block Input Operations            0
        Block Output Operations           8712
        
@@ -340,12 +340,12 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              6895.18k
-       OS Memory           29864.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              6895.87k
+       OS Memory           30120.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        31  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     478
+       Page Reclaims                     477
        Page Swaps                        0
        Voluntary Context Switches        0
        Involuntary Context Switches      0
@@ -360,14 +360,14 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.01 seconds
-       memory              6857.43k
-       OS Memory           29864.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              6857.96k
+       OS Memory           30120.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        32  Switch Count  4
        Page Faults                       0
-       Page Reclaims                     726
+       Page Reclaims                     742
        Page Swaps                        0
-       Voluntary Context Switches        44
+       Voluntary Context Switches        38
        Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           264
@@ -377,28 +377,28 @@
  232        
  233        %import_dfm(
  234            dataset=spontaneous,
- 235            filename=spontaneous.tsv,
+ 235            filename=spontaneous_counts.tsv,
  236            expected_subcorpus=spontaneous
  237        );
  NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
  
- NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv" is:
-       Filename=/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv,
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous_counts.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/spontaneous_counts.tsv,
        Owner Name=u63529080,Group Name=oda,
        Access Permission=-rw-r--r--,
-       Last Modified=19 December 2026 05:26:46,
+       Last Modified=19 December 2026 05:58:28,
        File Size (bytes)=2340301
  
- NOTE: 1 record was read from the infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv".
+ NOTE: 1 record was read from the infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous_counts.tsv".
        The minimum record length was 1272.
        The maximum record length was 1272.
  NOTE: DATA statement used (Total process time):
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              593.54k
-       OS Memory           23712.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              597.96k
+       OS Memory           23968.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        33  Switch Count  0
        Page Faults                       0
        Page Reclaims                     14
@@ -410,14 +410,14 @@
        
  
  
- NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv" is:
-       Filename=/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv,
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous_counts.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/spontaneous_counts.tsv,
        Owner Name=u63529080,Group Name=oda,
        Access Permission=-rw-r--r--,
-       Last Modified=19 December 2026 05:26:46,
+       Last Modified=19 December 2026 05:58:28,
        File Size (bytes)=2340301
  
- NOTE: 1953 records were read from the infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv".
+ NOTE: 1953 records were read from the infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous_counts.tsv".
        The minimum record length was 568.
        The maximum record length was 2043.
  NOTE: The data set WORK.SPONTANEOUS has 1953 observations and 250 variables.
@@ -425,15 +425,15 @@
        real time           0.03 seconds
        user cpu time       0.03 seconds
        system cpu time     0.00 seconds
-       memory              2324.26k
-       OS Memory           24484.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              2312.00k
+       OS Memory           24740.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        34  Switch Count  2
        Page Faults                       0
        Page Reclaims                     118
        Page Swaps                        0
        Voluntary Context Switches        18
-       Involuntary Context Switches      1
+       Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           8712
        
@@ -441,10 +441,10 @@
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.00 seconds
        user cpu time       0.00 seconds
-       system cpu time     0.01 seconds
-       memory              6897.14k
-       OS Memory           29864.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       system cpu time     0.00 seconds
+       memory              6895.87k
+       OS Memory           30120.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        35  Switch Count  0
        Page Faults                       0
        Page Reclaims                     476
@@ -461,15 +461,15 @@
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.00 seconds
        user cpu time       0.00 seconds
-       system cpu time     0.00 seconds
-       memory              6857.43k
-       OS Memory           29864.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       system cpu time     0.01 seconds
+       memory              6857.96k
+       OS Memory           30120.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        36  Switch Count  4
        Page Faults                       0
        Page Reclaims                     719
        Page Swaps                        0
-       Voluntary Context Switches        39
+       Voluntary Context Switches        41
        Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           264
@@ -489,15 +489,15 @@
        real time           0.01 seconds
        user cpu time       0.01 seconds
        system cpu time     0.01 seconds
-       memory              5524.93k
-       OS Memory           28588.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              5525.60k
+       OS Memory           28844.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        37  Switch Count  2
        Page Faults                       0
        Page Reclaims                     854
        Page Swaps                        0
        Voluntary Context Switches        13
-       Involuntary Context Switches      2
+       Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           17416
        
@@ -516,12 +516,12 @@
        real time           0.01 seconds
        user cpu time       0.00 seconds
        system cpu time     0.01 seconds
-       memory              7159.92k
-       OS Memory           30640.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       memory              7166.14k
+       OS Memory           30896.00k
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        38  Switch Count  2
        Page Faults                       0
-       Page Reclaims                     1221
+       Page Reclaims                     1224
        Page Swaps                        0
        Voluntary Context Switches        13
        Involuntary Context Switches      0
@@ -550,18 +550,18 @@
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.01 seconds
        user cpu time       0.02 seconds
-       system cpu time     0.01 seconds
-       memory              13695.67k
+       system cpu time     0.00 seconds
+       memory              13692.10k
        OS Memory           37560.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        39  Switch Count  1
        Page Faults                       0
-       Page Reclaims                     1820
+       Page Reclaims                     1794
        Page Swaps                        0
-       Voluntary Context Switches        10
-       Involuntary Context Switches      1
+       Voluntary Context Switches        12
+       Involuntary Context Switches      0
        Block Input Operations            0
-       Block Output Operations           0
+       Block Output Operations           8
        
  
  266        
@@ -574,14 +574,14 @@
        real time           0.01 seconds
        user cpu time       0.01 seconds
        system cpu time     0.00 seconds
-       memory              2318.46k
+       memory              2317.50k
        OS Memory           25256.00k
-       Timestamp           19/12/2026 08:42:02 AM
+       Timestamp           19/12/2026 09:00:31 AM
        Step Count                        40  Switch Count  4
        Page Faults                       0
-       Page Reclaims                     388
+       Page Reclaims                     386
        Page Swaps                        0
-       Voluntary Context Switches        24
+       Voluntary Context Switches        23
        Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           264
