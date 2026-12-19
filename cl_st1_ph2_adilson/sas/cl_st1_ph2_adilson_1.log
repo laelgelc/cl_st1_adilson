@@ -78,13 +78,13 @@
  NOTE: DATA statement used (Total process time):
        real time           0.00 seconds
        user cpu time       0.00 seconds
-       system cpu time     0.00 seconds
-       memory              714.42k
+       system cpu time     0.01 seconds
+       memory              713.54k
        OS Memory           19872.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        24  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     117
+       Page Reclaims                     118
        Page Swaps                        0
        Voluntary Context Switches        0
        Involuntary Context Switches      0
@@ -217,12 +217,12 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              599.71k
+       memory              598.82k
        OS Memory           20128.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        25  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     46
+       Page Reclaims                     45
        Page Swaps                        0
        Voluntary Context Switches        6
        Involuntary Context Switches      0
@@ -245,16 +245,16 @@
  NOTE: DATA statement used (Total process time):
        real time           0.03 seconds
        user cpu time       0.03 seconds
-       system cpu time     0.01 seconds
-       memory              2337.65k
+       system cpu time     0.00 seconds
+       memory              2325.17k
        OS Memory           22948.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        26  Switch Count  2
        Page Faults                       0
-       Page Reclaims                     434
+       Page Reclaims                     442
        Page Swaps                        0
-       Voluntary Context Switches        18
-       Involuntary Context Switches      0
+       Voluntary Context Switches        19
+       Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           8712
        
@@ -263,15 +263,15 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              6898.17k
+       memory              6897.17k
        OS Memory           28328.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        27  Switch Count  0
        Page Faults                       0
        Page Reclaims                     500
        Page Swaps                        0
        Voluntary Context Switches        0
-       Involuntary Context Switches      0
+       Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           0
        
@@ -282,15 +282,15 @@
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.00 seconds
        user cpu time       0.01 seconds
-       system cpu time     0.01 seconds
-       memory              6856.96k
+       system cpu time     0.00 seconds
+       memory              6856.31k
        OS Memory           29096.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        28  Switch Count  4
        Page Faults                       0
-       Page Reclaims                     846
+       Page Reclaims                     826
        Page Swaps                        0
-       Voluntary Context Switches        37
+       Voluntary Context Switches        36
        Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           264
@@ -319,12 +319,12 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              593.98k
+       memory              593.54k
        OS Memory           23712.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        29  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     32
+       Page Reclaims                     44
        Page Swaps                        0
        Voluntary Context Switches        5
        Involuntary Context Switches      0
@@ -347,13 +347,13 @@
  NOTE: DATA statement used (Total process time):
        real time           0.03 seconds
        user cpu time       0.03 seconds
-       system cpu time     0.00 seconds
-       memory              2335.12k
+       system cpu time     0.01 seconds
+       memory              2322.51k
        OS Memory           24484.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        30  Switch Count  2
        Page Faults                       0
-       Page Reclaims                     138
+       Page Reclaims                     141
        Page Swaps                        0
        Voluntary Context Switches        18
        Involuntary Context Switches      0
@@ -363,11 +363,11 @@
  
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.00 seconds
-       user cpu time       0.00 seconds
+       user cpu time       0.01 seconds
        system cpu time     0.00 seconds
-       memory              6896.31k
+       memory              6895.21k
        OS Memory           29864.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        31  Switch Count  0
        Page Faults                       0
        Page Reclaims                     478
@@ -384,15 +384,15 @@
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.00 seconds
        user cpu time       0.00 seconds
-       system cpu time     0.01 seconds
-       memory              6858.39k
+       system cpu time     0.00 seconds
+       memory              6857.09k
        OS Memory           29864.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        32  Switch Count  4
        Page Faults                       0
        Page Reclaims                     727
        Page Swaps                        0
-       Voluntary Context Switches        38
+       Voluntary Context Switches        39
        Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           264
@@ -419,11 +419,11 @@
        The maximum record length was 1272.
  NOTE: DATA statement used (Total process time):
        real time           0.00 seconds
-       user cpu time       0.00 seconds
+       user cpu time       0.01 seconds
        system cpu time     0.00 seconds
-       memory              594.76k
+       memory              593.54k
        OS Memory           23712.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        33  Switch Count  0
        Page Faults                       0
        Page Reclaims                     14
@@ -449,10 +449,10 @@
  NOTE: DATA statement used (Total process time):
        real time           0.03 seconds
        user cpu time       0.03 seconds
-       system cpu time     0.00 seconds
-       memory              2323.43k
+       system cpu time     0.01 seconds
+       memory              2322.70k
        OS Memory           24484.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        34  Switch Count  2
        Page Faults                       0
        Page Reclaims                     118
@@ -467,9 +467,9 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              6898.32k
+       memory              6895.12k
        OS Memory           29864.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        35  Switch Count  0
        Page Faults                       0
        Page Reclaims                     476
@@ -487,14 +487,14 @@
        real time           0.00 seconds
        user cpu time       0.01 seconds
        system cpu time     0.01 seconds
-       memory              6858.39k
+       memory              6857.21k
        OS Memory           29864.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        36  Switch Count  4
        Page Faults                       0
-       Page Reclaims                     719
+       Page Reclaims                     718
        Page Swaps                        0
-       Voluntary Context Switches        37
+       Voluntary Context Switches        39
        Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           264
@@ -517,16 +517,16 @@
  NOTE: DATA statement used (Total process time):
        real time           0.01 seconds
        user cpu time       0.00 seconds
-       system cpu time     0.01 seconds
-       memory              5519.26k
+       system cpu time     0.00 seconds
+       memory              5520.78k
        OS Memory           28588.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        37  Switch Count  2
        Page Faults                       0
-       Page Reclaims                     854
+       Page Reclaims                     856
        Page Swaps                        0
        Voluntary Context Switches        14
-       Involuntary Context Switches      0
+       Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           17416
        
@@ -544,10 +544,10 @@
  NOTE: DATA statement used (Total process time):
        real time           0.01 seconds
        user cpu time       0.01 seconds
-       system cpu time     0.01 seconds
-       memory              7164.03k
+       system cpu time     0.02 seconds
+       memory              7159.92k
        OS Memory           30640.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        38  Switch Count  2
        Page Faults                       0
        Page Reclaims                     1221
@@ -579,15 +579,15 @@
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.01 seconds
        user cpu time       0.01 seconds
-       system cpu time     0.01 seconds
-       memory              13687.93k
-       OS Memory           37304.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       system cpu time     0.00 seconds
+       memory              13694.23k
+       OS Memory           37560.00k
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        39  Switch Count  1
        Page Faults                       0
-       Page Reclaims                     1794
+       Page Reclaims                     1820
        Page Swaps                        0
-       Voluntary Context Switches        9
+       Voluntary Context Switches        12
        Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           16
@@ -602,16 +602,16 @@
  NOTE: PROCEDURE FREQ used (Total process time):
        real time           0.01 seconds
        user cpu time       0.01 seconds
-       system cpu time     0.00 seconds
-       memory              2317.04k
-       OS Memory           25000.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       system cpu time     0.01 seconds
+       memory              2311.75k
+       OS Memory           25256.00k
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        40  Switch Count  4
        Page Faults                       0
-       Page Reclaims                     394
+       Page Reclaims                     388
        Page Swaps                        0
-       Voluntary Context Switches        24
-       Involuntary Context Switches      0
+       Voluntary Context Switches        23
+       Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           264
        
@@ -629,15 +629,15 @@
        real time           0.01 seconds
        user cpu time       0.01 seconds
        system cpu time     0.00 seconds
-       memory              2007.87k
-       OS Memory           24740.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       memory              2061.93k
+       OS Memory           24996.00k
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        41  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     276
+       Page Reclaims                     284
        Page Swaps                        0
        Voluntary Context Switches        0
-       Involuntary Context Switches      1
+       Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           0
        
@@ -653,9 +653,9 @@
        real time           0.01 seconds
        user cpu time       0.02 seconds
        system cpu time     0.00 seconds
-       memory              2058.64k
-       OS Memory           24740.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       memory              2001.81k
+       OS Memory           24996.00k
+       Timestamp           19/12/2026 04:11:01 PM
        Step Count                        42  Switch Count  0
        Page Faults                       0
        Page Reclaims                     258
@@ -1706,7 +1706,7 @@
        Filename=/home/u63529080/cl_st1_ph2_adilson/base_corpus.csv,
        Owner Name=u63529080,Group Name=oda,
        Access Permission=-rw-r--r--,
-       Last Modified=19 December 2026 11:16:07
+       Last Modified=19 December 2026 13:11:01
  
  NOTE: 3907 records were written to the file '/home/u63529080/cl_st1_ph2_adilson/base_corpus.csv'.
        The minimum record length was 565.
@@ -1714,16 +1714,16 @@
  NOTE: There were 3906 observations read from the data set WORK.BASE_CORPUS.
  NOTE: DATA statement used (Total process time):
        real time           0.20 seconds
-       user cpu time       0.18 seconds
+       user cpu time       0.17 seconds
        system cpu time     0.01 seconds
-       memory              16533.20k
+       memory              16541.96k
        OS Memory           39004.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        43  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     765
+       Page Reclaims                     756
        Page Swaps                        0
-       Voluntary Context Switches        89
+       Voluntary Context Switches        74
        Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           8880
@@ -1737,15 +1737,15 @@
        real time           0.27 seconds
        user cpu time       0.23 seconds
        system cpu time     0.02 seconds
-       memory              16533.20k
+       memory              16541.96k
        OS Memory           39004.00k
-       Timestamp           19/12/2026 02:16:07 PM
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        43  Switch Count  7
        Page Faults                       0
-       Page Reclaims                     3809
+       Page Reclaims                     3745
        Page Swaps                        0
-       Voluntary Context Switches        171
-       Involuntary Context Switches      1
+       Voluntary Context Switches        154
+       Involuntary Context Switches      2
        Block Input Operations            0
        Block Output Operations           8984
        
@@ -2789,7 +2789,7 @@
        Filename=/home/u63529080/cl_st1_ph2_adilson/all_subcorpora.csv,
        Owner Name=u63529080,Group Name=oda,
        Access Permission=-rw-r--r--,
-       Last Modified=19 December 2026 11:16:07
+       Last Modified=19 December 2026 13:11:02
  
  NOTE: 5860 records were written to the file '/home/u63529080/cl_st1_ph2_adilson/all_subcorpora.csv'.
        The minimum record length was 530.
@@ -2797,17 +2797,17 @@
  NOTE: There were 5859 observations read from the data set WORK.ALL_SUBCORPORA.
  NOTE: DATA statement used (Total process time):
        real time           0.29 seconds
-       user cpu time       0.25 seconds
+       user cpu time       0.26 seconds
        system cpu time     0.01 seconds
-       memory              14926.53k
+       memory              14929.43k
        OS Memory           39516.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        44  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     676
+       Page Reclaims                     687
        Page Swaps                        0
-       Voluntary Context Switches        107
-       Involuntary Context Switches      1
+       Voluntary Context Switches        152
+       Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           13096
        
@@ -2818,16 +2818,16 @@
  NOTE: "/home/u63529080/cl_st1_ph2_adilson/all_subcorpora.csv" file was successfully created.
  NOTE: PROCEDURE EXPORT used (Total process time):
        real time           0.34 seconds
-       user cpu time       0.30 seconds
+       user cpu time       0.31 seconds
        system cpu time     0.02 seconds
-       memory              14926.53k
+       memory              14929.43k
        OS Memory           39516.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        44  Switch Count  7
        Page Faults                       0
-       Page Reclaims                     2162
+       Page Reclaims                     2163
        Page Swaps                        0
-       Voluntary Context Switches        155
+       Voluntary Context Switches        198
        Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           13128
@@ -2864,14 +2864,14 @@
        real time           0.01 seconds
        user cpu time       0.00 seconds
        system cpu time     0.01 seconds
-       memory              3840.37k
-       OS Memory           33200.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       memory              3846.64k
+       OS Memory           33712.00k
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        45  Switch Count  3
        Page Faults                       0
-       Page Reclaims                     521
+       Page Reclaims                     520
        Page Swaps                        0
-       Voluntary Context Switches        17
+       Voluntary Context Switches        16
        Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           16392
@@ -2886,16 +2886,21 @@
  2401          zero variance cannot be correlated meaningfully and may cause PROC FACTOR to
  2402          stop with a singular-correlation-matrix error.
  2403       
- 2404          These variables are removed before the unrotated analysis and before the
- 2405          communality cutoff is applied.
- 2406          -------------------------------------------------------------------------- */
- 2407       
- 2408       ODS EXCLUDE ALL;
- 2409       
- 2410       PROC MEANS DATA=base_corpus_no_sum_v NOPRINT;
- 2411           VAR _NUMERIC_;
- 2412           OUTPUT OUT=variance_check(DROP=_TYPE_ _FREQ_) STD=;
- 2413       RUN;
+ 2404          In the current didactic_1 + spontaneous input, v062 (periphrastic passive)
+ 2405          equals v142 (periphrastic passive with an agent) plus v143 (without an agent).
+ 2406          Keeping the general feature alongside both subtype features creates an exact
+ 2407          linear dependency. Retain v062 and drop v142 and v143 from factor extraction.
+ 2408       
+ 2409          These variables are removed before the unrotated analysis and before the
+ 2410          communality cutoff is applied.
+ 2411          -------------------------------------------------------------------------- */
+ 2412       
+ 2413       ODS EXCLUDE ALL;
+ 2414       
+ 2415       PROC MEANS DATA=base_corpus_no_sum_v NOPRINT;
+ 2416           VAR _NUMERIC_;
+ 2417           OUTPUT OUT=variance_check(DROP=_TYPE_ _FREQ_) STD=;
+ 2418       RUN;
  
  NOTE: There were 3906 observations read from the data set WORK.BASE_CORPUS_NO_SUM_V.
  NOTE: The data set WORK.VARIANCE_CHECK has 1 observations and 227 variables.
@@ -2903,24 +2908,24 @@
        real time           0.01 seconds
        user cpu time       0.02 seconds
        system cpu time     0.00 seconds
-       memory              7930.87k
-       OS Memory           36528.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       memory              7933.57k
+       OS Memory           37040.00k
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        46  Switch Count  4
        Page Faults                       0
        Page Reclaims                     648
        Page Swaps                        0
-       Voluntary Context Switches        75
+       Voluntary Context Switches        77
        Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           264
        
  
- 2414       
- 2415       ODS EXCLUDE NONE;
- 2416       
- 2417       PROC TRANSPOSE DATA=variance_check OUT=variance_check_t;
- 2418       RUN;
+ 2419       
+ 2420       ODS EXCLUDE NONE;
+ 2421       
+ 2422       PROC TRANSPOSE DATA=variance_check OUT=variance_check_t;
+ 2423       RUN;
  
  NOTE: There were 1 observations read from the data set WORK.VARIANCE_CHECK.
  NOTE: The data set WORK.VARIANCE_CHECK_T has 227 observations and 2 variables.
@@ -2928,34 +2933,35 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              2892.87k
-       OS Memory           32692.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       memory              2838.23k
+       OS Memory           33204.00k
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        47  Switch Count  4
        Page Faults                       0
        Page Reclaims                     181
        Page Swaps                        0
-       Voluntary Context Switches        26
-       Involuntary Context Switches      1
+       Voluntary Context Switches        28
+       Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           528
        
  
- 2419       
- 2420       %let zerovar=;
- 2421       
- 2422       PROC SQL NOPRINT;
- 2423           SELECT _NAME_ INTO :zerovar SEPARATED BY ' '
- 2424           FROM variance_check_t
- 2425           WHERE COL1 = 0 OR MISSING(COL1);
- 2426       QUIT;
+ 2424       
+ 2425       %let zerovar=;
+ 2426       
+ 2427       PROC SQL NOPRINT;
+ 2428           SELECT _NAME_ INTO :zerovar SEPARATED BY ' '
+ 2429           FROM variance_check_t
+ 2430           WHERE (COL1 = 0 OR MISSING(COL1))
+ 2431               AND UPCASE(_NAME_) NOT IN ('V142', 'V143');
+ 2432       QUIT;
  NOTE: PROCEDURE SQL used (Total process time):
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              5609.65k
-       OS Memory           35504.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       memory              5608.32k
+       OS Memory           36016.00k
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        48  Switch Count  0
        Page Faults                       0
        Page Reclaims                     50
@@ -2966,60 +2972,62 @@
        Block Output Operations           0
        
  
- 2427       
- 2428       %put NOTE: Zero-variance variables to be dropped before factor analysis: &zerovar.;
- NOTE: Zero-variance variables to be dropped before factor analysis: v217 v218 v222
- 2429       
- 2430       %macro drop_zero_variance_vars;
- 2431       
- 2432           %if %superq(zerovar) ne %then %do;
  2433       
- 2434               DATA base_corpus_factor_input;
- 2435                   SET base_corpus_no_sum_v;
- 2436                   DROP &zerovar;
- 2437               RUN;
- 2438       
- 2439           %end;
- 2440           %else %do;
- 2441       
- 2442               DATA base_corpus_factor_input;
- 2443                   SET base_corpus_no_sum_v;
- 2444               RUN;
- 2445       
- 2446               %put NOTE: No zero-variance variables found.;
+ 2434       %put NOTE: Zero-variance variables to be dropped before factor analysis: &zerovar.;
+ NOTE: Zero-variance variables to be dropped before factor analysis: v217 v218 v222
+ 2435       
+ 2436       %macro drop_zero_variance_vars;
+ 2437       
+ 2438           %if %superq(zerovar) ne %then %do;
+ 2439       
+ 2440               DATA base_corpus_factor_input;
+ 2441                   SET base_corpus_no_sum_v;
+ 2442                   DROP &zerovar v142 v143;
+ 2443               RUN;
+ 2444       
+ 2445           %end;
+ 2446           %else %do;
  2447       
- 2448           %end;
- 2449       
- 2450       %mend drop_zero_variance_vars;
- 2451       
- 2452       %drop_zero_variance_vars;
+ 2448               DATA base_corpus_factor_input;
+ 2449                   SET base_corpus_no_sum_v;
+ 2450                   DROP v142 v143;
+ 2451               RUN;
+ 2452       
+ 2453               %put NOTE: No zero-variance variables found.;
+ 2454       
+ 2455           %end;
+ 2456       
+ 2457       %mend drop_zero_variance_vars;
+ 2458       
+ 2459       %drop_zero_variance_vars;
  
  NOTE: There were 3906 observations read from the data set WORK.BASE_CORPUS_NO_SUM_V.
- NOTE: The data set WORK.BASE_CORPUS_FACTOR_INPUT has 3906 observations and 226 variables.
+ NOTE: The data set WORK.BASE_CORPUS_FACTOR_INPUT has 3906 observations and 224 variables.
  NOTE: DATA statement used (Total process time):
        real time           0.01 seconds
-       user cpu time       0.00 seconds
-       system cpu time     0.01 seconds
-       memory              3793.15k
-       OS Memory           33200.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              3813.09k
+       OS Memory           33456.00k
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        49  Switch Count  3
        Page Faults                       0
        Page Reclaims                     519
        Page Swaps                        0
-       Voluntary Context Switches        17
-       Involuntary Context Switches      0
+       Voluntary Context Switches        16
+       Involuntary Context Switches      1
        Block Input Operations            0
        Block Output Operations           16136
        
  
- 2453       
- 2454       
- 2455       /* Save zero-variance variables dropped before factor analysis */
- 2456       DATA zero_variance_dropped;
- 2457           SET variance_check_t;
- 2458           IF COL1 = 0 OR MISSING(COL1);
- 2459       RUN;
+ 2460       
+ 2461       
+ 2462       /* Save zero-variance variables dropped before factor analysis */
+ 2463       DATA zero_variance_dropped;
+ 2464           SET variance_check_t;
+ 2465           IF (COL1 = 0 OR MISSING(COL1))
+ 2466               AND UPCASE(_NAME_) NOT IN ('V142', 'V143');
+ 2467       RUN;
  
  NOTE: There were 227 observations read from the data set WORK.VARIANCE_CHECK_T.
  NOTE: The data set WORK.ZERO_VARIANCE_DROPPED has 3 observations and 2 variables.
@@ -3027,68 +3035,68 @@
        real time           0.00 seconds
        user cpu time       0.00 seconds
        system cpu time     0.00 seconds
-       memory              948.28k
+       memory              952.98k
        OS Memory           30640.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        50  Switch Count  2
        Page Faults                       0
        Page Reclaims                     112
        Page Swaps                        0
-       Voluntary Context Switches        12
+       Voluntary Context Switches        11
        Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           264
        
  
- 2460       
- 2461       ODS EXCLUDE NONE;
- 2462       PROC EXPORT
- 2463           DATA=WORK.zero_variance_dropped
- 2464           DBMS=CSV
- 2465           OUTFILE="&whereisit/&myfolder/zero_variance_dropped.csv"
- 2466           REPLACE;
- 2467       RUN;
+ 2468       
+ 2469       ODS EXCLUDE NONE;
+ 2470       PROC EXPORT
+ 2471           DATA=WORK.zero_variance_dropped
+ 2472           DBMS=CSV
+ 2473           OUTFILE="&whereisit/&myfolder/zero_variance_dropped.csv"
+ 2474           REPLACE;
+ 2475       RUN;
  
  NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
  WORK.PARMS.PARMS.SLIST.
- 2468        /**********************************************************************
- 2469        *   PRODUCT:   SAS
- 2470        *   VERSION:   9.4
- 2471        *   CREATOR:   External File Interface
- 2472        *   DATE:      19DEC26
- 2473        *   DESC:      Generated SAS Datastep Code
- 2474        *   TEMPLATE SOURCE:  (None Specified.)
- 2475        ***********************************************************************/
- 2476           data _null_;
- 2477           %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
- 2478           %let _EFIREC_ = 0;     /* clear export record count macro variable */
- 2479           file '/home/u63529080/cl_st1_ph2_adilson/zero_variance_dropped.csv' delimiter=',' DSD DROPOVER lrecl=32767;
- 2480           if _n_ = 1 then        /* write column names or labels */
- 2481            do;
- 2482              put
- 2483                 "_NAME_"
- 2484              ','
- 2485                 "COL1"
- 2486              ;
- 2487            end;
- 2488          set  WORK.ZERO_VARIANCE_DROPPED   end=EFIEOD;
- 2489              format _NAME_ $8. ;
- 2490              format COL1 best12. ;
- 2491            do;
- 2492              EFIOUT + 1;
- 2493              put _NAME_ $ @;
- 2494              put COL1 ;
- 2495              ;
- 2496            end;
- 2497           if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
- 2498           if EFIEOD then call symputx('_EFIREC_',EFIOUT);
- 2499           run;
+ 2476        /**********************************************************************
+ 2477        *   PRODUCT:   SAS
+ 2478        *   VERSION:   9.4
+ 2479        *   CREATOR:   External File Interface
+ 2480        *   DATE:      19DEC26
+ 2481        *   DESC:      Generated SAS Datastep Code
+ 2482        *   TEMPLATE SOURCE:  (None Specified.)
+ 2483        ***********************************************************************/
+ 2484           data _null_;
+ 2485           %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+ 2486           %let _EFIREC_ = 0;     /* clear export record count macro variable */
+ 2487           file '/home/u63529080/cl_st1_ph2_adilson/zero_variance_dropped.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+ 2488           if _n_ = 1 then        /* write column names or labels */
+ 2489            do;
+ 2490              put
+ 2491                 "_NAME_"
+ 2492              ','
+ 2493                 "COL1"
+ 2494              ;
+ 2495            end;
+ 2496          set  WORK.ZERO_VARIANCE_DROPPED   end=EFIEOD;
+ 2497              format _NAME_ $8. ;
+ 2498              format COL1 best12. ;
+ 2499            do;
+ 2500              EFIOUT + 1;
+ 2501              put _NAME_ $ @;
+ 2502              put COL1 ;
+ 2503              ;
+ 2504            end;
+ 2505           if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+ 2506           if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+ 2507           run;
  
  NOTE: The file '/home/u63529080/cl_st1_ph2_adilson/zero_variance_dropped.csv' is:
        Filename=/home/u63529080/cl_st1_ph2_adilson/zero_variance_dropped.csv,
        Owner Name=u63529080,Group Name=oda,
        Access Permission=-rw-r--r--,
-       Last Modified=19 December 2026 11:16:08
+       Last Modified=19 December 2026 13:11:02
  
  NOTE: 4 records were written to the file '/home/u63529080/cl_st1_ph2_adilson/zero_variance_dropped.csv'.
        The minimum record length was 6.
@@ -3097,13 +3105,13 @@
  NOTE: DATA statement used (Total process time):
        real time           0.00 seconds
        user cpu time       0.00 seconds
-       system cpu time     0.00 seconds
-       memory              9160.00k
-       OS Memory           34080.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       system cpu time     0.01 seconds
+       memory              9166.89k
+       OS Memory           34336.00k
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        51  Switch Count  0
        Page Faults                       0
-       Page Reclaims                     40
+       Page Reclaims                     29
        Page Swaps                        0
        Voluntary Context Switches        7
        Involuntary Context Switches      0
@@ -3117,51 +3125,172 @@
  NOTE: "/home/u63529080/cl_st1_ph2_adilson/zero_variance_dropped.csv" file was successfully created.
  NOTE: PROCEDURE EXPORT used (Total process time):
        real time           0.03 seconds
-       user cpu time       0.03 seconds
-       system cpu time     0.00 seconds
-       memory              9160.00k
-       OS Memory           34340.00k
-       Timestamp           19/12/2026 02:16:08 PM
+       user cpu time       0.02 seconds
+       system cpu time     0.01 seconds
+       memory              9166.89k
+       OS Memory           34596.00k
+       Timestamp           19/12/2026 04:11:02 PM
        Step Count                        51  Switch Count  7
        Page Faults                       0
-       Page Reclaims                     805
+       Page Reclaims                     778
        Page Swaps                        0
-       Voluntary Context Switches        59
-       Involuntary Context Switches      1
+       Voluntary Context Switches        58
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           24
+       
+ 
+ 2508       ODS EXCLUDE ALL;
+ 2509       
+ 2510       
+ 2511       /* Save the passive subtype features excluded from factor analysis */
+ 2512       DATA subtype_features_dropped;
+ 2513           SET variance_check_t;
+ 2514           IF UPCASE(_NAME_) IN ('V142', 'V143');
+ 2515       RUN;
+ 
+ NOTE: There were 227 observations read from the data set WORK.VARIANCE_CHECK_T.
+ NOTE: The data set WORK.SUBTYPE_FEATURES_DROPPED has 2 observations and 2 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              951.20k
+       OS Memory           30384.00k
+       Timestamp           19/12/2026 04:11:02 PM
+       Step Count                        52  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     112
+       Page Swaps                        0
+       Voluntary Context Switches        12
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ 2516       
+ 2517       ODS EXCLUDE NONE;
+ 2518       PROC EXPORT
+ 2519           DATA=WORK.subtype_features_dropped
+ 2520           DBMS=CSV
+ 2521           OUTFILE="&whereisit/&myfolder/subtype_features_dropped.csv"
+ 2522           REPLACE;
+ 2523       RUN;
+ 
+ NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+ WORK.PARMS.PARMS.SLIST.
+ 2524        /**********************************************************************
+ 2525        *   PRODUCT:   SAS
+ 2526        *   VERSION:   9.4
+ 2527        *   CREATOR:   External File Interface
+ 2528        *   DATE:      19DEC26
+ 2529        *   DESC:      Generated SAS Datastep Code
+ 2530        *   TEMPLATE SOURCE:  (None Specified.)
+ 2531        ***********************************************************************/
+ 2532           data _null_;
+ 2533           %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+ 2534           %let _EFIREC_ = 0;     /* clear export record count macro variable */
+ 2535           file '/home/u63529080/cl_st1_ph2_adilson/subtype_features_dropped.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+ 2536           if _n_ = 1 then        /* write column names or labels */
+ 2537            do;
+ 2538              put
+ 2539                 "_NAME_"
+ 2540              ','
+ 2541                 "COL1"
+ 2542              ;
+ 2543            end;
+ 2544          set  WORK.SUBTYPE_FEATURES_DROPPED   end=EFIEOD;
+ 2545              format _NAME_ $8. ;
+ 2546              format COL1 best12. ;
+ 2547            do;
+ 2548              EFIOUT + 1;
+ 2549              put _NAME_ $ @;
+ 2550              put COL1 ;
+ 2551              ;
+ 2552            end;
+ 2553           if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+ 2554           if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+ 2555           run;
+ 
+ NOTE: The file '/home/u63529080/cl_st1_ph2_adilson/subtype_features_dropped.csv' is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/subtype_features_dropped.csv,
+       Owner Name=u63529080,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=19 December 2026 13:11:02
+ 
+ NOTE: 3 records were written to the file '/home/u63529080/cl_st1_ph2_adilson/subtype_features_dropped.csv'.
+       The minimum record length was 11.
+       The maximum record length was 17.
+ NOTE: There were 2 observations read from the data set WORK.SUBTYPE_FEATURES_DROPPED.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              9192.43k
+       OS Memory           34080.00k
+       Timestamp           19/12/2026 04:11:02 PM
+       Step Count                        53  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     31
+       Page Swaps                        0
+       Voluntary Context Switches        7
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           16
+       
+ 
+ 2 records created in /home/u63529080/cl_st1_ph2_adilson/subtype_features_dropped.csv from WORK.SUBTYPE_FEATURES_DROPPED.
+   
+   
+ NOTE: "/home/u63529080/cl_st1_ph2_adilson/subtype_features_dropped.csv" file was successfully created.
+ NOTE: PROCEDURE EXPORT used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.02 seconds
+       system cpu time     0.00 seconds
+       memory              9192.43k
+       OS Memory           34340.00k
+       Timestamp           19/12/2026 04:11:02 PM
+       Step Count                        53  Switch Count  7
+       Page Faults                       0
+       Page Reclaims                     760
+       Page Swaps                        0
+       Voluntary Context Switches        60
+       Involuntary Context Switches      0
        Block Input Operations            0
        Block Output Operations           32
        
  
- 2500       ODS EXCLUDE ALL;
- 2501       
- 2502       
- 2503       /* ==========================================================================
- 2504          SECTION 4: UNROTATED FACTOR ANALYSIS & COMMUNALITY CUTOFF
- 2505          ========================================================================== */
- 2506       
- 2507       /* Unrotated Factor Analysis without metadata, summary, or zero-variance
- 2508          variables, before dropping low-communality variables.
- 2509       
- 2510          The input dataset base_corpus_factor_input excludes wcount, all 9xx summary
- 2511          variables (v900-v919), and any zero-variance variables detected above. */
- 2512       OPTIONS VALIDVARNAME=ANY;
- 2513       
- 2514       ODS EXCLUDE NONE;
- 2515       ods html file="&whereisit/&myfolder/unrotated.html";
+ 2556       ODS EXCLUDE ALL;
+ 2557       
+ 2558       
+ 2559       /* ==========================================================================
+ 2560          SECTION 4: UNROTATED FACTOR ANALYSIS & COMMUNALITY CUTOFF
+ 2561          ========================================================================== */
+ 2562       
+ 2563       /* Unrotated Factor Analysis without metadata, summary, or zero-variance
+ 2564          variables, before dropping low-communality variables.
+ 2565       
+ 2566          The input dataset base_corpus_factor_input excludes wcount, all 9xx summary
+ 2567          variables (v900-v919), zero-variance variables, and passive subtype features
+ 2568          v142 and v143. */
+ 2569       OPTIONS VALIDVARNAME=ANY;
+ 2570       
+ 2571       ODS EXCLUDE NONE;
+ 2572       ods html file="&whereisit/&myfolder/unrotated.html";
  NOTE: Writing HTML Body file: /home/u63529080/cl_st1_ph2_adilson/unrotated.html
- 2516       ods trace on;
- 2517       
- 2518       proc factor
- 2519       OUTSTAT=fout
- 2520       data=base_corpus_factor_input
- 2521       method=principal scree
- 2522       mineigen=0
- 2523       nfactors=100
- 2524       priors=smc
- 2525       heywood;
- 2526       var
- 2527       _NUMERIC_ ;
- 2528       run;
+ 2573       ods trace on;
+ 2574       
+ 2575       proc factor
+ 2576       OUTSTAT=fout
+ 2577       data=base_corpus_factor_input
+ 2578       method=principal scree
+ 2579       mineigen=0
+ 2580       nfactors=100
+ 2581       priors=smc
+ 2582       heywood;
+ 2583       var
+ 2584       _NUMERIC_ ;
+ 2585       run;
  
  
  Output Added:
@@ -3171,8 +3300,6 @@
  Template:   Stat.Factor.NObs
  Path:       Factor.NObs
  -------------
- ERROR: Correlation matrix is singular.
- NOTE: Prior communality estimates will be 1.0.
  
  Output Added:
  -------------
@@ -3222,30 +3349,30 @@
  Template:   Stat.Factor.FinalCommun
  Path:       Factor.InitialSolution.FinalCommun
  -------------
- NOTE: The SAS System stopped processing this step because of errors.
- WARNING: The data set WORK.FOUT may be incomplete.  When this step was stopped there were 330 observations and 226 variables.
+ NOTE: The data set WORK.FOUT has 328 observations and 224 variables.
  NOTE: At least one W.D format was too small for the number to be printed. The decimal may be shifted by the "BEST" format.
  NOTE: PROCEDURE FACTOR used (Total process time):
-       real time           2.86 seconds
-       user cpu time       2.83 seconds
+       real time           2.74 seconds
+       user cpu time       2.72 seconds
        system cpu time     0.02 seconds
-       memory              6815.03k
-       OS Memory           36540.00k
-       Timestamp           19/12/2026 02:16:11 PM
-       Step Count                        52  Switch Count  3
+       memory              7068.95k
+       OS Memory           37052.00k
+       Timestamp           19/12/2026 04:11:05 PM
+       Step Count                        54  Switch Count  3
        Page Faults                       0
-       Page Reclaims                     1597
+       Page Reclaims                     1648
        Page Swaps                        0
-       Voluntary Context Switches        152
-       Involuntary Context Switches      5
+       Voluntary Context Switches        151
+       Involuntary Context Switches      4
        Block Input Operations            0
-       Block Output Operations           5400
+       Block Output Operations           5392
        
- 2529       quit;
- 2530       
- 2531       ods trace off;
- 2532       ods html close;
- 2533       ODS EXCLUDE ALL;
- 2534       
- 2535       OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
- 2545       
+ 
+ 2586       quit;
+ 2587       
+ 2588       ods trace off;
+ 2589       ods html close;
+ 2590       ODS EXCLUDE ALL;
+ 2591       
+ 2592       OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 2602       

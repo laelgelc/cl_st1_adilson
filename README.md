@@ -15,4 +15,4 @@ In preparation for analysis, the [Spanish LLM tagset](cl_st1_ph2_adilson/gelc_ll
 
 ## Phase 2: Traditional Multi-Dimensional Analysis
 
-Selection belongs to Phase 2, using `cl_st1_ph2_adilson/select_dialogues.py` and output `cl_st1_ph2_adilson/corpus/01_dialogues/`. A seeded selection produced three subcorpora of 1,953 texts each; its manifest records selected and unselected texts.
+Selection belongs to Phase 2, using `cl_st1_ph2_adilson/select_dialogues.py` and output `cl_st1_ph2_adilson/corpus/01_dialogues/`. A seeded selection produced three subcorpora of 1,953 texts each; its manifest records selected and unselected texts. The current SAS OnDemand run completed the initial unrotated factor analysis for `didactic_1` and `spontaneous`, but the final dimensions and later planned stages remain pending; see the [Phase 2 pipeline](cl_st1_ph2_adilson/cl_st1_ph2_adilson_pipeline.md) and its linked run log for evidence and qualifications.

@@ -71,6 +71,43 @@ class SasTmdaContractTests(unittest.TestCase):
         self.assertIn("%let export_results = n;", source)
         self.assertNotRegex(source, r"\bproc\s+zip\b|\bfdelete\s*\(")
 
+    def test_passive_subtypes_are_dropped_and_manifested_separately(self):
+        source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
+        preparation = source[
+            source.index("remove zero-variance variables before factor analysis"):
+            source.index("section 4: unrotated factor analysis")
+        ]
+
+        self.assertIn("v062 (periphrastic passive)", preparation)
+        self.assertIn("equals v142 (periphrastic passive with an agent)", preparation)
+        self.assertIn("plus v143 (without an agent)", preparation)
+        self.assertIn("drop &zerovar v142 v143;", preparation)
+        self.assertIn("drop v142 v143;", preparation)
+        self.assertRegex(
+            preparation,
+            r"where \(col1 = 0 or missing\(col1\)\)\s+"
+            r"and upcase\(_name_\) not in \('v142', 'v143'\);",
+        )
+        self.assertRegex(
+            preparation,
+            r"data zero_variance_dropped;\s+set variance_check_t;\s+"
+            r"if \(col1 = 0 or missing\(col1\)\)\s+"
+            r"and upcase\(_name_\) not in \('v142', 'v143'\);",
+        )
+        self.assertRegex(
+            preparation,
+            r"data subtype_features_dropped;\s+set variance_check_t;\s+"
+            r"if upcase\(_name_\) in \('v142', 'v143'\);",
+        )
+        self.assertIn(
+            'outfile="&whereisit/&myfolder/subtype_features_dropped.csv"',
+            preparation,
+        )
+        self.assertRegex(
+            source,
+            r"proc factor\s+outstat=fout\s+data=base_corpus_factor_input",
+        )
+
     def test_reference_sections_include_scree_and_labelled_interpretation(self):
         source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
         section_markers = [

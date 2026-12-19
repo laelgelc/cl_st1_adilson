@@ -36,3 +36,5 @@ The aggregate mappings describe category membership, not a deduplicated counting
 ## Phase 2: Traditional Multi-Dimensional Analysis
 
 Selection uses `cl_st1_ph2_adilson/select_dialogues.py`, with output in `cl_st1_ph2_adilson/corpus/01_dialogues/`. Using seed `20261216`, selection assigned 1,953 didactic texts to each didactic subcorpus without overlap and 1,953 spontaneous texts to the spontaneous subcorpus. One didactic and seven spontaneous texts were not selected. The manifest in `cl_st1_ph2_adilson/corpus/01_dialogues/` records all assignments and checksums; source texts remain unchanged. Selection was not stratified by related source groups or other metadata.
+
+The current SAS OnDemand log records successful import of the three subcorpora and completion of the initial unrotated factor analysis for `didactic_1` and `spontaneous`, with 100 exploratory factors retained. This is not a final dimensional solution: the communality cutoff and later analysis stages remain pending. See the [Phase 2 pipeline](../cl_st1_ph2_adilson/cl_st1_ph2_adilson_pipeline.md) for run evidence, output cautions and current limitations.

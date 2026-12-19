@@ -284,6 +284,11 @@ RUN;
    zero variance cannot be correlated meaningfully and may cause PROC FACTOR to
    stop with a singular-correlation-matrix error.
 
+   In the current didactic_1 + spontaneous input, v062 (periphrastic passive)
+   equals v142 (periphrastic passive with an agent) plus v143 (without an agent).
+   Keeping the general feature alongside both subtype features creates an exact
+   linear dependency. Retain v062 and drop v142 and v143 from factor extraction.
+
    These variables are removed before the unrotated analysis and before the
    communality cutoff is applied.
    -------------------------------------------------------------------------- */
@@ -305,7 +310,8 @@ RUN;
 PROC SQL NOPRINT;
     SELECT _NAME_ INTO :zerovar SEPARATED BY ' '
     FROM variance_check_t
-    WHERE COL1 = 0 OR MISSING(COL1);
+    WHERE (COL1 = 0 OR MISSING(COL1))
+        AND UPCASE(_NAME_) NOT IN ('V142', 'V143');
 QUIT;
 
 %put NOTE: Zero-variance variables to be dropped before factor analysis: &zerovar.;
@@ -316,7 +322,7 @@ QUIT;
 
         DATA base_corpus_factor_input;
             SET base_corpus_no_sum_v;
-            DROP &zerovar;
+            DROP &zerovar v142 v143;
         RUN;
 
     %end;
@@ -324,6 +330,7 @@ QUIT;
 
         DATA base_corpus_factor_input;
             SET base_corpus_no_sum_v;
+            DROP v142 v143;
         RUN;
 
         %put NOTE: No zero-variance variables found.;
@@ -338,7 +345,8 @@ QUIT;
 /* Save zero-variance variables dropped before factor analysis */
 DATA zero_variance_dropped;
     SET variance_check_t;
-    IF COL1 = 0 OR MISSING(COL1);
+    IF (COL1 = 0 OR MISSING(COL1))
+        AND UPCASE(_NAME_) NOT IN ('V142', 'V143');
 RUN;
 
 ODS EXCLUDE NONE;
@@ -346,6 +354,22 @@ PROC EXPORT
     DATA=WORK.zero_variance_dropped
     DBMS=CSV
     OUTFILE="&whereisit/&myfolder/zero_variance_dropped.csv"
+    REPLACE;
+RUN;
+ODS EXCLUDE ALL;
+
+
+/* Save the passive subtype features excluded from factor analysis */
+DATA subtype_features_dropped;
+    SET variance_check_t;
+    IF UPCASE(_NAME_) IN ('V142', 'V143');
+RUN;
+
+ODS EXCLUDE NONE;
+PROC EXPORT
+    DATA=WORK.subtype_features_dropped
+    DBMS=CSV
+    OUTFILE="&whereisit/&myfolder/subtype_features_dropped.csv"
     REPLACE;
 RUN;
 ODS EXCLUDE ALL;
@@ -359,7 +383,8 @@ ODS EXCLUDE ALL;
    variables, before dropping low-communality variables.
 
    The input dataset base_corpus_factor_input excludes wcount, all 9xx summary
-   variables (v900-v919), and any zero-variance variables detected above. */
+   variables (v900-v919), zero-variance variables, and passive subtype features
+   v142 and v143. */
 OPTIONS VALIDVARNAME=ANY;
 
 ODS EXCLUDE NONE;
