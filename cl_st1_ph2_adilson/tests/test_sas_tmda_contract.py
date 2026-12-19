@@ -13,9 +13,35 @@ SAS_SCRIPT = PHASE_DIR / "sas" / "cl_st1_ph2_adilson.sas"
 TAGSET = PHASE_DIR / "gelc_llm_taggers" / "tagset_es.md"
 FIXTURE_SCRIPT = PHASE_DIR / "tests" / "create_sas_tmda_fixture.py"
 TAG_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\.\s+", re.MULTILINE)
-FEATURE_LABEL_RE = re.compile(
-    r'^\s*"(V\d{3}(?:_\d)?)"\s*=\s*"([^"]+)"', re.MULTILINE
+TAG_ENTRY_RE = re.compile(
+    r"^\s*(\d+(?:\.\d+)?)\.\s+(.+)$", re.MULTILINE
 )
+FEATURE_LABEL_RE = re.compile(
+    r'^\s*"(V\d{3}(?:_\d)?)"\s*=\s*"([^"]+)"',
+    re.MULTILINE | re.IGNORECASE,
+)
+AGGREGATE_LABELS = {
+    "900": "Agregado: artículos",
+    "901": "Agregado: pronombres",
+    "902": "Agregado: sustantivos",
+    "903": "Agregado: adjetivos",
+    "904": "Agregado: verbos",
+    "905": "Agregado: adverbios",
+    "906": "Agregado: preposiciones",
+    "907": "Agregado: conjunciones",
+    "908": "Agregado: pasivas",
+    "909": "Agregado: relativas",
+    "910": "Agregado: marcadores discursivos",
+    "911": "Agregado: rasgos conversacionales",
+    "912": "Agregado: rasgos digitales",
+    "913": "Agregado: oraciones con que",
+    "914": "Agregado: oraciones de infinitivo",
+    "915": "Agregado: oraciones de posicionamiento",
+    "916": "Agregado: modales",
+    "917": "Agregado: adverbios de posicionamiento y grado",
+    "918": "Agregado: formas verbales no finitas",
+    "919": "Agregado: fenómenos variables del español",
+}
 
 
 def tagset_header():
@@ -27,6 +53,27 @@ def tagset_header():
         for tag in tags
     ]
     return ["filename", "subcorpus", "wcount", *features]
+
+
+def tagset_labels():
+    labels = {}
+    for tag, description in TAG_ENTRY_RE.findall(
+        TAGSET.read_text(encoding="utf-8")
+    ):
+        code = f"v{int(tag.split('.')[0]):03d}"
+        if "." in tag:
+            code += f"_{tag.split('.')[1]}"
+
+        if int(tag.split('.')[0]) >= 900:
+            label = AGGREGATE_LABELS[tag.split('.')[0]]
+        else:
+            label = (
+                description.split(":", maxsplit=1)[0]
+                .strip()
+                .replace("`", "")
+            )
+        labels[code] = label
+    return labels
 
 
 def create_fixture(output_dir):
@@ -147,17 +194,27 @@ class SasTmdaContractTests(unittest.TestCase):
 
     def test_spanish_feature_labels_cover_every_tagset_column(self):
         source = SAS_SCRIPT.read_text(encoding="utf-8")
-        label_rows = FEATURE_LABEL_RE.findall(source)
-        labels = dict(label_rows)
-        expected_features = {feature.upper() for feature in tagset_header()[3:]}
+        source_lower = source.lower()
+        label_section = source[
+            source_lower.index("section 6a: feature labels"):
+            source_lower.index("section 6b: loadings tables")
+        ]
+        label_rows = FEATURE_LABEL_RE.findall(label_section)
+        labels = {feature.upper(): label for feature, label in label_rows}
+        expected_labels = {
+            feature.upper(): label for feature, label in tagset_labels().items()
+        }
 
-        self.assertEqual(len(label_rows), len(expected_features))
-        self.assertEqual(set(labels), expected_features)
+        self.assertEqual(len(label_rows), len(expected_labels))
+        self.assertEqual(labels, expected_labels)
         self.assertTrue(all(label.strip() for label in labels.values()))
-        self.assertEqual(labels["V008_1"], "Numerales cardinales")
-        self.assertEqual(labels["V056_2"], "Imperativo negativo")
+        self.assertEqual(labels["V008_1"], "determinantes numerales cardinales")
+        self.assertEqual(labels["V056_2"], "imperativo negativo")
         self.assertEqual(labels["V900"], "Agregado: artículos")
-        self.assertEqual(labels["V919"], "Fenómenos variables del español")
+        self.assertEqual(
+            labels["V919"], "Agregado: fenómenos variables del español"
+        )
+        self.assertIn("format _name_ $featurelabels.", source_lower)
 
     def test_synthetic_tmda_fixture_has_modelable_schema_and_expected_edges(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
