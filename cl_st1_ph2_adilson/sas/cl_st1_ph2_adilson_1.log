@@ -1,0 +1,594 @@
+ 
+ 1          OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 68         
+ 69         /* =====================================================================
+ 70            Phase 2, Section 4 — Spanish DFM ingestion (stage 1)
+ 71         
+ 72            Imports the three Spanish TSV matrices, checks their schema and labels,
+ 73            and prepares separate and combined WORK datasets. This stage does not
+ 74            run factor analysis, export data, archive files, or delete files.
+ 75            ===================================================================== */
+ 76         
+ 77         /* Set this to the project directory in your SAS OnDemand home. */
+ 78         %let project_root = /home/u63529080/cl_st1_ph2_adilson;
+ 79         %let input_dir = &project_root;
+ 80         
+ 81         options validvarname=any;
+ 82         
+ 83         /* Build the exact header expected from tagset_es.md and the Spanish DFM. */
+ 84         data _null_;
+ 85             length expected_header $32767;
+ 86             expected_header = catx('|', 'filename', 'subcorpus', 'wcount');
+ 87         
+ 88             do feature_number = 1 to 7;
+ 89                 expected_header = catx('|', expected_header,
+ 90                     cats('v', put(feature_number, z3.)));
+ 91             end;
+ 92             do feature_number = 1 to 4;
+ 93                 expected_header = catx('|', expected_header,
+ 94                     cats('v008_', put(feature_number, 1.)));
+ 95             end;
+ 96             do feature_number = 9 to 55;
+ 97                 expected_header = catx('|', expected_header,
+ 98                     cats('v', put(feature_number, z3.)));
+ 99             end;
+ 100            do feature_number = 1 to 2;
+ 101                expected_header = catx('|', expected_header,
+ 102                    cats('v056_', put(feature_number, 1.)));
+ 103            end;
+ 104            do feature_number = 57 to 223;
+ 105                expected_header = catx('|', expected_header,
+ 106                    cats('v', put(feature_number, z3.)));
+ 107            end;
+ 108            do feature_number = 900 to 919;
+ 109                expected_header = catx('|', expected_header,
+ 110                    cats('v', put(feature_number, z3.)));
+ 111            end;
+ 112        
+ 113            call symputx('expected_header', expected_header, 'G');
+ 114            call symputx('expected_column_count',
+ 115                countw(expected_header, '|', 'm'), 'G');
+ 116        run;
+ 
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              712.71k
+       OS Memory           19872.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        24  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     118
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           8
+       
+ 
+ 117        
+ 118        %macro validate_header(infile=, label=);
+ 119            data _null_;
+ 120                infile "&infile" obs=1 lrecl=32767 truncover;
+ 121                input;
+ 122                if translate(compress(_infile_, '0D'x), '|', '09'x)
+ 123                    ne "&expected_header" then do;
+ 124                    put "ERROR: Unexpected TSV header for &label in &infile.";
+ 125                    abort cancel;
+ 126                end;
+ 127            run;
+ 128        %mend validate_header;
+ 129        
+ 130        %macro import_dfm(dataset=, filename=, expected_subcorpus=);
+ 131            %local infile row_count duplicate_count missing_filename_count;
+ 132            %let infile = &input_dir./&filename;
+ 133        
+ 134            %if %sysfunc(fileexist("&infile")) = 0 %then %do;
+ 135                %put ERROR: Input file not found: &infile;
+ 136                %abort cancel;
+ 137            %end;
+ 138        
+ 139            %validate_header(infile=&infile, label=&expected_subcorpus);
+ 140        
+ 141            data &dataset;
+ 142                length filename $256 subcorpus $16;
+ 143                array feature_values(*)
+ 144                    v001-v007
+ 145                    v008_1-v008_4
+ 146                    v009-v055
+ 147                    v056_1-v056_2
+ 148                    v057-v223
+ 149                    v900-v919;
+ 150        
+ 151                infile "&infile"
+ 152                    dlm='09'x
+ 153                    dsd
+ 154                    firstobs=2
+ 155                    lrecl=32767
+ 156                    truncover;
+ 157        
+ 158                /* Hold each row so its field count can be checked before parsing. */
+ 159                input @;
+ 160                if countw(_infile_, '09'x, 'm') ne &expected_column_count then do;
+ 161                    put "ERROR: Incorrect column count in &filename at data row " _n_;
+ 162                    abort cancel;
+ 163                end;
+ 164        
+ 165                input
+ 166                    filename :$256.
+ 167                    subcorpus :$16.
+ 168                    wcount
+ 169                    v001-v007
+ 170                    v008_1-v008_4
+ 171                    v009-v055
+ 172                    v056_1-v056_2
+ 173                    v057-v223
+ 174                    v900-v919
+ 175                ;
+ 176        
+ 177                if subcorpus ne "&expected_subcorpus" then do;
+ 178                    put "ERROR: Unexpected subcorpus label in &filename at data row " _n_;
+ 179                    abort cancel;
+ 180                end;
+ 181                if missing(filename) or missing(wcount)
+ 182                    or nmiss(of feature_values[*]) > 0 then do;
+ 183                    put "ERROR: Missing identifier or numeric value in &filename at data row " _n_;
+ 184                    abort cancel;
+ 185                end;
+ 186            run;
+ 187        
+ 188            proc sql noprint;
+ 189                select count(*) into :row_count trimmed from &dataset;
+ 190                select count(*) into :missing_filename_count trimmed
+ 191                    from &dataset where missing(filename);
+ 192            quit;
+ 193        
+ 194            proc sql noprint;
+ 195                create table _sas_duplicate_filenames as
+ 196                    select filename, count(*) as occurrences
+ 197                    from &dataset
+ 198                    group by filename
+ 199                    having count(*) > 1;
+ 200                select count(*) into :duplicate_count trimmed
+ 201                    from _sas_duplicate_filenames;
+ 202                drop table _sas_duplicate_filenames;
+ 203            quit;
+ 204        
+ 205            %if &row_count = 0 %then %do;
+ 206                %put ERROR: No records were imported for &expected_subcorpus.;
+ 207                %abort cancel;
+ 208            %end;
+ 209            %if &missing_filename_count > 0 %then %do;
+ 210                %put ERROR: Missing document identifiers found in &expected_subcorpus.;
+ 211                %abort cancel;
+ 212            %end;
+ 213            %if &duplicate_count > 0 %then %do;
+ 214                %put ERROR: Duplicate filenames found within &expected_subcorpus.;
+ 215                %abort cancel;
+ 216            %end;
+ 217        
+ 218            %put NOTE: Imported &row_count records for &expected_subcorpus.;
+ 219        %mend import_dfm;
+ 220        
+ 221        %import_dfm(
+ 222            dataset=didactic_1,
+ 223            filename=didactic_1_counts.tsv,
+ 224            expected_subcorpus=didactic_1
+ 225        );
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/didactic_1_counts.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/didactic_1_counts.tsv,
+       Owner Name=u63529080,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=19 December 2026 05:26:12,
+       File Size (bytes)=2173146
+ 
+ NOTE: 1 record was read from the infile "/home/u63529080/cl_st1_ph2_adilson/didactic_1_counts.tsv".
+       The minimum record length was 1272.
+       The maximum record length was 1272.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              598.90k
+       OS Memory           20128.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        25  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     45
+       Page Swaps                        0
+       Voluntary Context Switches        6
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ 
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/didactic_1_counts.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/didactic_1_counts.tsv,
+       Owner Name=u63529080,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=19 December 2026 05:26:12,
+       File Size (bytes)=2173146
+ 
+ NOTE: 1953 records were read from the infile "/home/u63529080/cl_st1_ph2_adilson/didactic_1_counts.tsv".
+       The minimum record length was 565.
+       The maximum record length was 1843.
+ NOTE: The data set WORK.DIDACTIC_1 has 1953 observations and 250 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.03 seconds
+       system cpu time     0.00 seconds
+       memory              2322.87k
+       OS Memory           22948.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        26  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     441
+       Page Swaps                        0
+       Voluntary Context Switches        19
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           8712
+       
+ 
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              6895.18k
+       OS Memory           28328.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        27  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     500
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ NOTE: Table WORK._SAS_DUPLICATE_FILENAMES created, with 0 rows and 2 columns.
+ 
+ NOTE: Table WORK._SAS_DUPLICATE_FILENAMES has been dropped.
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              6857.10k
+       OS Memory           29096.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        28  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     827
+       Page Swaps                        0
+       Voluntary Context Switches        41
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ NOTE: Imported 1953 records for didactic_1
+ 226        
+ 227        %import_dfm(
+ 228            dataset=didactic_2,
+ 229            filename=didactic_2_counts.tsv,
+ 230            expected_subcorpus=didactic_2
+ 231        );
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/didactic_2_counts.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/didactic_2_counts.tsv,
+       Owner Name=u63529080,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=19 December 2026 05:26:31,
+       File Size (bytes)=2160707
+ 
+ NOTE: 1 record was read from the infile "/home/u63529080/cl_st1_ph2_adilson/didactic_2_counts.tsv".
+       The minimum record length was 1272.
+       The maximum record length was 1272.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              593.68k
+       OS Memory           23712.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        29  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     44
+       Page Swaps                        0
+       Voluntary Context Switches        5
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           8
+       
+ 
+ 
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/didactic_2_counts.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/didactic_2_counts.tsv,
+       Owner Name=u63529080,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=19 December 2026 05:26:31,
+       File Size (bytes)=2160707
+ 
+ NOTE: 1953 records were read from the infile "/home/u63529080/cl_st1_ph2_adilson/didactic_2_counts.tsv".
+       The minimum record length was 527.
+       The maximum record length was 1912.
+ NOTE: The data set WORK.DIDACTIC_2 has 1953 observations and 250 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.03 seconds
+       system cpu time     0.01 seconds
+       memory              2323.50k
+       OS Memory           24484.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        30  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     143
+       Page Swaps                        0
+       Voluntary Context Switches        18
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           8712
+       
+ 
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              6895.18k
+       OS Memory           29864.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        31  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     478
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ NOTE: Table WORK._SAS_DUPLICATE_FILENAMES created, with 0 rows and 2 columns.
+ 
+ NOTE: Table WORK._SAS_DUPLICATE_FILENAMES has been dropped.
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.01 seconds
+       memory              6857.43k
+       OS Memory           29864.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        32  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     726
+       Page Swaps                        0
+       Voluntary Context Switches        44
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ NOTE: Imported 1953 records for didactic_2
+ 232        
+ 233        %import_dfm(
+ 234            dataset=spontaneous,
+ 235            filename=spontaneous.tsv,
+ 236            expected_subcorpus=spontaneous
+ 237        );
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv,
+       Owner Name=u63529080,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=19 December 2026 05:26:46,
+       File Size (bytes)=2340301
+ 
+ NOTE: 1 record was read from the infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv".
+       The minimum record length was 1272.
+       The maximum record length was 1272.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              593.54k
+       OS Memory           23712.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        33  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     14
+       Page Swaps                        0
+       Voluntary Context Switches        5
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           8
+       
+ 
+ 
+ NOTE: The infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv" is:
+       Filename=/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv,
+       Owner Name=u63529080,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=19 December 2026 05:26:46,
+       File Size (bytes)=2340301
+ 
+ NOTE: 1953 records were read from the infile "/home/u63529080/cl_st1_ph2_adilson/spontaneous.tsv".
+       The minimum record length was 568.
+       The maximum record length was 2043.
+ NOTE: The data set WORK.SPONTANEOUS has 1953 observations and 250 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.03 seconds
+       system cpu time     0.00 seconds
+       memory              2324.26k
+       OS Memory           24484.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        34  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     118
+       Page Swaps                        0
+       Voluntary Context Switches        18
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           8712
+       
+ 
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.01 seconds
+       memory              6897.14k
+       OS Memory           29864.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        35  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     476
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ NOTE: Table WORK._SAS_DUPLICATE_FILENAMES created, with 0 rows and 2 columns.
+ 
+ NOTE: Table WORK._SAS_DUPLICATE_FILENAMES has been dropped.
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              6857.43k
+       OS Memory           29864.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        36  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     719
+       Page Swaps                        0
+       Voluntary Context Switches        39
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ NOTE: Imported 1953 records for spontaneous
+ 238        
+ 239        /* The TMDA base is didactic_1 plus spontaneous; didactic_2 stays separate. */
+ 240        data base_corpus;
+ 241            set didactic_1 spontaneous;
+ 242        run;
+ 
+ NOTE: There were 1953 observations read from the data set WORK.DIDACTIC_1.
+ NOTE: There were 1953 observations read from the data set WORK.SPONTANEOUS.
+ NOTE: The data set WORK.BASE_CORPUS has 3906 observations and 250 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.01 seconds
+       memory              5524.93k
+       OS Memory           28588.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        37  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     854
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      2
+       Block Input Operations            0
+       Block Output Operations           17416
+       
+ 
+ 243        
+ 244        /* Retain all three groups together for later group comparisons. */
+ 245        data all_subcorpora;
+ 246            set didactic_1 didactic_2 spontaneous;
+ 247        run;
+ 
+ NOTE: There were 1953 observations read from the data set WORK.DIDACTIC_1.
+ NOTE: There were 1953 observations read from the data set WORK.DIDACTIC_2.
+ NOTE: There were 1953 observations read from the data set WORK.SPONTANEOUS.
+ NOTE: The data set WORK.ALL_SUBCORPORA has 5859 observations and 250 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.01 seconds
+       memory              7159.92k
+       OS Memory           30640.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        38  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     1221
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           26120
+       
+ 
+ 248        
+ 249        proc sql;
+ 250            title "Imported document counts";
+ 251            select 'didactic_1' as dataset length=24, count(*) as documents
+ 252                from didactic_1
+ 253            union all
+ 254            select 'didactic_2' as dataset length=24, count(*) as documents
+ 255                from didactic_2
+ 256            union all
+ 257            select 'spontaneous' as dataset length=24, count(*) as documents
+ 258                from spontaneous
+ 259            union all
+ 260            select 'base_corpus' as dataset length=24, count(*) as documents
+ 261                from base_corpus
+ 262            union all
+ 263            select 'all_subcorpora' as dataset length=24, count(*) as documents
+ 264                from all_subcorpora;
+ 265        quit;
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.02 seconds
+       system cpu time     0.01 seconds
+       memory              13695.67k
+       OS Memory           37560.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        39  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     1820
+       Page Swaps                        0
+       Voluntary Context Switches        10
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ 266        
+ 267        proc freq data=all_subcorpora;
+ 268            tables subcorpus / missing;
+ 269        run;
+ 
+ NOTE: There were 5859 observations read from the data set WORK.ALL_SUBCORPORA.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              2318.46k
+       OS Memory           25256.00k
+       Timestamp           19/12/2026 08:42:02 AM
+       Step Count                        40  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     388
+       Page Swaps                        0
+       Voluntary Context Switches        24
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ 270        
+ 271        title;
+ 272        
+ 273        OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 283        

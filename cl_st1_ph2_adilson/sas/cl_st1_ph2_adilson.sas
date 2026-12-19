@@ -7,8 +7,8 @@
    ===================================================================== */
 
 /* Set this to the project directory in your SAS OnDemand home. */
-%let project_root = /home/REPLACE_WITH_SAS_ONDEMAND_USERNAME/cl_st1_ph2_adilson;
-%let input_dir = &project_root./sas;
+%let project_root = /home/u63529080/cl_st1_ph2_adilson;
+%let input_dir = &project_root;
 
 options validvarname=any;
 
