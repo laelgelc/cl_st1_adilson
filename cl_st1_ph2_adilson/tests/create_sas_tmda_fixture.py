@@ -62,7 +62,7 @@ def write_fixture(output_dir: Path):
                         "wcount": str(wcount),
                     }
                 )
-                if wcount > 0:
+                if wcount > 0 and document_index > 1:
                     latent_scores = [rng.gauss(0, 1) for _ in range(FACTOR_GROUPS)]
                     for feature_index, feature in enumerate(active_features):
                         latent_score = latent_scores[feature_index // 4]

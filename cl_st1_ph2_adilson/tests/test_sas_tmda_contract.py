@@ -13,6 +13,9 @@ SAS_SCRIPT = PHASE_DIR / "sas" / "cl_st1_ph2_adilson.sas"
 TAGSET = PHASE_DIR / "gelc_llm_taggers" / "tagset_es.md"
 FIXTURE_SCRIPT = PHASE_DIR / "tests" / "create_sas_tmda_fixture.py"
 TAG_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\.\s+", re.MULTILINE)
+FEATURE_LABEL_RE = re.compile(
+    r'^\s*"(V\d{3}(?:_\d)?)"\s*=\s*"([^"]+)"', re.MULTILINE
+)
 
 
 def tagset_header():
@@ -59,9 +62,65 @@ class SasTmdaContractTests(unittest.TestCase):
         self.assertIn("selection_status='tied'", source)
         self.assertIn("proc stdize data=tmda_score_source method=std", source)
         self.assertIn("if &score_count ne &model_count", source)
+        self.assertIn("by subcorpus filename;", source)
+        self.assertIn("vbox f&outlier_index / category=subcorpus;", source)
+        self.assertIn("if not missing(wcount) and wcount > 0;", source)
+        self.assertNotIn("if sum(of v001-v223)=0", source)
+        self.assertEqual(len(re.findall(r"proc factor data=", source)), 3)
         self.assertIn("if %sysfunc(fileexist(", source)
         self.assertIn("%let export_results = n;", source)
         self.assertNotRegex(source, r"\bproc\s+zip\b|\bfdelete\s*\(")
+
+    def test_reference_sections_include_scree_and_labelled_interpretation(self):
+        source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
+        section_markers = [
+            "section 1 — environment setup",
+            "section 2 — data ingestion",
+            "section 3 — base corpus preparation",
+            "section 4 — unrotated factor analysis",
+            "section 5 — initial rotated analysis",
+            "section 6 — final rotated factor analysis",
+            "section 6 — spanish feature labels",
+            "section 7 — scoring",
+            "section 8 — outlier identification",
+            "section 9 — corpus-wide factor boxplots",
+        ]
+        section_positions = [source.index(marker) for marker in section_markers]
+        self.assertEqual(section_positions, sorted(section_positions))
+
+        self.assertIn("scree_plot_count=%sysfunc(min(20,&scree_factor_count))", source)
+        self.assertIn("where upcase(_type_)='eigenval'", source)
+        self.assertIn("missing_scree_count > 0", source)
+        self.assertIn(
+            "series x=factor y=eigenvalue / markers datalabel=factor;", source
+        )
+        self.assertIn("proc sgplot data=tmda_scree;", source)
+        self.assertIn("data tmda_primary_loadings_labelled;", source)
+        self.assertIn("data loadtable_for_interpretation;", source)
+        self.assertIn("loading_role='tied'", source)
+        self.assertIn("loading_role='secondary'", source)
+        self.assertIn("by factor descending pole descending abs_loading;", source)
+        self.assertIn("proc export data=loadtable_for_interpretation dbms=csv", source)
+        self.assertIn("proc export data=tmda_outliers_long dbms=csv", source)
+        self.assertIn("proc export data=tmda_outlier_documents dbms=csv", source)
+        self.assertIn("tmda_preliminary_outstat.csv", source)
+        self.assertIn(
+            'fileexist("&export_dir./tmda_loadtable_for_interpretation.csv")', source
+        )
+
+    def test_spanish_feature_labels_cover_every_tagset_column(self):
+        source = SAS_SCRIPT.read_text(encoding="utf-8")
+        label_rows = FEATURE_LABEL_RE.findall(source)
+        labels = dict(label_rows)
+        expected_features = {feature.upper() for feature in tagset_header()[3:]}
+
+        self.assertEqual(len(label_rows), len(expected_features))
+        self.assertEqual(set(labels), expected_features)
+        self.assertTrue(all(label.strip() for label in labels.values()))
+        self.assertEqual(labels["V008_1"], "Numerales cardinales")
+        self.assertEqual(labels["V056_2"], "Imperativo negativo")
+        self.assertEqual(labels["V900"], "Agregado: artículos")
+        self.assertEqual(labels["V919"], "Fenómenos variables del español")
 
     def test_synthetic_tmda_fixture_has_modelable_schema_and_expected_edges(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -69,6 +128,7 @@ class SasTmdaContractTests(unittest.TestCase):
             result = create_fixture(output_dir)
             self.assertEqual(result.returncode, 0, result.stderr)
 
+            all_nonpositive_rows = 0
             for subcorpus in ("didactic_1", "didactic_2", "spontaneous"):
                 path = output_dir / f"{subcorpus}_counts.tsv"
                 with path.open(encoding="utf-8", newline="") as matrix:
@@ -78,7 +138,9 @@ class SasTmdaContractTests(unittest.TestCase):
                 self.assertEqual(reader.fieldnames, tagset_header())
                 self.assertEqual(len(rows), 60)
                 self.assertEqual({row["subcorpus"] for row in rows}, {subcorpus})
-                self.assertEqual(sum(float(row["wcount"]) <= 0 for row in rows), 1)
+                nonpositive_rows = sum(float(row["wcount"]) <= 0 for row in rows)
+                self.assertEqual(nonpositive_rows, 1)
+                all_nonpositive_rows += nonpositive_rows
                 zero_denominator_row = next(
                     row for row in rows if float(row["wcount"]) <= 0
                 )
@@ -88,7 +150,15 @@ class SasTmdaContractTests(unittest.TestCase):
                         for feature in reader.fieldnames[3:]
                     )
                 )
-                self.assertTrue(all(float(row["v900"]) > 0 for row in rows[1:]))
+                positive_denominator_zero_row = rows[1]
+                self.assertGreater(float(positive_denominator_zero_row["wcount"]), 0)
+                self.assertTrue(
+                    all(
+                        float(positive_denominator_zero_row[feature]) == 0
+                        for feature in reader.fieldnames[3:]
+                    )
+                )
+                self.assertTrue(all(float(row["v900"]) > 0 for row in rows[2:]))
                 self.assertTrue(all(float(row["wcount"]) > 0 for row in rows[1:]))
 
                 active_features = [
@@ -102,6 +172,7 @@ class SasTmdaContractTests(unittest.TestCase):
                         for feature in active_features
                     )
                 )
+            self.assertEqual(all_nonpositive_rows, 3)
 
     def test_tmda_fixture_generator_refuses_overwrite(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
