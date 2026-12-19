@@ -1374,7 +1374,7 @@ quit;
 
 /* Adding metadata */
 DATA base_corpus_meta;
-    SET &project ;
+    SET base_corpus ;
 RUN;
 
 
@@ -1460,7 +1460,7 @@ RUN;
 ODS EXCLUDE NONE;
 ods html file="&whereisit/&myfolder/corpus_size.html";
 
-proc means data=&project n sum mean min max stddev;
+proc means data=base_corpus n sum mean min max stddev;
     var wcount;
 run;
 
@@ -1670,7 +1670,7 @@ ODS EXCLUDE ALL;
    ZIP OUTPUT FILES
    ========================================================================== */
 
-%let addcntzip = /home/u63529080/zip/output_base_corpus.zip;
+%let addcntzip = /home/u63529080/zip/output_&project..zip;
 
 FILENAME temp "&addcntzip";
 
