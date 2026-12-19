@@ -23,7 +23,7 @@ options validvarname=any;
 /* Extraction & cutoff parameters */
 /* NOTE: Section 6 currently contains loading-selection logic hard-coded
    for exactly 9 factors. If &extractfactors changes, revise Section 6. */
-%let extractfactors = 9 ;
+%let extractfactors = 5 ;
 %let factorvars = f1-f&extractfactors ;
 %let minloading = .3 ;
 %let communalcutoff = .15 ;
@@ -517,7 +517,7 @@ ODS EXCLUDE ALL;
    Preliminary rotated factor analysis.
 
    This diagnostic rotated analysis uses the low-communality-filtered,
-   summary-free, zero-variance-filtered dataset: &project._no_low_c.
+   summary-free, zero-variance-filtered dataset: base_corpus_no_low_c.
 
    Because rotate=promax requests an oblique rotation, the rotated factor
    pattern is read from _TYPE_="PATTERN".
@@ -528,7 +528,7 @@ OPTIONS VALIDVARNAME=ANY;
 
 proc factor
 OUTSTAT = rotated
-data=&project._no_low_c
+data=base_corpus_no_low_c
 method=principal
 scree
 msa
@@ -567,12 +567,12 @@ run;
    3. removing zero-variance variables; and
    4. removing variables below the communality cutoff.
 
-   The dataset name &project._sum_check is retained because later sections of
+   The dataset name base_corpus_sum_check is retained because later sections of
    the original TMDA pipeline refer to it.
    -------------------------------------------------------------------------- */
 
-data &project._sum_check ;
-    set &project._no_low_c ;
+data base_corpus_sum_check ;
+    set base_corpus_no_low_c ;
 run;
 
 
@@ -586,7 +586,7 @@ ods trace on;
 
 proc factor
 OUTSTAT = rotatedfinal
-data=&project._sum_check
+data=base_corpus_sum_check
 method=principal
 scree
 msa
@@ -1375,7 +1375,7 @@ quit;
 
 
 /* Adding metadata */
-DATA &project._meta;
+DATA base_corpus_meta;
     SET &project ;
 RUN;
 
@@ -1395,7 +1395,7 @@ ODS EXCLUDE ALL;
 
 /* Standardize the same feature set used in the final factor model.
 
-   The dataset &project._sum_check excludes:
+   The dataset base_corpus_sum_check excludes:
    - wcount;
    - summary variables v900-v919;
    - zero-variance variables;
@@ -1403,7 +1403,7 @@ ODS EXCLUDE ALL;
 
    Character metadata variables such as filename are retained
    automatically and are not standardized. */
-PROC STDIZE DATA=&project._sum_check METHOD=STD OUT=mdz OUTSTAT=meta_stats;
+PROC STDIZE DATA=base_corpus_sum_check METHOD=STD OUT=mdz OUTSTAT=meta_stats;
     var _NUMERIC_ ;
 RUN;
 
@@ -1474,14 +1474,14 @@ ODS EXCLUDE ALL;
 PROC EXPORT
     DATA=WORK.scores
     DBMS=CSV
-    OUTFILE="&whereisit/&myfolder/&project._scores.csv"
+    OUTFILE="&whereisit/&myfolder/base_corpus_scores.csv"
     REPLACE;
 RUN;
 
 PROC EXPORT
     DATA=WORK.scores_only
     DBMS=CSV
-    OUTFILE="&whereisit/&myfolder/&project._scores_only.csv"
+    OUTFILE="&whereisit/&myfolder/base_corpus_scores_only.csv"
     REPLACE;
 RUN;
 
@@ -1565,12 +1565,12 @@ run;
 
 
 /* Create outlier-trimmed dataset */
-data &project._no_outliers;
+data base_corpus_no_outliers;
     set scores_combined;
 run;
 
 proc sql;
-    delete from &project._no_outliers as a
+    delete from base_corpus_no_outliers as a
     where exists (
         select 1
         from outliers_to_del as b
@@ -1622,12 +1622,12 @@ RUN;
 /* ------------------------------------------------------------------------- */
 /* The bypass is intentionally active in this analysis.                       */
 /*                                                                           */
-/* Therefore, &project._no_outliers is overwritten with the full scored       */
+/* Therefore, base_corpus_no_outliers is overwritten with the full scored       */
 /* corpus, and outliers are retained in the final boxplots and              */
 /* ranking workflow.                                                         */
 /* ========================================================================= */
 
-data &project._no_outliers;
+data base_corpus_no_outliers;
     set scores_combined;
 run;
 
@@ -1636,7 +1636,7 @@ run;
    SECTION 9: CORPUS-WIDE FACTOR BOXPLOTS
    ========================================================================== */
 
-/* Because the outlier bypass is active, &project._no_outliers currently
+/* Because the outlier bypass is active, base_corpus_no_outliers currently
    contains the full scored corpus, including outliers. */
 
 /* Boxplots across the entire corpus */
@@ -1652,7 +1652,7 @@ ODS EXCLUDE NONE;
 
     title "Corpus-wide boxplot of f&i";
 
-    proc sgplot data=&project._no_outliers;
+    proc sgplot data=base_corpus_no_outliers;
         vbox f&i;
         yaxis label="Factor &i score";
     run;
@@ -1672,7 +1672,7 @@ ODS EXCLUDE ALL;
    ZIP OUTPUT FILES
    ========================================================================== */
 
-%let addcntzip = /home/u63529080/zip/output_&project..zip;
+%let addcntzip = /home/u63529080/zip/output_base_corpus.zip;
 
 FILENAME temp "&addcntzip";
 
