@@ -82,7 +82,7 @@ run;
 
 %macro import_dfm(dataset=, filename=, expected_subcorpus=);
     %local infile row_count duplicate_count missing_filename_count;
-    %let infile = &input_dir./&filename;
+    %let infile = &whereisit/&myfolder./&filename;
 
     %if %sysfunc(fileexist("&infile")) = 0 %then %do;
         %put ERROR: Input file not found: &infile;
@@ -270,10 +270,10 @@ RUN;
    v900-v919 are excluded from factor extraction.
    -------------------------------------------------------------------------- */
 
-DATA &project._no_sum_v (
+DATA base_corpus_no_sum_v (
     DROP = wcount v900-v919
 );
-    SET &project;
+    SET base_corpus;
 RUN;
 
 
@@ -290,7 +290,7 @@ RUN;
 
 ODS EXCLUDE ALL;
 
-PROC MEANS DATA=&project._no_sum_v NOPRINT;
+PROC MEANS DATA=base_corpus_no_sum_v NOPRINT;
     VAR _NUMERIC_;
     OUTPUT OUT=variance_check(DROP=_TYPE_ _FREQ_) STD=;
 RUN;
@@ -314,16 +314,16 @@ QUIT;
 
     %if %superq(zerovar) ne %then %do;
 
-        DATA &project._factor_input;
-            SET &project._no_sum_v;
+        DATA base_corpus_factor_input;
+            SET base_corpus_no_sum_v;
             DROP &zerovar;
         RUN;
 
     %end;
     %else %do;
 
-        DATA &project._factor_input;
-            SET &project._no_sum_v;
+        DATA base_corpus_factor_input;
+            SET base_corpus_no_sum_v;
         RUN;
 
         %put NOTE: No zero-variance variables found.;
@@ -358,7 +358,7 @@ ODS EXCLUDE ALL;
 /* Unrotated Factor Analysis without metadata, summary, or zero-variance
    variables, before dropping low-communality variables.
 
-   The input dataset &project._factor_input excludes wcount, all 9xx summary
+   The input dataset base_corpus_factor_input excludes wcount, all 9xx summary
    variables (v900-v919), and any zero-variance variables detected above. */
 OPTIONS VALIDVARNAME=ANY;
 
@@ -368,7 +368,7 @@ ods trace on;
 
 proc factor
 OUTSTAT=fout
-data=&project._factor_input
+data=base_corpus_factor_input
 method=principal scree
 mineigen=0
 nfactors=100
@@ -399,7 +399,7 @@ run;
    Robustness note:
    &names is explicitly initialized before PROC SQL. If no variables fall below
    the cutoff, &names remains empty. The macro below then creates
-   &project._no_low_c without issuing an empty DROP statement. */
+   base_corpus_no_low_c without issuing an empty DROP statement. */
 %let names=;
 
 proc sql noprint;
@@ -414,20 +414,20 @@ quit;
 
     %if %superq(names) ne %then %do;
 
-        data &project._no_low_c ;
-            set &project._factor_input ;
+        data base_corpus_no_low_c ;
+            set base_corpus_factor_input ;
             drop &names;
         run;
 
     %end;
     %else %do;
 
-        data &project._no_low_c ;
-            set &project._factor_input ;
+        data base_corpus_no_low_c ;
+            set base_corpus_factor_input ;
         run;
 
         %put NOTE: No variables had communalities below &communalcutoff..;
-        %put NOTE: Dataset &project._no_low_c created without dropping variables.;
+        %put NOTE: Dataset base_corpus_no_low_c created without dropping variables.;
 
     %end;
 
