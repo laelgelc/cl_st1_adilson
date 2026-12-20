@@ -7,9 +7,38 @@
    ========================================================================== */
 
 %let project = cl_st1_ph2_adilson ;
-%let myfolder = &project ;
+%let inputfolder = &project ;
+%let referencefolder = &project._base_reference ;
+%let myfolder = &project._additive_step3 ;
 %let sasusername = u63529080 ;
 %let whereisit = /home/&sasusername ;  /* Online */
+
+/* Additive scoring must never write into the input or reference folders. */
+%macro validate_output_folder_names;
+    %if %upcase(&myfolder) = %upcase(&inputfolder) or
+        %upcase(&myfolder) = %upcase(&referencefolder) %then %do;
+        %put ERROR: The additive output folder must be separate from input and reference folders.;
+        %abort cancel;
+    %end;
+%mend validate_output_folder_names;
+%validate_output_folder_names;
+
+%macro verify_directory(dirname=, label=);
+    data _null_;
+        rc=filename('verifydir', "&whereisit/&dirname");
+        did=dopen('verifydir');
+        if did=0 then do;
+            put "ERROR: Create the &label directory &whereisit/&dirname before running this programme.";
+            abort cancel;
+        end;
+        rc=dclose(did);
+        rc=filename('verifydir');
+    run;
+%mend verify_directory;
+
+%verify_directory(dirname=&inputfolder, label=input);
+%verify_directory(dirname=&referencefolder, label=base-reference);
+%verify_directory(dirname=&myfolder, label=additive-output);
 
 libname gelc "&whereisit/&myfolder";
 
@@ -27,6 +56,15 @@ options validvarname=any;
 %let factorvars = f1-f&extractfactors ;
 %let minloading = .3 ;
 %let communalcutoff = .15 ;
+%let score_tolerance = 0.00000005 ;
+
+%macro validate_factor_count;
+    %if &extractfactors ne 5 %then %do;
+        %put ERROR: The additive reference exports contain the accepted five-factor solution.;
+        %abort cancel;
+    %end;
+%mend validate_factor_count;
+%validate_factor_count;
 
 
 /* =====================================================================
@@ -82,7 +120,7 @@ run;
 
 %macro import_dfm(dataset=, filename=, expected_subcorpus=);
     %local infile row_count duplicate_count missing_filename_count;
-    %let infile = &whereisit/&myfolder./&filename;
+    %let infile = &whereisit/&inputfolder./&filename;
 
     %if %sysfunc(fileexist("&infile")) = 0 %then %do;
         %put ERROR: Input file not found: &infile;
@@ -1391,7 +1429,7 @@ ODS EXCLUDE ALL;
 
 /* Automatic scoring */
 
-/* Standardize the same feature set used in the final factor model.
+/* Standardise the same base-only feature set used in the final factor model.
 
    The dataset base_corpus_sum_check excludes:
    - wcount;
@@ -1399,26 +1437,43 @@ ODS EXCLUDE ALL;
    - zero-variance variables;
    - low-communality variables.
 
-   Character metadata variables such as filename are retained
-   automatically and are not standardized. */
-PROC STDIZE DATA=base_corpus_sum_check METHOD=STD OUT=mdz OUTSTAT=meta_stats;
-    var _NUMERIC_ ;
-RUN;
+   Character metadata variables such as filename and subcorpus are retained
+   automatically and are not standardised. */
+proc sql noprint;
+    select name into :score_feature_list separated by ' '
+    from dictionary.columns
+    where libname='WORK'
+        and memname='BASE_CORPUS_SUM_CHECK'
+        and type='num'
+    order by varnum;
+quit;
+
+%macro require_score_features;
+    %if %superq(score_feature_list) = %then %do;
+        %put ERROR: No numeric base features are available for scoring.;
+        %abort cancel;
+    %end;
+%mend require_score_features;
+%require_score_features;
+
+proc stdize data=base_corpus_sum_check method=std out=mdz outstat=meta_stats;
+    var &score_feature_list;
+run;
 
 
-/* Factor scores */
+/* Factor scores: unit-weighted signed primary features. */
 data rotated4;
     set rotated3;
     if loaded = 1;
 run;
 
 proc sort data=rotated4;
-    by factor ;
+    by factor;
 run;
 
 proc transpose data=rotated4 out=score;
-    by factor ;
-    id _NAME_ ;
+    by factor;
+    id _NAME_;
     var pole;
 run;
 
@@ -1430,7 +1485,7 @@ data score;
 run;
 
 
-/* Score the corpus */
+/* Score the base corpus with base-derived statistics. */
 proc score data=mdz score=score out=scores;
 run;
 
@@ -1438,22 +1493,387 @@ proc sort data=scores;
     by filename;
 run;
 
+data scores_only (keep=filename &factorvars);
+    set scores;
+run;
 
-/* Keep only the columns needed for interpretation/statistical testing */
-DATA scores_only
-    (KEEP = filename &factorvars);
-    SET scores;
-RUN;
+/* These datasets intentionally remain base-only for the reference workflow. */
+data base_scores_by_subcorpus (keep=filename subcorpus &factorvars);
+    set scores;
+run;
+
+data scores_combined;
+    set scores;
+run;
+
+data scores_only_combined;
+    set scores_only;
+run;
 
 
-/* Preserve downstream dataset names used by Section 8 */
-DATA scores_combined;
-    SET scores;
-RUN;
+/* --------------------------------------------------------------------------
+   Validate the realised base solution against the preserved SAS exports.
 
-DATA scores_only_combined;
-    SET scores_only;
-RUN;
+   Do not score didactic_2 unless the rotated primary assignments and base
+   document scores reproduce the reference exports. The two score checks use
+   the original METHOD=STD run and a separate METHOD=IN(meta_stats) projection.
+   -------------------------------------------------------------------------- */
+
+%macro require_reference_file(filename=);
+    %if %sysfunc(fileexist("&whereisit/&referencefolder/&filename")) = 0 %then %do;
+        %put ERROR: Required base reference export is missing: &whereisit/&referencefolder/&filename;
+        %abort cancel;
+    %end;
+%mend require_reference_file;
+
+%require_reference_file(filename=rotated.csv);
+%require_reference_file(filename=base_corpus_scores_only.csv);
+
+%macro import_and_validate_reference_exports;
+    proc import datafile="&whereisit/&referencefolder/rotated.csv"
+        out=reference_rotated dbms=csv replace;
+        getnames=yes;
+        guessingrows=max;
+    run;
+    %if &syserr ne 0 %then %do;
+        %put ERROR: Could not import the saved rotated.csv reference.;
+        %abort cancel;
+    %end;
+
+    proc import datafile="&whereisit/&referencefolder/base_corpus_scores_only.csv"
+        out=reference_scores dbms=csv replace;
+        getnames=yes;
+        guessingrows=max;
+    run;
+    %if &syserr ne 0 %then %do;
+        %put ERROR: Could not import the saved base_corpus_scores_only.csv reference.;
+        %abort cancel;
+    %end;
+
+    proc sql noprint;
+        select count(*) into :reference_assignment_numeric_columns trimmed
+        from dictionary.columns
+        where libname='WORK' and memname='REFERENCE_ROTATED'
+            and upcase(name) in ('LOADED', 'POLE') and type='num';
+        select count(*) into :reference_assignment_character_columns trimmed
+        from dictionary.columns
+        where libname='WORK' and memname='REFERENCE_ROTATED'
+            and upcase(name) in ('_NAME_', 'FACTOR') and type='char';
+        select count(*) into :reference_score_numeric_columns trimmed
+        from dictionary.columns
+        where libname='WORK' and memname='REFERENCE_SCORES'
+            and upcase(name) in ('F1', 'F2', 'F3', 'F4', 'F5') and type='num';
+        select count(*) into :reference_score_identifier_columns trimmed
+        from dictionary.columns
+        where libname='WORK' and memname='REFERENCE_SCORES'
+            and upcase(name)='FILENAME' and type='char';
+    quit;
+
+    %if &reference_assignment_numeric_columns ne 2
+        or &reference_assignment_character_columns ne 2
+        or &reference_score_numeric_columns ne 5
+        or &reference_score_identifier_columns ne 1 %then %do;
+        %put ERROR: Base reference exports have missing or incompatible columns.;
+        %abort cancel;
+    %end;
+%mend import_and_validate_reference_exports;
+%import_and_validate_reference_exports;
+
+data reference_assignments;
+    set reference_rotated;
+    if loaded=1;
+    length feature $32 reference_factor $8;
+    feature=strip(_name_);
+    reference_factor=lowcase(strip(factor));
+    reference_pole=pole;
+    keep feature reference_factor reference_pole;
+run;
+
+data current_assignments;
+    set rotated4;
+    length feature $32 current_factor $8;
+    feature=strip(_name_);
+    current_factor=lowcase(strip(factor));
+    current_pole=pole;
+    keep feature current_factor current_pole;
+run;
+
+proc sort data=reference_assignments;
+    by feature;
+run;
+
+proc sort data=current_assignments;
+    by feature;
+run;
+
+data assignment_mismatches;
+    merge current_assignments(in=current)
+          reference_assignments(in=reference);
+    by feature;
+    assignment_mismatch=0;
+    if not (current and reference) then assignment_mismatch=1;
+    else if current_factor ne reference_factor
+        or current_pole ne reference_pole then assignment_mismatch=1;
+    if assignment_mismatch;
+run;
+
+proc sql noprint;
+    select count(*), count(distinct feature)
+        into :current_assignment_rows trimmed,
+             :current_assignment_unique trimmed
+    from current_assignments;
+    select count(*), count(distinct feature)
+        into :reference_assignment_rows trimmed,
+             :reference_assignment_unique trimmed
+    from reference_assignments;
+    select count(*) into :assignment_mismatch_count trimmed
+    from assignment_mismatches;
+    select count(*), count(distinct filename)
+        into :reference_score_rows trimmed,
+             :reference_score_unique trimmed
+    from reference_scores;
+quit;
+
+%macro evaluate_assignment_validation;
+    %global assignment_validation_failed;
+    %let assignment_validation_failed=0;
+    %if &assignment_mismatch_count ne 0
+        or &current_assignment_rows ne &reference_assignment_rows
+        or &current_assignment_unique ne &current_assignment_rows
+        or &reference_assignment_unique ne &reference_assignment_rows %then
+        %let assignment_validation_failed=1;
+%mend evaluate_assignment_validation;
+%evaluate_assignment_validation;
+
+/* Reapply the saved base statistics to base documents independently. */
+proc stdize data=base_corpus_sum_check method=in(meta_stats)
+    out=base_mdz_reprojected;
+    var &score_feature_list;
+run;
+
+proc score data=base_mdz_reprojected score=score
+    out=base_reprojected_scores;
+run;
+
+data base_reprojected_scores_only (keep=filename f1-f5);
+    set base_reprojected_scores;
+run;
+
+proc sort data=reference_scores out=reference_scores_sorted;
+    by filename;
+run;
+
+%macro compare_score_table(data=, tag=);
+    %global &tag._rows &tag._unique &tag._mismatch_count;
+    proc sql noprint;
+        select count(*), count(distinct filename)
+            into :&tag._rows trimmed, :&tag._unique trimmed
+        from &data;
+    quit;
+
+    proc sort data=&data out=score_current_&tag;
+        by filename;
+    run;
+
+    data score_mismatches_&tag;
+        merge score_current_&tag(in=current
+                rename=(f1=current_f1 f2=current_f2 f3=current_f3
+                        f4=current_f4 f5=current_f5))
+              reference_scores_sorted(in=reference
+                rename=(f1=reference_f1 f2=reference_f2 f3=reference_f3
+                        f4=reference_f4 f5=reference_f5));
+        by filename;
+        array current_values[5] current_f1-current_f5;
+        array reference_values[5] reference_f1-reference_f5;
+        score_mismatch=0;
+        if not (current and reference) then score_mismatch=1;
+        else do factor_index=1 to dim(current_values);
+            if missing(current_values[factor_index])
+                or missing(reference_values[factor_index])
+                or abs(current_values[factor_index]
+                    - reference_values[factor_index]) > &score_tolerance
+                then score_mismatch=1;
+        end;
+        if score_mismatch;
+    run;
+
+    proc sql noprint;
+        select count(*) into :&tag._mismatch_count trimmed
+        from score_mismatches_&tag;
+    quit;
+%mend compare_score_table;
+
+%compare_score_table(data=scores_only, tag=standard);
+%compare_score_table(data=base_reprojected_scores_only, tag=reprojected);
+
+%macro evaluate_score_validation;
+    %global standard_validation_failed
+            reprojected_validation_failed
+            score_validation_failed;
+    %let standard_validation_failed=0;
+    %if &standard_mismatch_count ne 0
+        or &standard_rows ne &reference_score_rows
+        or &standard_unique ne &standard_rows
+        or &reference_score_unique ne &reference_score_rows %then
+        %let standard_validation_failed=1;
+
+    %let reprojected_validation_failed=0;
+    %if &reprojected_mismatch_count ne 0
+        or &reprojected_rows ne &reference_score_rows
+        or &reprojected_unique ne &reprojected_rows %then
+        %let reprojected_validation_failed=1;
+
+    %let score_validation_failed=0;
+    %if &standard_validation_failed ne 0
+        or &reprojected_validation_failed ne 0 %then
+        %let score_validation_failed=1;
+%mend evaluate_score_validation;
+%evaluate_score_validation;
+
+data base_reference_validation;
+    length check $48 status $8;
+    check='Primary feature assignments';
+    reference_rows=&reference_assignment_rows;
+    current_rows=&current_assignment_rows;
+    mismatches=&assignment_mismatch_count;
+    tolerance=.;
+    if &assignment_validation_failed=0 then status='PASS';
+    else status='FAIL';
+    output;
+
+    check='Base scores, METHOD=STD';
+    reference_rows=&reference_score_rows;
+    current_rows=&standard_rows;
+    mismatches=&standard_mismatch_count;
+    tolerance=&score_tolerance;
+    if &standard_validation_failed=0 then status='PASS';
+    else status='FAIL';
+    output;
+
+    check='Base reprojection, METHOD=IN';
+    reference_rows=&reference_score_rows;
+    current_rows=&reprojected_rows;
+    mismatches=&reprojected_mismatch_count;
+    tolerance=&score_tolerance;
+    if &reprojected_validation_failed=0 then status='PASS';
+    else status='FAIL';
+    output;
+run;
+
+proc export data=base_reference_validation dbms=csv
+    outfile="&whereisit/&myfolder/base_reference_validation.csv" replace;
+run;
+
+proc export data=current_assignments dbms=csv
+    outfile="&whereisit/&myfolder/base_feature_assignments.csv" replace;
+run;
+
+proc export data=meta_stats dbms=csv
+    outfile="&whereisit/&myfolder/base_feature_statistics.csv" replace;
+run;
+
+proc export data=score dbms=csv
+    outfile="&whereisit/&myfolder/base_signed_score_coefficients.csv" replace;
+run;
+
+%macro export_reference_mismatches;
+    %if &assignment_mismatch_count ne 0 %then %do;
+        proc export data=assignment_mismatches dbms=csv
+            outfile="&whereisit/&myfolder/feature_assignment_mismatches.csv" replace;
+        run;
+    %end;
+
+    %if &standard_mismatch_count ne 0 %then %do;
+        proc export data=score_mismatches_standard dbms=csv
+            outfile="&whereisit/&myfolder/base_score_mismatches_method_std.csv" replace;
+        run;
+    %end;
+
+    %if &reprojected_mismatch_count ne 0 %then %do;
+        proc export data=score_mismatches_reprojected dbms=csv
+            outfile="&whereisit/&myfolder/base_score_mismatches_method_in.csv" replace;
+        run;
+    %end;
+%mend export_reference_mismatches;
+%export_reference_mismatches;
+
+%macro stop_if_reference_differs;
+    %if &assignment_validation_failed ne 0 or &score_validation_failed ne 0 %then %do;
+        %put ERROR: Base assignments or scores differ from the preserved reference. Additive scoring has been stopped.;
+        %abort cancel;
+    %end;
+%mend stop_if_reference_differs;
+
+%stop_if_reference_differs;
+
+
+/* --------------------------------------------------------------------------
+   Additive projection of didactic_2 onto the validated base dimensions.
+   Use the base means and sample standard deviations in meta_stats, and the
+   unchanged signed primary-feature coefficients in score.
+   -------------------------------------------------------------------------- */
+
+data didactic2_score_source;
+    set all_subcorpora;
+    where subcorpus='didactic_2';
+    keep filename subcorpus &score_feature_list;
+run;
+
+proc sql noprint;
+    select count(*), count(distinct filename)
+        into :didactic2_rows trimmed, :didactic2_unique trimmed
+    from didactic2_score_source;
+quit;
+
+%macro validate_didactic2_count;
+    %if &didactic2_rows ne 1953 or &didactic2_unique ne &didactic2_rows %then %do;
+        %put ERROR: didactic_2 must contain 1,953 unique documents. Additive scoring has been stopped.;
+        %abort cancel;
+    %end;
+%mend validate_didactic2_count;
+%validate_didactic2_count;
+
+proc stdize data=didactic2_score_source method=in(meta_stats)
+    out=didactic2_mdz;
+    var &score_feature_list;
+run;
+
+proc score data=didactic2_mdz score=score out=didactic2_scores;
+run;
+
+data didactic2_scores_only (keep=filename subcorpus &factorvars);
+    set didactic2_scores;
+run;
+
+/* Keep the base diagnostic datasets unchanged; this is the additive export. */
+data additive_scores;
+    set base_scores_by_subcorpus didactic2_scores_only;
+run;
+
+proc sql;
+    create table additive_register_means as
+    select subcorpus,
+           count(*) as document_count,
+           mean(f1) as f1_mean,
+           mean(f2) as f2_mean,
+           mean(f3) as f3_mean,
+           mean(f4) as f4_mean,
+           mean(f5) as f5_mean
+    from additive_scores
+    group by subcorpus;
+quit;
+
+proc export data=didactic2_scores_only dbms=csv
+    outfile="&whereisit/&myfolder/didactic_2_additive_scores.csv" replace;
+run;
+
+proc export data=additive_scores dbms=csv
+    outfile="&whereisit/&myfolder/additive_scores_all_subcorpora.csv" replace;
+run;
+
+proc export data=additive_register_means dbms=csv
+    outfile="&whereisit/&myfolder/additive_register_means.csv" replace;
+run;
 
 
 /* Overview of corpus */
@@ -1664,136 +2084,5 @@ ODS EXCLUDE NONE;
 %create_boxplots(&extractfactors);
 
 ODS EXCLUDE ALL;
-
-
-/* ==========================================================================
-   ZIP OUTPUT FILES
-   ========================================================================== */
-
-%let addcntzip = /home/u63529080/zip/output_&project..zip;
-
-FILENAME temp "&addcntzip";
-
-DATA _NULL_;
-  rc=FDELETE('temp');
-RUN;
-
-data filelist;
-run;
-
-data filelist;
-  length root dname $ 2048 filename $ 256 dir level 8;
-  input root;
-  retain filename dname ' ' level 0 dir 1;
-cards4;
-/home/u63529080/cl_st1_ph2_adilson
-;;;;
-run;
-
-data filelist;
-  modify filelist;
-  rc1=filename('tmp',catx('/',root,dname,filename));
-  rc2=dopen('tmp');
-  dir = 1 & rc2;
-
-  if dir then do;
-      dname=catx('/',dname,filename);
-      filename=' ';
-  end;
-
-  replace;
-
-  if dir;
-
-  level=level+1;
-
-  do i=1 to dnum(rc2);
-    filename=dread(rc2,i);
-    output;
-  end;
-
-  rc3=dclose(rc2);
-run;
-
-proc sort data=filelist;
-  by root dname filename;
-run;
-
-proc print data=filelist;
-run;
-
-data _null_;
-
-  set filelist;
-
-  if dir=0;
-
-  rc1=filename("in" , catx('/',root,dname,filename), "disk", "lrecl=1 recfm=n");
-  rc1txt=sysmsg();
-
-  rc2=filename(
-      "out",
-      "&addcntzip.",
-      "ZIP",
-      "lrecl=1 recfm=n member='" !! catx('/',dname,filename) !! "'"
-  );
-  rc2txt=sysmsg();
-
-  do _N_ = 1 to 6;
-    rc3=fcopy("in","out");
-    rc3txt=sysmsg();
-
-    if fexist("out") then leave;
-    else sleeprc=sleep(0.5,1);
-  end;
-
-  rc4=fexist("out");
-  rc4txt=sysmsg();
-
-  put _N_ @12 (rc:) (=);
-
-run;
-
-
-/* Delete top-level png, html, tsv, and csv files after zipping.
-
-   Note:
-   This cleanup scans only &whereisit/&myfolder, not subdirectories.
-   Input files stored in subdirectories are not deleted by this step. */
-
-%let path=&whereisit/&myfolder;
-
-FILENAME _folder_ "%bquote(&path.)";
-
-data filenames(keep=memname);
-  handle=dopen( '_folder_' );
-
-  if handle > 0 then do;
-    count=dnum(handle);
-
-    do i=1 to count;
-      memname=dread(handle,i);
-
-      if scan(memname, 2, '.')='png'
-      OR scan(memname, 2, '.')='html'
-      OR scan(memname, 2, '.')='tsv'
-      OR scan(memname, 2, '.')='csv'
-      then output filenames;
-    end;
-  end;
-
-  rc=dclose(handle);
-run;
-
-filename _folder_ clear;
-
-data _null_;
-set filenames;
-fname = 'todelete';
-rc = filename(fname, quote(cats("&path",'/',memname)));
-rc = fdelete(fname);
-rc = filename(fname);
-run;
-
 
 /* END OF PROGRAM */

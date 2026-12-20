@@ -130,7 +130,7 @@ The tagged corpus has three subcorpora with 1,953 files each. The warning manife
 
 ## 4. Run SAS
 
-Run `sas/cl_st1_ph2_adilson.sas` in SAS OnDemand for Academics after confirming that the three input matrices are present under the configured `&whereisit/&myfolder` path. The researcher reports that the latest execution went well. The comparison below is a static review against the reference script; neither it nor the reported successful execution independently validates the factor solution or its interpretation.
+The working copy `sas/cl_st1_ph2_adilson.sas` now contains the additive extension described below. The researcher reports that the earlier base-corpus execution went well. The comparison below is a static review against the reference script; neither it nor the reported execution independently validates the factor solution or its interpretation.
 
 ### Step 2 milestone: adaptation of the reference TMDA
 
@@ -140,9 +140,31 @@ The Spanish script retains `v062` and drops passive subtype features `v142` and 
 
 One deliberate model-setting difference remains: the Spanish script configures five rotated factors, while the reference configures four. Both scripts request up to 100 factors in the exploratory unrotated analysis; the five-versus-four setting is not selected automatically and should be justified for the Spanish data. The earlier reviewed log recorded completion of that unrotated procedure without the previous singular-correlation failure, but it stopped before demonstrating the communality cutoff and later stages. It also noted that the `W.D` format was too small and printed decimals might be shifted; inspect the HTML output before interpreting numeric results.
 
-The comparison also identified shared implementation limitations. Factor assignment is hard-coded to inspect only factors 1–9, and exact ties for the strongest loading are left without a primary factor. Both scripts retain outliers in their final corpus-wide boxplots; these are not group-specific subcorpus visualisations. Both cleanup blocks delete `WORK` tables whose names begin with `TEMP_`, including tables not necessarily created by the current run. Their archive cleanup also attempts to delete top-level outputs after zipping without first verifying the archive. Review the script's output and cleanup behaviour before rerunning: the manifest exports and `base_corpus.csv`/`all_subcorpora.csv` use `REPLACE`, and HTML/CSV outputs may be overwritten or collide if the configured output directories are shared.
+The comparison also identified shared limitations in the original scripts: factor assignment is hard-coded to inspect only factors 1–9, and exact ties for the strongest loading are left without a primary factor. Both retain outliers in their final corpus-wide boxplots; these are not group-specific subcorpus visualisations. Both also delete `WORK` tables whose names begin with `TEMP_`, including tables not necessarily created by the current run. The preserved base script still has its archive-and-delete block; that block has been removed from the additive working copy. The additive copy uses distinct input, reference and output folders, but its `REPLACE` exports and HTML/PNG outputs will overwrite matching files in its dedicated output folder.
 
-The local count matrices show the exact passive-feature dependency described above, but uploaded files should still be confirmed to match them. The researcher-reported latest run has not been independently reviewed; neither the final selected dimensions nor interpretation are validated here. Complete and inspect the rotated step 2 results before proceeding to additive TMDA of `didactic_2` (step 3), group ANOVA and exported results (step 4), and subcorpus-specific boxplots and mosaics (step 5). The existing corpus-wide boxplots do not complete step 5.
+The local count matrices show the exact passive-feature dependency described above, but uploaded files should still be confirmed to match them. The researcher-reported latest run has not been independently reviewed; neither the final selected dimensions nor interpretation are validated here. The additive programme below checks the newly generated base assignments and scores against saved reference exports, but this reproducibility check does not itself validate the dimensions linguistically. The existing corpus-wide boxplots do not complete step 5.
+
+### Step 3: additive projection of `didactic_2` (implemented, not run)
+
+The programme keeps the TMDA base as `didactic_1` plus `spontaneous`. It derives means and sample standard deviations from the same base feature set used for scoring, applies those saved base statistics to `didactic_2` with `PROC STDIZE METHOD=IN(meta_stats)`, and scores it with the unchanged signed primary-feature coefficients. It does not refit the factor model on `didactic_2` or on all three subcorpora. Register means are arithmetic means of document scores grouped by `subcorpus`.
+
+Before additive projection, the programme compares the regenerated primary feature assignments (feature, factor and pole) with `rotated.csv`, then checks base document scores against `base_corpus_scores_only.csv` by filename. The standardised base run and an independent `METHOD=IN(meta_stats)` base reprojection must both match all five reference scores within absolute tolerance `0.00000005`; row counts, unique filenames and assignments must also match. If any check fails, the programme exports `base_reference_validation.csv` and stops before scoring `didactic_2`. The saved statistics, selected assignments and signed coefficients are exported for audit.
+
+#### Prerequisites and safeguards
+
+The SAS program is run in SAS OnDemand for Academics, not from a local shell. Confirm that permissions allow the research matrices and reference exports to be uploaded to SAS OnDemand. Create these three distinct directories under `/home/&sasusername/` (or change the macros in the SAS file without making them overlap):
+
+- `cl_st1_ph2_adilson/` — the three count matrices `didactic_1_counts.tsv`, `didactic_2_counts.tsv` and `spontaneous_counts.tsv`.
+- `cl_st1_ph2_adilson_base_reference/` — copies of the preserved `rotated.csv` and `base_corpus_scores_only.csv` from `sas_base_corpus/output_cl_st1_ph2_adilson/`.
+- `cl_st1_ph2_adilson_additive_step3/` — the additive run's dedicated output directory.
+
+The programme checks that the directories exist and are distinct. It requires exactly 1,953 unique `didactic_2` documents. It also reruns the base TMDA and its existing descriptive outputs; this is not a dry run. Existing exports, HTML and PNG files in the additive output directory may be replaced (`REPLACE`); back up anything needed there first. The base input and reference directories are read-only to this programme. The inherited archive and deletion block has been removed, so it no longer packages or deletes top-level files. Do not execute until the saved five-factor base solution has been reviewed and accepted and the remote inputs/references have been checked.
+
+#### Run and outputs
+
+In SAS Studio, open and run `sas/cl_st1_ph2_adilson.sas` after completing the prerequisites above. The macro paths at the top of the file define the input, reference and output directories. There is no dry-run or test-run mode; local tests do not execute SAS. SAS OnDemand execution and its output have not been independently verified.
+
+The dedicated output directory includes `base_reference_validation.csv`, `base_feature_assignments.csv`, `base_feature_statistics.csv`, `base_signed_score_coefficients.csv`, `didactic_2_additive_scores.csv`, `additive_scores_all_subcorpora.csv` and `additive_register_means.csv`, as well as outputs from the base TMDA workflow. The `additive_scores_all_subcorpora.csv` file retains each document's `subcorpus`; the pre-existing base diagnostic datasets remain base-only. Step 4 ANOVA and step 5 subcorpus-specific boxplots and mosaics are not implemented by this change.
 
 ## 5. Generate Markdown example extracts
 
