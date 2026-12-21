@@ -2237,7 +2237,7 @@ run;
         select count(*) into :r2_schema_count trimmed
         from dictionary.columns
         where libname='WORK'
-          and memname=upcase('ANOVA_FIT_F&i')
+          and memname=upcase("ANOVA_FIT_F&i")
           and upcase(name)='RSQUARE'
           and type='num';
     quit;

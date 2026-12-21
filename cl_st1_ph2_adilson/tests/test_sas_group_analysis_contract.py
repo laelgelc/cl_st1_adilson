@@ -91,7 +91,7 @@ class SasGroupAnalysisContractTests(unittest.TestCase):
             "minimum",
             "maximum",
             "from dictionary.columns",
-            "memname=upcase('anova_fit_f&i')",
+            'memname=upcase("anova_fit_f&i")',
             "and upcase(name)='rsquare'",
             "and type='num'",
             "r2_schema_count ne 1",
