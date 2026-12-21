@@ -2107,4 +2107,284 @@ ODS EXCLUDE NONE;
 
 ODS EXCLUDE ALL;
 
+/* ==========================================================================
+   SECTION 10: SUBCORPUS ANOVA AND GROUP DESCRIPTIVES
+   ========================================================================== */
+
+ODS EXCLUDE NONE;
+
+/* Confirm that the additive score table is complete and unambiguous before
+   running any between-subcorpus analysis. */
+proc sql noprint;
+    select count(*), count(distinct filename),
+           sum(missing(filename)), sum(missing(subcorpus)),
+           sum(missing(f1) or missing(f2) or missing(f3)
+               or missing(f4) or missing(f5)),
+           sum(case when missing(subcorpus)
+                         or subcorpus not in
+                            ('didactic_1', 'didactic_2', 'spontaneous')
+                    then 1 else 0 end),
+           sum(case when subcorpus='didactic_1' then 1 else 0 end),
+           sum(case when subcorpus='didactic_2' then 1 else 0 end),
+           sum(case when subcorpus='spontaneous' then 1 else 0 end)
+        into :group_score_rows trimmed,
+             :group_score_unique trimmed,
+             :group_missing_ids trimmed,
+             :group_missing_labels trimmed,
+             :group_missing_scores trimmed,
+             :group_invalid_labels trimmed,
+             :group_didactic1_rows trimmed,
+             :group_didactic2_rows trimmed,
+             :group_spontaneous_rows trimmed
+    from additive_scores;
+quit;
+
+%macro validate_group_scores;
+    %if &group_score_rows ne 5859
+        or &group_score_unique ne &group_score_rows
+        or &group_missing_ids ne 0
+        or &group_missing_labels ne 0
+        or &group_missing_scores ne 0
+        or &group_invalid_labels ne 0
+        or &group_didactic1_rows ne 1953
+        or &group_didactic2_rows ne 1953
+        or &group_spontaneous_rows ne 1953 %then %do;
+        %put ERROR: Group analysis requires 5,859 uniquely identified complete scores, with 1,953 texts in each expected subcorpus.;
+        %abort cancel;
+    %end;
+    %put NOTE: Group-analysis input validated: 5,859 complete scores and 1,953 texts per subcorpus.;
+%mend validate_group_scores;
+%validate_group_scores;
+
+proc sql;
+    create table group_analysis_sample_counts as
+    select subcorpus,
+           count(*) as document_count,
+           count(distinct filename) as unique_filenames
+    from additive_scores
+    group by subcorpus
+    order by subcorpus;
+quit;
+
+proc export data=group_analysis_sample_counts dbms=csv
+    outfile="&whereisit/&myfolder/group_analysis_sample_counts.csv" replace;
+run;
+
+/* Remove ODS datasets left by an earlier run in the same SAS session. */
+%macro clear_group_result(name=);
+    %if %sysfunc(exist(work.&name)) %then %do;
+        proc datasets library=work nolist;
+            delete &name;
+        quit;
+    %end;
+%mend clear_group_result;
+
+%macro run_group_anova(howmany);
+%do i=1 %to &howmany;
+
+    %clear_group_result(name=anova_overall_f&i);
+    %clear_group_result(name=anova_model_f&i);
+    %clear_group_result(name=anova_fit_f&i);
+    %clear_group_result(name=anova_levene_f&i);
+    %clear_group_result(name=anova_welch_f&i);
+    %clear_group_result(name=anova_tukey_f&i);
+
+    ods output OverallANOVA=anova_overall_f&i
+               ModelANOVA=anova_model_f&i
+               FitStatistics=anova_fit_f&i
+               HOVFTest=anova_levene_f&i
+               Welch=anova_welch_f&i
+               CLDiffs=anova_tukey_f&i;
+
+    proc glm data=additive_scores;
+        class subcorpus;
+        model f&i = subcorpus;
+        means subcorpus / hovtest=levene welch tukey cldiff;
+    run;
+    quit;
+    ods output close;
+
+    %if %sysfunc(exist(work.anova_overall_f&i))=0
+        or %sysfunc(exist(work.anova_model_f&i))=0
+        or %sysfunc(exist(work.anova_fit_f&i))=0
+        or %sysfunc(exist(work.anova_levene_f&i))=0
+        or %sysfunc(exist(work.anova_welch_f&i))=0
+        or %sysfunc(exist(work.anova_tukey_f&i))=0 %then %do;
+        %put ERROR: One or more ANOVA result tables were not produced for factor &i.;
+        %abort cancel;
+    %end;
+
+    proc means data=additive_scores noprint;
+        class subcorpus;
+        var f&i;
+        output out=descriptives_raw_f&i
+            n=document_count
+            mean=mean_score
+            std=standard_deviation
+            min=minimum
+            max=maximum;
+    run;
+
+    data group_descriptives_f&i;
+        set descriptives_raw_f&i;
+        if _type_=1;
+        length factor $2;
+        factor=cats('f', &i);
+        drop _type_ _freq_;
+    run;
+
+    data r2_subcorpus_f&i (keep=RSquare);
+        set anova_fit_f&i;
+        if upcase(strip(Label1))='R-SQUARE' then RSquare=nValue1;
+        else if upcase(strip(Label2))='R-SQUARE' then RSquare=nValue2;
+        if not missing(RSquare);
+    run;
+
+    proc sql noprint;
+        select count(*) into :r2_row_count trimmed
+        from r2_subcorpus_f&i;
+    quit;
+
+    %if &r2_row_count ne 1 %then %do;
+        %put ERROR: Expected exactly one R-square statistic for factor &i.;
+        %abort cancel;
+    %end;
+
+    proc export data=anova_overall_f&i dbms=csv
+        outfile="&whereisit/&myfolder/anova_overall_f&i..csv" replace;
+    run;
+    proc export data=anova_model_f&i dbms=csv
+        outfile="&whereisit/&myfolder/anova_subcorpus_f&i..csv" replace;
+    run;
+    proc export data=anova_fit_f&i dbms=csv
+        outfile="&whereisit/&myfolder/anova_fit_f&i..csv" replace;
+    run;
+    proc export data=r2_subcorpus_f&i dbms=csv
+        outfile="&whereisit/&myfolder/r2_subcorpus_f&i..csv" replace;
+    run;
+    proc export data=anova_levene_f&i dbms=csv
+        outfile="&whereisit/&myfolder/anova_levene_f&i..csv" replace;
+    run;
+    proc export data=anova_welch_f&i dbms=csv
+        outfile="&whereisit/&myfolder/anova_welch_f&i..csv" replace;
+    run;
+    proc export data=anova_tukey_f&i dbms=csv
+        outfile="&whereisit/&myfolder/tukey_subcorpus_f&i..csv" replace;
+    run;
+    proc export data=group_descriptives_f&i dbms=csv
+        outfile="&whereisit/&myfolder/group_descriptives_f&i..csv" replace;
+    run;
+
+%end;
+%mend run_group_anova;
+
+%run_group_anova(&extractfactors);
+
+/* ==========================================================================
+   SECTION 11: SUBCORPUS BOXPLOTS AND SCORE-POLE MOSAICS
+   ========================================================================== */
+
+/* Reshape the five scores and classify each text relative to the base zero
+   point. Zero is a standardised reference, not an absolute linguistic cutoff. */
+data factor_scores_long;
+    set additive_scores;
+    length factor $2 score_category $16;
+    array factor_values {*} &factorvars;
+    do _i=1 to dim(factor_values);
+        factor=cats('f', _i);
+        score=factor_values[_i];
+        if missing(score) then do;
+            put "ERROR: Missing score encountered during pole classification.";
+            abort cancel;
+        end;
+        if score < 0 then do;
+            score_category='below_zero';
+            score_position=-1;
+        end;
+        else if score = 0 then do;
+            score_category='exactly_zero';
+            score_position=0;
+        end;
+        else if score > 0 then do;
+            score_category='above_zero';
+            score_position=1;
+        end;
+        else do;
+            put "ERROR: Score could not be assigned to a pole category.";
+            abort cancel;
+        end;
+        output;
+    end;
+    keep filename subcorpus factor score score_category score_position;
+run;
+
+proc sort data=factor_scores_long;
+    by factor subcorpus score_position;
+run;
+
+proc sql;
+    create table pole_mosaic_counts as
+    select counts.factor,
+           counts.subcorpus,
+           counts.score_category,
+           counts.document_count,
+           groups.group_count,
+           100 * counts.document_count / groups.group_count
+               as percent_within_subcorpus format=8.2
+    from (
+        select factor, subcorpus, score_category,
+               count(*) as document_count
+        from factor_scores_long
+        group by factor, subcorpus, score_category
+    ) as counts
+    inner join (
+        select factor, subcorpus, count(*) as group_count
+        from factor_scores_long
+        group by factor, subcorpus
+    ) as groups
+        on counts.factor=groups.factor
+        and counts.subcorpus=groups.subcorpus
+    order by counts.factor, counts.subcorpus, counts.score_category;
+quit;
+
+proc export data=pole_mosaic_counts dbms=csv
+    outfile="&whereisit/&myfolder/pole_mosaic_counts.csv" replace;
+run;
+
+ods graphics on;
+
+%macro create_group_boxplots(howmany);
+%do i=1 %to &howmany;
+    ods listing gpath="&whereisit/&myfolder/";
+    ods graphics / imagename="group_boxplot_f&i" imagefmt=png reset=index;
+    title "Factor &i scores by subcorpus";
+    proc sgplot data=additive_scores;
+        vbox f&i / category=subcorpus;
+        xaxis label="Subcorpus";
+        yaxis label="Factor &i score";
+    run;
+    title;
+%end;
+%mend create_group_boxplots;
+
+%create_group_boxplots(&extractfactors);
+
+%macro create_score_mosaics(howmany);
+%do i=1 %to &howmany;
+    ods listing gpath="&whereisit/&myfolder/";
+    ods graphics / imagename="mosaic_f&i" imagefmt=png reset=index;
+    title "Factor &i score poles by subcorpus";
+    proc freq data=factor_scores_long order=data;
+        where factor="f&i";
+        tables subcorpus*score_category / plots=mosaicplot;
+    run;
+    title;
+%end;
+%mend create_score_mosaics;
+
+%create_score_mosaics(&extractfactors);
+
+ODS GRAPHICS OFF;
+ODS EXCLUDE ALL;
+
 /* END OF PROGRAM */

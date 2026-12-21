@@ -132,6 +132,14 @@ The tagged corpus has three subcorpora with 1,953 files each. The warning manife
 
 The active programme and latest checked SAS log are `sas/cl_st1_ph2_adilson/cl_st1_ph2_adilson.sas` and `sas/cl_st1_ph2_adilson/cl_st1_ph2_adilson.log`. The three local matrices are in the same folder. The preserved base-corpus programme and results remain under `sas_base_corpus/`; the comparison below is a static review against that reference script and does not validate the factor solution or its interpretation. The SAS programme's macro values still expect separate input, reference and output folders directly under the SAS OnDemand home directory; the local nested folders described here are repository organisation, not a change to those remote folder names.
 
+### Optional standalone ZIP utility
+
+`sas/zip_sas_folder.sas` is a separate utility; it does not run or modify the TMDA programme. Save a copy of it on the SAS server **inside the folder whose contents you want to archive**, then run the saved programme in SAS Studio. It uses SAS Studio's `_SASPROGRAMFILE` path, so an unsaved programme or a client-only file is rejected rather than relying on the working directory. The archive contains the folder's files at its root and preserves nested subfolder paths.
+
+The utility derives the account home and source-folder name from the saved server path. For example, a programme saved in `/home/<user>/sas/` produces `/home/<user>/zip/sas.zip`. The destination `/home/<user>/zip/` must already exist and be accessible; the utility does not create it. The target archive must not already exist. It refuses to overwrite an existing file or directory, checks the ZIP member list after copying, and never deletes or changes source files. A failed copy or verification can leave a partial archive, which is intentionally retained for inspection; do not treat it as complete, and remove it manually only after reviewing it and obtaining the appropriate permission.
+
+Creating the archive writes a second copy of every file in the selected folder, which may include corpus material and prior SAS outputs. Before running, confirm that archiving and storing those materials under the account's `zip/` folder is permitted, that sufficient storage is available, and that no process is changing the source tree or creating the same archive concurrently. Do not use a source tree containing symbolic links or special files: SAS directory functions do not provide this utility with a portable no-follow guarantee. Very deep trees (more than 64 directory levels) and member names containing quotes or line breaks are rejected. The utility's static contract is checked locally, but its SAS OnDemand path discovery, ZIP writing, file-name encoding and archive contents have not been runtime-tested; inspect the SAS log and archive before relying on it.
+
 ### Step 2 milestone: adaptation of the reference TMDA
 
 The Spanish programme is a substantial adaptation of `sas_base_corpus/cl_st2_ph1_ednalvo.sas`, the preserved Brazilian Portuguese TMDA reference. It preserves principal factoring, the `.15` communality cutoff, the `.3` loading threshold, promax rotation and signed-feature scoring. The intentional data adaptations are to import the three Spanish subcorpora, fit the initial base model on `didactic_1` plus `spontaneous` while retaining `didactic_2` for later work, and use the Spanish feature schema and labels. Feature codes are not semantically interchangeable across tagsets (for example, `v003` has different meanings in Spanish and Brazilian Portuguese), so interpret results using `gelc_llm_taggers/tagset_es.md`.
@@ -181,16 +189,47 @@ Download the following seven additive files from the SAS OnDemand `&myfolder` di
 - `base_feature_statistics.csv` — the base `PROC STDIZE` reference statistics used for projection, in SAS's wide `OUTSTAT` format.
 - `base_signed_score_coefficients.csv` — signed coefficients used to score the selected features.
 
-The current local copies contain 1,953 `didactic_2` score rows, 5,859 combined score rows and three subcorpus-mean rows; the validation file has three rows. The other base-workflow outputs are also regenerated in the additive output folder; pre-existing base diagnostics and corpus-wide boxplots remain base-only. Step 4 ANOVA and step 5 subcorpus-specific boxplots and mosaics are not implemented yet. Matching exports in the dedicated output folder may be overwritten, so preserve any files needed before rerunning.
+The current local copies contain 1,953 `didactic_2` score rows, 5,859 combined score rows and three subcorpus-mean rows; the validation file has three rows. The other base-workflow outputs are also regenerated in the additive output folder; pre-existing base diagnostics and corpus-wide boxplots remain base-only. The active SAS copy now includes group ANOVA and subcorpus-specific boxplots and mosaics, but these new sections have not yet been run in SAS OnDemand. Matching exports and PNGs in the dedicated output folder may be overwritten, so preserve any files needed before rerunning.
 
-## 5. Generate Markdown example extracts (not ready for this study)
+## 5. Compare the three subcorpora and visualise the scores
+
+The group analysis uses the full `additive_scores` table: the five existing factor scores for `didactic_1`, `didactic_2` and `spontaneous`. It does not refit the factor model, change the additive projection, or remove diagnostic outliers. The analyses are appended after the existing reference checks and corpus-wide diagnostics in `sas/cl_st1_ph2_adilson/cl_st1_ph2_adilson.sas`.
+
+### Prerequisites and safeguards
+
+Run the programme from SAS Studio after completing the step 3 prerequisites in Section 4. Before running, confirm that the uploaded matrices and reference exports are the intended versions and that the accepted five-factor base solution is unchanged. The new validation stops the group analyses unless there are exactly 5,859 rows, globally unique non-missing filenames, valid subcorpus labels, complete factor scores and exactly 1,953 texts in each expected group.
+
+There is no isolated step 4/5, dry-run or test-run mode: running the SAS file reruns ingestion, base modelling, reference validation, additive scoring, earlier exports and diagnostics before reaching the new sections. The SAS output folder remains `cl_st1_ph2_adilson_additive_step3/`; it is separate from the preserved base results but is shared with the existing additive outputs. The new CSV and PNG files use replacement behaviour and can overwrite previous files with the same names. Back up needed results and obtain the required permission to upload and overwrite research files before running. No SAS OnDemand execution or generated step 4/5 output has yet been verified locally.
+
+### Step 4: group descriptives and ANOVA
+
+For each factor `f1`–`f5`, `PROC GLM` fits the one-way model `factor score = subcorpus`. The programme exports group sample counts and descriptive statistics (N, mean, standard deviation, minimum and maximum), the ordinary ANOVA tables and model fit statistics, Levene's test for homogeneity of variance, Welch's unequal-variance test, and Tukey-adjusted pairwise comparisons. The raw PROC GLM fit-statistics table is preserved, and its R-square value is also extracted into a one-row `RSquare` CSV for the existing Markdown summary helper.
+
+Files written to SAS OnDemand's `&myfolder` (download them to local `sas/cl_st1_ph2_adilson_additive_step3/` for the optional Markdown summary):
+
+- `group_analysis_sample_counts.csv` — row and distinct-filename counts for each subcorpus.
+- For each factor `f1`–`f5`: `group_descriptives_fN.csv`, `anova_overall_fN.csv`, `anova_subcorpus_fN.csv`, `anova_fit_fN.csv`, `r2_subcorpus_fN.csv`, `anova_levene_fN.csv`, `anova_welch_fN.csv` and `tukey_subcorpus_fN.csv` (replace `N` with the factor number).
+
+The classical ANOVA and Tukey comparisons rely on independent observations and a common within-group variance; Levene's result is a diagnostic and Welch's test provides an unequal-variance alternative for the overall comparison. Text independence has not been established. Tukey adjustment controls pairwise comparisons within each factor, but p-values across the five separate factor tests are not adjusted; interpret those tests as exploratory and account for this multiplicity in reporting. Do not select between classical and Welch results solely by a significance threshold without considering the assumptions and research design.
+
+### Step 5: group boxplots and score-pole mosaics
+
+The script creates five PNG boxplots, `group_boxplot_f1.png`–`group_boxplot_f5.png`, with subcorpus on the category axis; all 5,859 scores, including outliers, are included. It also creates five PNG mosaics, `mosaic_f1.png`–`mosaic_f5.png`, crossing subcorpus with each text's factor-score category: `below_zero`, `exactly_zero` or `above_zero`. `pole_mosaic_counts.csv` records observed category counts and percentages within each factor-by-subcorpus group; absent categories naturally have no row.
+
+Zero is the base-referenced score point, not an absolute linguistic threshold or a neutral/absence category. The mosaic describes the distribution of document scores around that point; it does not identify linguistic features or establish why a group differs. Review the plot labels and exported counts after the SAS run before interpretation.
+
+## 6. Generate Markdown example extracts (not ready for this study)
 
 Do not run `examples_md.py` for this study yet. Its defaults and content assumptions are from a different project: it looks for `corpus/01_composicoes`, expects composition headings such as `Redação`, and its current pipeline instructions refer to `cl_st2_ph1_ednalvo` files. The Spanish dialogue corpus, score-file mapping and reviewed-text manifest have not been integrated or verified. Adapt and test those inputs before documenting a usable command; no examples run is validated by the SAS milestone above.
 
-## 6. Generate Markdown ANOVA table
+## 7. Generate Markdown ANOVA table
+
+After downloading the SAS ANOVA outputs, run from the phase directory. The explicit `--sas-output-dir` points the helper at the local additive results; it reads `anova_subcorpus_fN.csv` and `r2_subcorpus_fN.csv`.
 
 ```shell script
-python anova_table_md.py
+python anova_table_md.py \
+  --sas-output-dir sas/cl_st1_ph2_adilson_additive_step3 \
+  --output-dir anova_table_md
 ```
 
-Output: `anova_table_md/`
+The command writes or replaces `anova_table_md/anova_by_subcorpus.md`; review and preserve any existing report before running.
