@@ -78,12 +78,16 @@ data _null_;
     call symputx('zip_archive_path', archive_path, 'G');
 run;
 
-%if &zip_utility_error ne 0 %then %abort cancel;
+%if &syserr > 4 or &zip_utility_error ne 0 %then %do;
+    %abort cancel;
+%end;
 
 /* Require accessible source and destination directories. Do not create the
    destination directory or replace an existing archive. */
+%let zip_preflight_ok=0;
 data _null_;
     length program_path source_dir archive_dir archive_path $4096 message $512;
+    preflight_ok=1;
     program_path=symget('zip_program_path');
     source_dir=symget('zip_source_dir');
     archive_dir=symget('zip_archive_dir');
@@ -92,6 +96,7 @@ data _null_;
     rc=filename('prgref', program_path);
     if rc ne 0 or fexist('prgref')=0 then do;
         putlog 'ERROR: The saved programme file cannot be verified.';
+        preflight_ok=0;
         call symputx('zip_utility_error', 1, 'G');
     end;
     rc=filename('prgref');
@@ -100,6 +105,7 @@ data _null_;
     did=dopen('srcdir');
     if rc ne 0 or did=0 then do;
         putlog 'ERROR: The source folder cannot be opened: ' source_dir;
+        preflight_ok=0;
         call symputx('zip_utility_error', 1, 'G');
     end;
     else rc=dclose(did);
@@ -109,6 +115,7 @@ data _null_;
     did=dopen('zipdir');
     if rc ne 0 or did=0 then do;
         putlog 'ERROR: Create the destination folder before running this programme: ' archive_dir;
+        preflight_ok=0;
         call symputx('zip_utility_error', 1, 'G');
     end;
     else rc=dclose(did);
@@ -118,16 +125,37 @@ data _null_;
     did=dopen('archref');
     if fexist('archref') ne 0 or did ne 0 then do;
         putlog 'ERROR: Refusing to overwrite the existing archive or destination: ' archive_path;
+        preflight_ok=0;
         call symputx('zip_utility_error', 1, 'G');
     end;
     if did ne 0 then rc=dclose(did);
     rc=filename('archref');
+    call symputx('zip_preflight_ok', preflight_ok, 'G');
 run;
 
-%if &zip_utility_error ne 0 %then %abort cancel;
+%if &zip_utility_error ne 0 or &zip_preflight_ok ne 1 %then %do;
+    %abort cancel;
+%end;
 
 %put NOTE: Source folder: &zip_source_dir;
 %put NOTE: New archive: &zip_archive_path;
+
+/* Discard temporary tables left by an earlier invocation in this SAS session. */
+%if %sysfunc(exist(work.zip_tree)) %then %do;
+    proc datasets library=work nolist;
+        delete zip_tree;
+    quit;
+%end;
+%if %sysfunc(exist(work.zip_manifest)) %then %do;
+    proc datasets library=work nolist;
+        delete zip_manifest;
+    quit;
+%end;
+%if %sysfunc(exist(work.zip_archive_members)) %then %do;
+    proc datasets library=work nolist;
+        delete zip_archive_members;
+    quit;
+%end;
 
 /* Build a queue of directories and files. The MODIFY/OUTPUT pattern appends
    discovered entries so nested folders are visited without shell commands. */
@@ -141,6 +169,11 @@ data zip_tree;
     output;
     stop;
 run;
+
+%if &syserr > 4 %then %do;
+    %put ERROR: Could not initialise the source directory queue.;
+    %abort cancel;
+%end;
 
 data zip_tree;
     modify zip_tree;
@@ -196,6 +229,11 @@ data zip_tree;
     rc=filename('entryref');
 run;
 
+%if &syserr > 4 %then %do;
+    %put ERROR: Could not complete source directory traversal.;
+    %abort cancel;
+%end;
+
 /* ZIP member names are passed through the FILENAME ZIP host options. Refuse
    quote and line-break characters rather than misaddressing an archive entry. */
 data zip_manifest;
@@ -213,10 +251,21 @@ data zip_manifest;
     keep source_path member_path;
 run;
 
+%if &syserr > 4 %then %do;
+    %put ERROR: Could not build the source file manifest.;
+    %abort cancel;
+%end;
+
+%let zip_file_count=-1;
 proc sql noprint;
     select count(*) into :zip_file_count trimmed
     from zip_manifest;
 quit;
+
+%if &sqlrc ne 0 or &zip_file_count < 0 %then %do;
+    %put ERROR: Could not count files in the source manifest.;
+    %abort cancel;
+%end;
 
 %if &zip_file_count=0 %then %do;
     %put ERROR: No source files were found; no archive was created.;
@@ -269,8 +318,9 @@ data _null_;
     end;
 run;
 
-%if &zip_copy_failures ne 0 %then %do;
-    %put ERROR: &zip_copy_failures file copy operation(s) failed. The archive may be incomplete: &zip_archive_path;
+%if &syserr > 4 or &zip_copy_failures ne 0 or &zip_copied_count ne &zip_file_count %then %do;
+    %put ERROR: File copying did not complete successfully. Failed copies: &zip_copy_failures; copied: &zip_copied_count of &zip_file_count.;
+    %put ERROR: The archive may be incomplete: &zip_archive_path;
     %abort cancel;
 %end;
 
@@ -303,6 +353,14 @@ data zip_archive_members;
     keep member_path;
 run;
 
+%if &syserr > 4 %then %do;
+    %put ERROR: Could not read the archive member list for verification.;
+    %abort cancel;
+%end;
+
+%let zip_archive_count=-1;
+%let zip_missing_count=-1;
+%let zip_extra_count=-1;
 proc sql noprint;
     select count(*) into :zip_archive_count trimmed
     from zip_archive_members;
@@ -320,7 +378,11 @@ proc sql noprint;
     where missing(expected.member_path);
 quit;
 
-%if &zip_archive_count ne &zip_file_count
+%if &sqlrc ne 0
+    or &zip_archive_count < 0
+    or &zip_missing_count < 0
+    or &zip_extra_count < 0
+    or &zip_archive_count ne &zip_file_count
     or &zip_missing_count ne 0
     or &zip_extra_count ne 0 %then %do;
     %put ERROR: ZIP membership verification failed. Expected &zip_file_count files; found &zip_archive_count, missing &zip_missing_count, extra &zip_extra_count.;

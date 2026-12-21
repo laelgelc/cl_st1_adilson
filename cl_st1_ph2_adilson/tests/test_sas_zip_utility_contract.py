@@ -26,7 +26,8 @@ class SasZipUtilityContractTests(unittest.TestCase):
         self.assertIn("source_dir", self.source_lower)
         self.assertIn("archive_dir=cats(home_dir, '/zip')", self.source_lower)
         self.assertIn("archive_path=cats(archive_dir, '/output_', strip(folder_name), '.zip')", self.source_lower)
-        self.assertIn("%if &zip_utility_error ne 0 %then %abort cancel", self.source_lower)
+        guard = r"(?m)^%if &syserr > 4 or &zip_utility_error ne 0 %then %do;\s+%abort cancel;\s+%end;"
+        self.assertRegex(self.source_lower, guard)
 
     def test_requires_existing_directories_and_refuses_existing_archive(self):
         self.assertIn("did=dopen('srcdir')", self.source_lower)
@@ -34,6 +35,43 @@ class SasZipUtilityContractTests(unittest.TestCase):
         self.assertIn("if fexist('archref') ne 0 or did ne 0", self.source_lower)
         self.assertIn("refusing to overwrite", self.source_lower)
         self.assertIn("archive destination must not be inside", self.source_lower)
+
+    def test_open_code_macro_guards_use_do_blocks(self):
+        guards = r"(?m)^%if [^\n]+%then %do;\s+%abort cancel;\s+%end;"
+        self.assertEqual(len(re.findall(guards, self.source_lower)), 2)
+        self.assertNotRegex(self.source_lower, r"(?m)^%if[^\n]*%then\s+%abort cancel")
+
+    def test_preflight_and_work_tables_fail_closed_before_archive_processing(self):
+        self.assertIn("%let zip_preflight_ok=0;", self.source_lower)
+        self.assertIn("preflight_ok=1;", self.source_lower)
+        preflight_failures = re.findall(r"(?m)^\s*preflight_ok=0;$", self.source_lower)
+        self.assertEqual(len(preflight_failures), 4)
+        self.assertIn("call symputx('zip_preflight_ok', preflight_ok, 'g');", self.source_lower)
+        self.assertIn(
+            "%if &zip_utility_error ne 0 or &zip_preflight_ok ne 1 %then %do;",
+            self.source_lower,
+        )
+        for table in ("zip_tree", "zip_manifest", "zip_archive_members"):
+            self.assertIn(f"%sysfunc(exist(work.{table}))", self.source_lower)
+            self.assertIn(f"delete {table};", self.source_lower)
+        self.assertIn("%let zip_file_count=-1;", self.source_lower)
+        self.assertIn("%let zip_copy_failures=0;", self.source_lower)
+        self.assertIn("%let zip_copied_count=0;", self.source_lower)
+
+        preflight_guard = self.source_lower.index(
+            "%if &zip_utility_error ne 0 or &zip_preflight_ok ne 1 %then %do;"
+        )
+        tree_creation = self.source_lower.index("data zip_tree;")
+        for table in ("zip_tree", "zip_manifest", "zip_archive_members"):
+            cleanup = self.source_lower.index(f"delete {table};")
+            self.assertLess(preflight_guard, cleanup)
+            self.assertLess(cleanup, tree_creation)
+
+    def test_copy_count_must_match_manifest_before_archive_verification(self):
+        copy_guard = self.source_lower.index("%if &syserr > 4 or &zip_copy_failures ne 0")
+        self.assertIn("or &zip_copied_count ne &zip_file_count", self.source_lower[copy_guard:])
+        verification = self.source_lower.index("data zip_archive_members;")
+        self.assertLess(copy_guard, verification)
 
     def test_external_file_references_fit_the_sas_limit(self):
         filerefs = re.findall(
@@ -71,7 +109,7 @@ class SasZipUtilityContractTests(unittest.TestCase):
         self.assertIn("must not already exist", self.pipeline)
         self.assertIn("never deletes or changes source files", self.pipeline)
         self.assertIn("symbolic links or special files", self.pipeline)
-        self.assertIn("have not been runtime-tested", self.pipeline)
+        self.assertIn("have not been run in sas ondemand", self.pipeline)
 
 
 if __name__ == "__main__":
