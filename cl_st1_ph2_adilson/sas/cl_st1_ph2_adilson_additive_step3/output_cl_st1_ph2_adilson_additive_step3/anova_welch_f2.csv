@@ -1,0 +1,3 @@
+Effect,Dependent,Source,DF,FValue,ProbF
+subcorpus,f2,subcorpus,2.0000,156.74,<.0001
+subcorpus,f2,Error,3889.9,_,_

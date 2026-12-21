@@ -1,0 +1,3 @@
+Effect,Dependent,Method,Source,DF,SS,MS,FValue,ProbF
+subcorpus,f2,LV,subcorpus,2,116673,58336.7,5.19,0.0056
+subcorpus,f2,LV,Error,5856,65818495,11239.5,_,_

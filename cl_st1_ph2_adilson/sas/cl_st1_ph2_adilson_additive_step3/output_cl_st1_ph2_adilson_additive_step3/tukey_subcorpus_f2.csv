@@ -1,0 +1,7 @@
+Effect,Dependent,Method,Comparison,LowerCL,Difference,UpperCL,Significance
+subcorpus,f2,Tukey,spontaneous - didactic_1,2.4202,2.8964,3.3725,1
+subcorpus,f2,Tukey,spontaneous - didactic_2,2.6001,3.0763,3.5524,1
+subcorpus,f2,Tukey,didactic_1  - spontaneous,-3.3725,-2.8964,-2.4202,1
+subcorpus,f2,Tukey,didactic_1  - didactic_2,-0.2962,0.1799,0.6561,0
+subcorpus,f2,Tukey,didactic_2  - spontaneous,-3.5524,-3.0763,-2.6001,1
+subcorpus,f2,Tukey,didactic_2  - didactic_1,-0.6561,-0.1799,0.2962,0

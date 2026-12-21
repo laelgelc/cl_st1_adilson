@@ -1,0 +1,3 @@
+Dependent,HypothesisType,Source,DF,SS,MS,FValue,ProbF
+f2,1,subcorpus,2,11643.00338,5821.50169,144.51,<.0001
+f2,3,subcorpus,2,11643.00338,5821.50169,144.51,<.0001

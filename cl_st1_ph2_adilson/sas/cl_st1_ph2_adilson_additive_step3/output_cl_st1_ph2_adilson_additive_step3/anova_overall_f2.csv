@@ -1,0 +1,4 @@
+Dependent,Source,DF,SS,MS,FValue,ProbF
+f2,Model,2,11643.0034,5821.5017,144.51,<.0001
+f2,Error,5856,235901.9596,40.2838,_,_
+f2,Corrected Total,5858,247544.9630,_,_,_

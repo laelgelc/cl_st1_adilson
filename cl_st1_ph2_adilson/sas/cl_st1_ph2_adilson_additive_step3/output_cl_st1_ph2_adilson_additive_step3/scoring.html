@@ -1,0 +1,4791 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta name="Generator" content="SAS Software Version 9.4, see www.sas.com">
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<title>SAS Output</title>
+<style type="text/css">
+<!--
+.accessiblecaption
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.activelink
+{
+  color: #800080;
+}
+.aftercaption
+{
+  background-color: #FAFBFE;
+  border-spacing: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+  padding-top: 4pt;
+}
+.batch
+{
+  background-color: #FAFBFE;
+  border: 1px solid #C1C1C1;
+  border-collapse: separate;
+  border-spacing: 1px;
+  color: #000000;
+  font-family: 'SAS Monospace', 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  padding: 7px;
+}
+.beforecaption
+{
+  background-color: #FAFBFE;
+  border-spacing: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.body
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  margin-left: 8px;
+  margin-right: 8px;
+}
+.bodydate
+{
+  background-color: #FAFBFE;
+  border-spacing: 0px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  text-align: right;
+  vertical-align: top;
+  width: 100%;
+}
+.bycontentfolder
+{
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: none;
+  margin-left: 6pt;
+}
+.byline
+{
+  background-color: #FAFBFE;
+  border-spacing: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.bylinecontainer
+{
+  background-color: #FAFBFE;
+  border: 0px solid #000000;
+  border-spacing: 1px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  width: 100%;
+}
+.caption
+{
+  background-color: #FAFBFE;
+  border-spacing: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.cell
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.container
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.contentfolder
+{
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: none;
+  margin-left: 6pt;
+}
+.contentitem
+{
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: none;
+  margin-left: 6pt;
+}
+.contentproclabel
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.contentprocname
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.contents
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: decimal;
+  margin-left: 8px;
+  margin-right: 8px;
+}
+.contentsdate
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  width: 100%;
+}
+.contenttitle
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: bold;
+}
+.continued
+{
+  background-color: #FAFBFE;
+  border-spacing: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+  width: 100%;
+}
+.data
+{
+  background-color: #FFFFFF;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.dataemphasis
+{
+  background-color: #FFFFFF;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.dataemphasisfixed
+{
+  background-color: #FFFFFF;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.dataempty
+{
+  background-color: #FFFFFF;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.datafixed
+{
+  background-color: #FFFFFF;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.datastrong
+{
+  background-color: #FFFFFF;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.datastrongfixed
+{
+  background-color: #FFFFFF;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #000000;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.date
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  width: 100%;
+}
+.document
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+a:link {
+color:#0000FF
+}
+a:visited {
+color:#800080
+}
+a:active {
+color:#800080
+}
+.errorbanner
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.errorcontent
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.errorcontentfixed
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.extendedpage
+{
+  background-color: #FAFBFE;
+  border: 1pt solid #000000;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+  text-align: center;
+}
+.fatalbanner
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.fatalcontent
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.fatalcontentfixed
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.folderaction
+{
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: none;
+  margin-left: 6pt;
+}
+.footer
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.footeremphasis
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.footeremphasisfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.footerempty
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.footerfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.footerstrong
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.footerstrongfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.frame
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.graph
+{
+  background-color: #FAFBFE;
+  border: 1px solid #C1C1C1;
+  border-collapse: separate;
+  border-spacing: 1px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.header
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.headeremphasis
+{
+  background-color: #D8DBD3;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.headeremphasisfixed
+{
+  background-color: #D8DBD3;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #000000;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.headerempty
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.headerfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.headersandfooters
+{
+  background-color: #EDF2F9;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.headerstrong
+{
+  background-color: #D8DBD3;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.headerstrongfixed
+{
+  background-color: #D8DBD3;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #000000;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.heading1
+{
+  font-family: Arial, Helvetica, sans-serif;
+}
+.heading2
+{
+  font-family: Arial, Helvetica, sans-serif;
+}
+.heading3
+{
+  font-family: Arial, Helvetica, sans-serif;
+}
+.heading4
+{
+  font-family: Arial, Helvetica, sans-serif;
+}
+.heading5
+{
+  font-family: Arial, Helvetica, sans-serif;
+}
+.heading6
+{
+  font-family: Arial, Helvetica, sans-serif;
+}
+.index
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.indexaction
+{
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: none;
+  margin-left: 6pt;
+}
+.indexitem
+{
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: none;
+  margin-left: 6pt;
+}
+.indexprocname
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.indextitle
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: bold;
+}
+.layoutcontainer
+{
+  border: 0px solid #000000;
+  border-spacing: 30px;
+}
+.layoutregion
+{
+  border: 0px solid #000000;
+  border-spacing: 30px;
+}
+.linecontent
+{
+  background-color: #FAFBFE;
+  border-bottom-width: 1px;
+  border-color: #C1C1C1;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.link
+{
+  color: #0000FF;
+}
+.list
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: disc;
+}
+.list10
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.list2
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: circle;
+}
+.list3
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.list4
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.list5
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.list6
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.list7
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.list8
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.list9
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: disc;
+}
+.listitem10
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem2
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: circle;
+}
+.listitem3
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem4
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem5
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem6
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem7
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem8
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.listitem9
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: square;
+}
+.note
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.notebanner
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.notecontent
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.notecontentfixed
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.output
+{
+  background-color: #FAFBFE;
+  border: 1px solid #C1C1C1;
+  border-collapse: separate;
+  border-spacing: 1px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.pageno
+{
+  background-color: #FAFBFE;
+  border-spacing: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+  text-align: right;
+  vertical-align: top;
+}
+.pages
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: decimal;
+  margin-left: 8px;
+  margin-right: 8px;
+}
+.pagesdate
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  width: 100%;
+}
+.pagesitem
+{
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  list-style-type: none;
+  margin-left: 6pt;
+}
+.pagesproclabel
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.pagesprocname
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.pagestitle
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: bold;
+}
+.paragraph
+{
+  background-color: #FAFBFE;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.parskip
+{
+  border: 0px solid #000000;
+  border-spacing: 0px;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.prepage
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  text-align: left;
+}
+.proctitle
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.proctitlefixed
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowfooter
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowfooteremphasis
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.rowfooteremphasisfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.rowfooterempty
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowfooterfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.rowfooterstrong
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowfooterstrongfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowheader
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowheaderemphasis
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.rowheaderemphasisfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: italic;
+  font-weight: normal;
+}
+.rowheaderempty
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowheaderfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.rowheaderstrong
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.rowheaderstrongfixed
+{
+  background-color: #EDF2F9;
+  border-bottom-width: 1px;
+  border-color: #B0B7BB;
+  border-left-width: 0px;
+  border-right-width: 1px;
+  border-style: solid;
+  border-top-width: 0px;
+  color: #112277;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemfooter
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter10
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter2
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter3
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter4
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter5
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter6
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter7
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter8
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemfooter9
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.systemtitle
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle10
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle2
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle3
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle4
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle5
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle6
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle7
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle8
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systemtitle9
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: small;
+  font-style: normal;
+  font-weight: bold;
+}
+.systitleandfootercontainer
+{
+  background-color: #FAFBFE;
+  border: 0px solid #000000;
+  border-spacing: 1px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  width: 100%;
+}
+.table
+{
+  border-bottom-width: 0px;
+  border-collapse: collapse;
+  border-color: #C1C1C1;
+  border-left-width: 1px;
+  border-right-width: 0px;
+  border-spacing: 0px;
+  border-style: solid;
+  border-top-width: 1px;
+}
+.top_stacked_value
+{
+  padding-bottom: 1px;
+  border: 0;
+}
+.middle_stacked_value
+{
+  padding-top: 1px;
+  padding-bottom: 1px;
+  border: 0;
+}
+.bottom_stacked_value
+{
+  padding-top: 1px;
+  border: 0;
+}
+.titleandnotecontainer
+{
+  background-color: #FAFBFE;
+  border: 0px solid #000000;
+  border-spacing: 1px;
+  color: #000000;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+  width: 100%;
+}
+.titlesandfooters
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.usertext
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.visitedlink
+{
+  color: #800080;
+}
+.warnbanner
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: bold;
+}
+.warncontent
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: Arial, 'Albany AMT', Helvetica, Helv;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.warncontentfixed
+{
+  background-color: #FAFBFE;
+  color: #112277;
+  font-family: 'Courier New', Courier;
+  font-size: x-small;
+  font-style: normal;
+  font-weight: normal;
+}
+.l {text-align: left }
+.c {text-align: center }
+.r {text-align: right }
+.d {text-align: right }
+.j {text-align: justify }
+.t {vertical-align: top }
+.m {vertical-align: middle }
+.b {vertical-align: bottom }
+TD, TH {vertical-align: top }
+.stacked_cell{padding: 0 }
+-->
+</style>
+</head>
+<body class="body">
+
+<div class="branch">
+<a name="IDX"></a>
+<table class="systitleandfootercontainer" width="100%" cellspacing="1" cellpadding="1" rules="none" frame="void" border="0" summary="Page Layout">
+<tr>
+<td class="c systemtitle">Factor 5 neg</td>
+</tr>
+</table><br>
+<div>
+<div align="center">
+<table class="table" cellspacing="0" cellpadding="5" rules="all" frame="box" bordercolor="#C1C1C1" summary="Procedure Print: Data Set WORK.ROTATED3">
+<colgroup>
+<col>
+</colgroup>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="r header" scope="col">Obs</th>
+<th class="l header" scope="col">_NAME_</th>
+<th class="r header" scope="col">Factor1</th>
+<th class="r header" scope="col">Factor2</th>
+<th class="r header" scope="col">Factor3</th>
+<th class="r header" scope="col">Factor4</th>
+<th class="r header" scope="col">Factor5</th>
+<th class="r header" scope="col">loaded</th>
+<th class="r header" scope="col">factor6</th>
+<th class="r header" scope="col">factor7</th>
+<th class="r header" scope="col">factor8</th>
+<th class="r header" scope="col">factor9</th>
+<th class="l header" scope="col">factor</th>
+<th class="r header" scope="col">pole</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="r rowheader" scope="row">1</th>
+<td class="l data">v001</td>
+<td class="r data" nowrap>-0.08934</td>
+<td class="r data" nowrap>-0.41100</td>
+<td class="r data" nowrap>-0.05738</td>
+<td class="r data">0.12851</td>
+<td class="r data">0.05460</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">2</th>
+<td class="l data">v002</td>
+<td class="r data" nowrap>-0.04835</td>
+<td class="r data" nowrap>-0.16777</td>
+<td class="r data">0.05292</td>
+<td class="r data" nowrap>-0.04808</td>
+<td class="r data">0.11679</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">3</th>
+<td class="l data">v003</td>
+<td class="r data">0.03569</td>
+<td class="r data">0.15072</td>
+<td class="r data">0.04745</td>
+<td class="r data">0.40850</td>
+<td class="r data" nowrap>-0.02805</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">4</th>
+<td class="l data">v004</td>
+<td class="r data" nowrap>-0.03682</td>
+<td class="r data" nowrap>-0.17867</td>
+<td class="r data">0.05159</td>
+<td class="r data" nowrap>-0.01169</td>
+<td class="r data" nowrap>-0.00642</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">5</th>
+<td class="l data">v005</td>
+<td class="r data">0.02116</td>
+<td class="r data" nowrap>-0.08857</td>
+<td class="r data">0.01705</td>
+<td class="r data">0.01654</td>
+<td class="r data">0.03564</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">6</th>
+<td class="l data">v006</td>
+<td class="r data">0.02243</td>
+<td class="r data" nowrap>-0.16170</td>
+<td class="r data" nowrap>-0.03906</td>
+<td class="r data" nowrap>-0.05890</td>
+<td class="r data">0.10500</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">7</th>
+<td class="l data">v007</td>
+<td class="r data" nowrap>-0.00502</td>
+<td class="r data" nowrap>-0.11799</td>
+<td class="r data" nowrap>-0.00850</td>
+<td class="r data">0.11661</td>
+<td class="r data" nowrap>-0.00194</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">8</th>
+<td class="l data">v008_1</td>
+<td class="r data" nowrap>-0.19595</td>
+<td class="r data">0.04982</td>
+<td class="r data" nowrap>-0.02793</td>
+<td class="r data" nowrap>-0.01067</td>
+<td class="r data" nowrap>-0.08237</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">9</th>
+<td class="l data">v008_4</td>
+<td class="r data" nowrap>-0.08405</td>
+<td class="r data" nowrap>-0.04158</td>
+<td class="r data" nowrap>-0.03787</td>
+<td class="r data" nowrap>-0.05350</td>
+<td class="r data" nowrap>-0.03454</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">10</th>
+<td class="l data">v009</td>
+<td class="r data" nowrap>-0.08149</td>
+<td class="r data" nowrap>-0.04194</td>
+<td class="r data">0.01019</td>
+<td class="r data" nowrap>-0.12667</td>
+<td class="r data">0.07127</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">11</th>
+<td class="l data">v010</td>
+<td class="r data" nowrap>-0.15925</td>
+<td class="r data">0.59606</td>
+<td class="r data">0.02823</td>
+<td class="r data">0.17425</td>
+<td class="r data">0.07456</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">12</th>
+<td class="l data">v011</td>
+<td class="r data">0.26953</td>
+<td class="r data">0.15787</td>
+<td class="r data">0.16253</td>
+<td class="r data" nowrap>-0.15807</td>
+<td class="r data" nowrap>-0.23030</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">13</th>
+<td class="l data">v012</td>
+<td class="r data">0.38070</td>
+<td class="r data">0.04804</td>
+<td class="r data">0.01648</td>
+<td class="r data" nowrap>-0.10985</td>
+<td class="r data" nowrap>-0.09445</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">14</th>
+<td class="l data">v013</td>
+<td class="r data">0.10676</td>
+<td class="r data">0.16704</td>
+<td class="r data">0.06539</td>
+<td class="r data" nowrap>-0.05416</td>
+<td class="r data" nowrap>-0.14467</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">15</th>
+<td class="l data">v014</td>
+<td class="r data" nowrap>-0.00376</td>
+<td class="r data">0.01759</td>
+<td class="r data" nowrap>-0.03469</td>
+<td class="r data" nowrap>-0.00033</td>
+<td class="r data">0.06121</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">16</th>
+<td class="l data">v015</td>
+<td class="r data">0.00988</td>
+<td class="r data">0.23923</td>
+<td class="r data" nowrap>-0.01516</td>
+<td class="r data">0.13878</td>
+<td class="r data">0.00826</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">17</th>
+<td class="l data">v016</td>
+<td class="r data">0.01135</td>
+<td class="r data">0.07447</td>
+<td class="r data" nowrap>-0.03703</td>
+<td class="r data">0.01582</td>
+<td class="r data" nowrap>-0.05094</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">18</th>
+<td class="l data">v017</td>
+<td class="r data">0.02237</td>
+<td class="r data">0.17028</td>
+<td class="r data">0.04185</td>
+<td class="r data">0.73255</td>
+<td class="r data">0.04430</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">19</th>
+<td class="l data">v018</td>
+<td class="r data" nowrap>-0.04066</td>
+<td class="r data">0.10591</td>
+<td class="r data">0.00357</td>
+<td class="r data" nowrap>-0.25930</td>
+<td class="r data">0.08585</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">20</th>
+<td class="l data">v019</td>
+<td class="r data">0.17328</td>
+<td class="r data">0.18050</td>
+<td class="r data">0.05942</td>
+<td class="r data">0.12435</td>
+<td class="r data" nowrap>-0.06241</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">21</th>
+<td class="l data">v020</td>
+<td class="r data" nowrap>-0.12683</td>
+<td class="r data" nowrap>-0.05851</td>
+<td class="r data" nowrap>-0.14801</td>
+<td class="r data" nowrap>-0.26882</td>
+<td class="r data">0.06989</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">22</th>
+<td class="l data">v021</td>
+<td class="r data" nowrap>-0.21502</td>
+<td class="r data" nowrap>-0.62146</td>
+<td class="r data">0.07365</td>
+<td class="r data" nowrap>-0.11722</td>
+<td class="r data">0.25678</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">23</th>
+<td class="l data">v022</td>
+<td class="r data">0.05793</td>
+<td class="r data" nowrap>-0.27665</td>
+<td class="r data">0.08375</td>
+<td class="r data">0.09127</td>
+<td class="r data">0.11927</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">24</th>
+<td class="l data">v023</td>
+<td class="r data">0.02798</td>
+<td class="r data" nowrap>-0.13223</td>
+<td class="r data" nowrap>-0.13642</td>
+<td class="r data" nowrap>-0.14236</td>
+<td class="r data">0.07681</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">25</th>
+<td class="l data">v024</td>
+<td class="r data">0.02058</td>
+<td class="r data" nowrap>-0.12406</td>
+<td class="r data" nowrap>-0.04563</td>
+<td class="r data">0.13516</td>
+<td class="r data">0.08774</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">26</th>
+<td class="l data">v025</td>
+<td class="r data" nowrap>-0.06628</td>
+<td class="r data" nowrap>-0.09154</td>
+<td class="r data" nowrap>-0.02067</td>
+<td class="r data" nowrap>-0.03394</td>
+<td class="r data">0.01757</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">27</th>
+<td class="l data">v026</td>
+<td class="r data">0.03000</td>
+<td class="r data" nowrap>-0.08454</td>
+<td class="r data">0.10357</td>
+<td class="r data">0.08282</td>
+<td class="r data">0.09558</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">28</th>
+<td class="l data">v027</td>
+<td class="r data">0.03334</td>
+<td class="r data" nowrap>-0.31684</td>
+<td class="r data">0.07004</td>
+<td class="r data">0.14092</td>
+<td class="r data">0.08956</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">29</th>
+<td class="l data">v028</td>
+<td class="r data" nowrap>-0.01020</td>
+<td class="r data" nowrap>-0.08948</td>
+<td class="r data">0.01701</td>
+<td class="r data">0.14106</td>
+<td class="r data">0.03366</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">30</th>
+<td class="l data">v029</td>
+<td class="r data">0.04111</td>
+<td class="r data" nowrap>-0.32762</td>
+<td class="r data">0.08696</td>
+<td class="r data">0.12121</td>
+<td class="r data">0.08841</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">31</th>
+<td class="l data">v030</td>
+<td class="r data" nowrap>-0.08384</td>
+<td class="r data" nowrap>-0.29909</td>
+<td class="r data">0.08692</td>
+<td class="r data" nowrap>-0.02709</td>
+<td class="r data">0.46774</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">32</th>
+<td class="l data">v031</td>
+<td class="r data">0.11865</td>
+<td class="r data">0.07722</td>
+<td class="r data" nowrap>-0.13159</td>
+<td class="r data" nowrap>-0.06927</td>
+<td class="r data">0.40145</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">33</th>
+<td class="l data">v032</td>
+<td class="r data" nowrap>-0.00986</td>
+<td class="r data" nowrap>-0.24802</td>
+<td class="r data">0.01030</td>
+<td class="r data">0.09866</td>
+<td class="r data">0.29396</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">34</th>
+<td class="l data">v033</td>
+<td class="r data">0.00174</td>
+<td class="r data" nowrap>-0.08568</td>
+<td class="r data" nowrap>-0.01779</td>
+<td class="r data" nowrap>-0.12687</td>
+<td class="r data">0.35490</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">35</th>
+<td class="l data">v034</td>
+<td class="r data" nowrap>-0.00095</td>
+<td class="r data" nowrap>-0.03361</td>
+<td class="r data" nowrap>-0.05337</td>
+<td class="r data">0.00879</td>
+<td class="r data">0.24693</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">36</th>
+<td class="l data">v035</td>
+<td class="r data">0.03085</td>
+<td class="r data" nowrap>-0.11004</td>
+<td class="r data">0.00002</td>
+<td class="r data">0.02231</td>
+<td class="r data">0.14724</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">37</th>
+<td class="l data">v036</td>
+<td class="r data" nowrap>-0.01169</td>
+<td class="r data" nowrap>-0.00421</td>
+<td class="r data">0.02830</td>
+<td class="r data" nowrap>-0.05195</td>
+<td class="r data">0.26269</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">38</th>
+<td class="l data">v037</td>
+<td class="r data" nowrap>-0.03341</td>
+<td class="r data">0.07579</td>
+<td class="r data" nowrap>-0.04321</td>
+<td class="r data" nowrap>-0.04805</td>
+<td class="r data">0.25822</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">39</th>
+<td class="l data">v038</td>
+<td class="r data">0.38897</td>
+<td class="r data">0.13549</td>
+<td class="r data">0.44248</td>
+<td class="r data" nowrap>-0.16796</td>
+<td class="r data" nowrap>-0.24895</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">40</th>
+<td class="l data">v039</td>
+<td class="r data">0.22930</td>
+<td class="r data">0.05891</td>
+<td class="r data" nowrap>-0.06790</td>
+<td class="r data">0.02977</td>
+<td class="r data" nowrap>-0.43145</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">41</th>
+<td class="l data">v040</td>
+<td class="r data">0.08141</td>
+<td class="r data">0.16272</td>
+<td class="r data" nowrap>-0.15719</td>
+<td class="r data">0.01745</td>
+<td class="r data">0.47544</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">42</th>
+<td class="l data">v041</td>
+<td class="r data">0.36572</td>
+<td class="r data">0.01766</td>
+<td class="r data" nowrap>-0.02540</td>
+<td class="r data" nowrap>-0.11590</td>
+<td class="r data" nowrap>-0.19232</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">43</th>
+<td class="l data">v042</td>
+<td class="r data">0.35542</td>
+<td class="r data">0.12577</td>
+<td class="r data">0.10983</td>
+<td class="r data">0.09881</td>
+<td class="r data">0.11470</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">44</th>
+<td class="l data">v043</td>
+<td class="r data">0.02527</td>
+<td class="r data">0.06625</td>
+<td class="r data">0.04059</td>
+<td class="r data" nowrap>-0.07432</td>
+<td class="r data" nowrap>-0.12170</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">45</th>
+<td class="l data">v044</td>
+<td class="r data">0.00829</td>
+<td class="r data" nowrap>-0.05981</td>
+<td class="r data">0.14462</td>
+<td class="r data" nowrap>-0.04639</td>
+<td class="r data" nowrap>-0.23845</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">46</th>
+<td class="l data">v045</td>
+<td class="r data">0.08707</td>
+<td class="r data" nowrap>-0.01587</td>
+<td class="r data">0.13834</td>
+<td class="r data" nowrap>-0.00028</td>
+<td class="r data">0.03164</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">47</th>
+<td class="l data">v046</td>
+<td class="r data">0.05723</td>
+<td class="r data" nowrap>-0.06837</td>
+<td class="r data" nowrap>-0.00520</td>
+<td class="r data">0.15509</td>
+<td class="r data">0.08006</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">48</th>
+<td class="l data">v047</td>
+<td class="r data">0.04441</td>
+<td class="r data" nowrap>-0.03190</td>
+<td class="r data" nowrap>-0.00457</td>
+<td class="r data">0.01028</td>
+<td class="r data" nowrap>-0.14619</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">49</th>
+<td class="l data">v048</td>
+<td class="r data" nowrap>-0.15039</td>
+<td class="r data">0.08531</td>
+<td class="r data">0.73691</td>
+<td class="r data">0.06722</td>
+<td class="r data" nowrap>-0.03042</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">50</th>
+<td class="l data">v049</td>
+<td class="r data">0.12134</td>
+<td class="r data">0.32637</td>
+<td class="r data">0.28139</td>
+<td class="r data" nowrap>-0.14990</td>
+<td class="r data">0.43443</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">51</th>
+<td class="l data">v050</td>
+<td class="r data">0.19684</td>
+<td class="r data">0.02883</td>
+<td class="r data" nowrap>-0.12236</td>
+<td class="r data">0.01080</td>
+<td class="r data" nowrap>-0.25212</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">52</th>
+<td class="l data">v051</td>
+<td class="r data">0.20970</td>
+<td class="r data" nowrap>-0.01916</td>
+<td class="r data" nowrap>-0.20252</td>
+<td class="r data">0.08400</td>
+<td class="r data" nowrap>-0.15599</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">53</th>
+<td class="l data">v052</td>
+<td class="r data">0.15938</td>
+<td class="r data">0.04246</td>
+<td class="r data" nowrap>-0.09798</td>
+<td class="r data">0.16688</td>
+<td class="r data" nowrap>-0.08931</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">54</th>
+<td class="l data">v053</td>
+<td class="r data">0.17310</td>
+<td class="r data" nowrap>-0.00007</td>
+<td class="r data" nowrap>-0.10765</td>
+<td class="r data">0.05357</td>
+<td class="r data" nowrap>-0.09065</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">55</th>
+<td class="l data">v054</td>
+<td class="r data">0.10428</td>
+<td class="r data" nowrap>-0.12157</td>
+<td class="r data">0.09031</td>
+<td class="r data" nowrap>-0.02572</td>
+<td class="r data">0.01484</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">56</th>
+<td class="l data">v055</td>
+<td class="r data">0.05609</td>
+<td class="r data" nowrap>-0.04411</td>
+<td class="r data">0.19321</td>
+<td class="r data">0.02752</td>
+<td class="r data">0.02630</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">57</th>
+<td class="l data">v056_1</td>
+<td class="r data">0.06289</td>
+<td class="r data" nowrap>-0.00526</td>
+<td class="r data">0.05702</td>
+<td class="r data" nowrap>-0.32765</td>
+<td class="r data" nowrap>-0.19038</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">58</th>
+<td class="l data">v056_2</td>
+<td class="r data">0.15185</td>
+<td class="r data">0.02640</td>
+<td class="r data">0.02703</td>
+<td class="r data" nowrap>-0.06960</td>
+<td class="r data" nowrap>-0.11199</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">59</th>
+<td class="l data">v057</td>
+<td class="r data">0.29553</td>
+<td class="r data" nowrap>-0.00209</td>
+<td class="r data">0.02944</td>
+<td class="r data">0.07827</td>
+<td class="r data" nowrap>-0.13515</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">60</th>
+<td class="l data">v058</td>
+<td class="r data">0.10220</td>
+<td class="r data">0.02339</td>
+<td class="r data">0.01423</td>
+<td class="r data">0.07296</td>
+<td class="r data" nowrap>-0.07478</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">61</th>
+<td class="l data">v059</td>
+<td class="r data">0.06104</td>
+<td class="r data">0.10612</td>
+<td class="r data" nowrap>-0.07088</td>
+<td class="r data">0.04824</td>
+<td class="r data" nowrap>-0.20140</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">62</th>
+<td class="l data">v060</td>
+<td class="r data">0.03191</td>
+<td class="r data" nowrap>-0.04568</td>
+<td class="r data" nowrap>-0.00179</td>
+<td class="r data">0.04023</td>
+<td class="r data" nowrap>-0.08374</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">63</th>
+<td class="l data">v063</td>
+<td class="r data" nowrap>-0.04839</td>
+<td class="r data">0.00097</td>
+<td class="r data">0.04798</td>
+<td class="r data">0.10010</td>
+<td class="r data">0.00841</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">64</th>
+<td class="l data">v064</td>
+<td class="r data">0.03403</td>
+<td class="r data">0.02551</td>
+<td class="r data" nowrap>-0.05297</td>
+<td class="r data" nowrap>-0.00667</td>
+<td class="r data" nowrap>-0.26293</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">65</th>
+<td class="l data">v065</td>
+<td class="r data" nowrap>-0.15144</td>
+<td class="r data">0.00027</td>
+<td class="r data" nowrap>-0.10598</td>
+<td class="r data" nowrap>-0.02118</td>
+<td class="r data" nowrap>-0.12216</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">66</th>
+<td class="l data">v066</td>
+<td class="r data" nowrap>-0.17843</td>
+<td class="r data">0.21612</td>
+<td class="r data" nowrap>-0.09874</td>
+<td class="r data" nowrap>-0.15490</td>
+<td class="r data">0.06926</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">67</th>
+<td class="l data">v067</td>
+<td class="r data">0.10290</td>
+<td class="r data">0.00454</td>
+<td class="r data">0.00659</td>
+<td class="r data" nowrap>-0.01134</td>
+<td class="r data">0.09424</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">68</th>
+<td class="l data">v068</td>
+<td class="r data" nowrap>-0.15469</td>
+<td class="r data">0.15396</td>
+<td class="r data" nowrap>-0.14319</td>
+<td class="r data" nowrap>-0.03810</td>
+<td class="r data" nowrap>-0.03604</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">69</th>
+<td class="l data">v069</td>
+<td class="r data">0.22407</td>
+<td class="r data">0.36110</td>
+<td class="r data">0.06156</td>
+<td class="r data" nowrap>-0.03246</td>
+<td class="r data" nowrap>-0.11334</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">70</th>
+<td class="l data">v070</td>
+<td class="r data">0.02241</td>
+<td class="r data">0.03650</td>
+<td class="r data">0.03055</td>
+<td class="r data">0.13515</td>
+<td class="r data" nowrap>-0.04957</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">71</th>
+<td class="l data">v071</td>
+<td class="r data" nowrap>-0.01090</td>
+<td class="r data">0.03290</td>
+<td class="r data" nowrap>-0.00923</td>
+<td class="r data">0.09647</td>
+<td class="r data" nowrap>-0.02226</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">72</th>
+<td class="l data">v072</td>
+<td class="r data">0.00665</td>
+<td class="r data">0.01391</td>
+<td class="r data" nowrap>-0.13188</td>
+<td class="r data" nowrap>-0.10845</td>
+<td class="r data">0.26511</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">73</th>
+<td class="l data">v073</td>
+<td class="r data" nowrap>-0.21590</td>
+<td class="r data" nowrap>-0.54820</td>
+<td class="r data">0.05536</td>
+<td class="r data">0.03743</td>
+<td class="r data" nowrap>-0.23387</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">74</th>
+<td class="l data">v074</td>
+<td class="r data" nowrap>-0.04722</td>
+<td class="r data" nowrap>-0.11443</td>
+<td class="r data" nowrap>-0.03276</td>
+<td class="r data" nowrap>-0.04937</td>
+<td class="r data" nowrap>-0.02205</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">75</th>
+<td class="l data">v075</td>
+<td class="r data" nowrap>-0.18403</td>
+<td class="r data">0.08149</td>
+<td class="r data" nowrap>-0.12789</td>
+<td class="r data">0.13036</td>
+<td class="r data">0.03529</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">76</th>
+<td class="l data">v076</td>
+<td class="r data" nowrap>-0.07938</td>
+<td class="r data" nowrap>-0.01895</td>
+<td class="r data">0.02769</td>
+<td class="r data">0.09844</td>
+<td class="r data">0.01430</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">77</th>
+<td class="l data">v077</td>
+<td class="r data">0.10959</td>
+<td class="r data">0.12484</td>
+<td class="r data">0.02274</td>
+<td class="r data">0.12040</td>
+<td class="r data" nowrap>-0.02666</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">78</th>
+<td class="l data">v078</td>
+<td class="r data">0.06725</td>
+<td class="r data">0.10618</td>
+<td class="r data">0.00811</td>
+<td class="r data">0.15032</td>
+<td class="r data" nowrap>-0.16627</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">79</th>
+<td class="l data">v079</td>
+<td class="r data">0.04408</td>
+<td class="r data">0.13553</td>
+<td class="r data">0.13540</td>
+<td class="r data">0.06750</td>
+<td class="r data" nowrap>-0.09513</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">80</th>
+<td class="l data">v081</td>
+<td class="r data">0.08768</td>
+<td class="r data">0.01002</td>
+<td class="r data" nowrap>-0.00353</td>
+<td class="r data">0.07345</td>
+<td class="r data" nowrap>-0.09473</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">81</th>
+<td class="l data">v082</td>
+<td class="r data">0.00804</td>
+<td class="r data">0.03612</td>
+<td class="r data" nowrap>-0.06284</td>
+<td class="r data">0.12418</td>
+<td class="r data" nowrap>-0.08659</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">82</th>
+<td class="l data">v083</td>
+<td class="r data">0.05277</td>
+<td class="r data">0.05061</td>
+<td class="r data">0.00300</td>
+<td class="r data">0.03525</td>
+<td class="r data" nowrap>-0.12023</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">83</th>
+<td class="l data">v084</td>
+<td class="r data">0.02204</td>
+<td class="r data">0.16468</td>
+<td class="r data">0.04033</td>
+<td class="r data">0.73851</td>
+<td class="r data">0.04252</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">84</th>
+<td class="l data">v085</td>
+<td class="r data">0.77067</td>
+<td class="r data">0.00717</td>
+<td class="r data" nowrap>-0.08871</td>
+<td class="r data">0.07290</td>
+<td class="r data">0.11692</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">85</th>
+<td class="l data">v086</td>
+<td class="r data">0.11404</td>
+<td class="r data">0.02413</td>
+<td class="r data">0.06677</td>
+<td class="r data">0.01970</td>
+<td class="r data" nowrap>-0.10373</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">86</th>
+<td class="l data">v087</td>
+<td class="r data" nowrap>-0.08967</td>
+<td class="r data" nowrap>-0.07199</td>
+<td class="r data">0.83317</td>
+<td class="r data">0.02498</td>
+<td class="r data" nowrap>-0.07637</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">87</th>
+<td class="l data">v088</td>
+<td class="r data">0.03482</td>
+<td class="r data" nowrap>-0.04480</td>
+<td class="r data" nowrap>-0.01045</td>
+<td class="r data">0.07593</td>
+<td class="r data" nowrap>-0.08908</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">88</th>
+<td class="l data">v090</td>
+<td class="r data">0.00277</td>
+<td class="r data" nowrap>-0.07839</td>
+<td class="r data">0.03463</td>
+<td class="r data">0.11994</td>
+<td class="r data">0.04197</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">89</th>
+<td class="l data">v091</td>
+<td class="r data">0.12488</td>
+<td class="r data">0.07476</td>
+<td class="r data">0.00680</td>
+<td class="r data">0.06376</td>
+<td class="r data" nowrap>-0.11831</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">90</th>
+<td class="l data">v092</td>
+<td class="r data" nowrap>-0.39708</td>
+<td class="r data">0.34149</td>
+<td class="r data" nowrap>-0.16048</td>
+<td class="r data" nowrap>-0.35685</td>
+<td class="r data">0.08190</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">91</th>
+<td class="l data">v093</td>
+<td class="r data" nowrap>-0.03191</td>
+<td class="r data">0.14869</td>
+<td class="r data" nowrap>-0.01003</td>
+<td class="r data">0.02749</td>
+<td class="r data" nowrap>-0.07316</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">92</th>
+<td class="l data">v094</td>
+<td class="r data" nowrap>-0.06473</td>
+<td class="r data">0.08246</td>
+<td class="r data" nowrap>-0.07964</td>
+<td class="r data">0.24875</td>
+<td class="r data" nowrap>-0.08675</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">93</th>
+<td class="l data">v095</td>
+<td class="r data" nowrap>-0.01659</td>
+<td class="r data">0.10366</td>
+<td class="r data" nowrap>-0.04983</td>
+<td class="r data">0.19060</td>
+<td class="r data" nowrap>-0.17869</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">94</th>
+<td class="l data">v096</td>
+<td class="r data" nowrap>-0.10002</td>
+<td class="r data">0.05807</td>
+<td class="r data">0.02482</td>
+<td class="r data">0.04985</td>
+<td class="r data" nowrap>-0.13720</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">95</th>
+<td class="l data">v097</td>
+<td class="r data" nowrap>-0.05571</td>
+<td class="r data">0.08386</td>
+<td class="r data" nowrap>-0.08609</td>
+<td class="r data" nowrap>-0.10657</td>
+<td class="r data" nowrap>-0.13902</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">96</th>
+<td class="l data">v098</td>
+<td class="r data" nowrap>-0.06593</td>
+<td class="r data" nowrap>-0.00046</td>
+<td class="r data" nowrap>-0.03407</td>
+<td class="r data" nowrap>-0.07350</td>
+<td class="r data" nowrap>-0.09135</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">97</th>
+<td class="l data">v099</td>
+<td class="r data" nowrap>-0.15691</td>
+<td class="r data">0.20429</td>
+<td class="r data" nowrap>-0.21608</td>
+<td class="r data" nowrap>-0.11588</td>
+<td class="r data" nowrap>-0.15515</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">98</th>
+<td class="l data">v100</td>
+<td class="r data" nowrap>-0.06219</td>
+<td class="r data">0.00921</td>
+<td class="r data" nowrap>-0.05211</td>
+<td class="r data" nowrap>-0.29642</td>
+<td class="r data">0.01036</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">99</th>
+<td class="l data">v101</td>
+<td class="r data" nowrap>-0.08662</td>
+<td class="r data">0.12226</td>
+<td class="r data" nowrap>-0.13865</td>
+<td class="r data">0.29480</td>
+<td class="r data" nowrap>-0.21835</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">100</th>
+<td class="l data">v102</td>
+<td class="r data" nowrap>-0.08607</td>
+<td class="r data">0.08299</td>
+<td class="r data" nowrap>-0.12998</td>
+<td class="r data">0.21062</td>
+<td class="r data" nowrap>-0.21066</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">101</th>
+<td class="l data">v103</td>
+<td class="r data" nowrap>-0.05729</td>
+<td class="r data">0.18662</td>
+<td class="r data" nowrap>-0.16023</td>
+<td class="r data">0.18907</td>
+<td class="r data" nowrap>-0.25457</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">102</th>
+<td class="l data">v104</td>
+<td class="r data" nowrap>-0.05366</td>
+<td class="r data">0.04760</td>
+<td class="r data" nowrap>-0.09771</td>
+<td class="r data">0.28459</td>
+<td class="r data" nowrap>-0.12613</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">103</th>
+<td class="l data">v105</td>
+<td class="r data" nowrap>-0.00140</td>
+<td class="r data">0.04919</td>
+<td class="r data" nowrap>-0.12877</td>
+<td class="r data">0.03680</td>
+<td class="r data" nowrap>-0.11300</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">104</th>
+<td class="l data">v107</td>
+<td class="r data" nowrap>-0.05640</td>
+<td class="r data">0.16000</td>
+<td class="r data" nowrap>-0.11884</td>
+<td class="r data">0.06494</td>
+<td class="r data" nowrap>-0.06023</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">105</th>
+<td class="l data">v108</td>
+<td class="r data" nowrap>-0.04452</td>
+<td class="r data" nowrap>-0.01965</td>
+<td class="r data">0.00161</td>
+<td class="r data">0.28574</td>
+<td class="r data">0.02555</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">106</th>
+<td class="l data">v109</td>
+<td class="r data" nowrap>-0.03051</td>
+<td class="r data" nowrap>-0.04315</td>
+<td class="r data" nowrap>-0.04050</td>
+<td class="r data">0.12985</td>
+<td class="r data" nowrap>-0.01409</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">107</th>
+<td class="l data">v110</td>
+<td class="r data" nowrap>-0.21853</td>
+<td class="r data">0.64578</td>
+<td class="r data">0.04806</td>
+<td class="r data">0.19435</td>
+<td class="r data">0.07264</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">108</th>
+<td class="l data">v111</td>
+<td class="r data" nowrap>-0.14632</td>
+<td class="r data">0.52261</td>
+<td class="r data">0.09627</td>
+<td class="r data">0.20310</td>
+<td class="r data">0.02178</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">109</th>
+<td class="l data">v112</td>
+<td class="r data" nowrap>-0.25520</td>
+<td class="r data">0.44839</td>
+<td class="r data" nowrap>-0.00575</td>
+<td class="r data">0.00211</td>
+<td class="r data">0.12875</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">110</th>
+<td class="l data">v113</td>
+<td class="r data">0.06880</td>
+<td class="r data">0.16182</td>
+<td class="r data" nowrap>-0.06411</td>
+<td class="r data">0.18848</td>
+<td class="r data" nowrap>-0.04474</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">111</th>
+<td class="l data">v114</td>
+<td class="r data" nowrap>-0.15842</td>
+<td class="r data" nowrap>-0.22957</td>
+<td class="r data">0.04986</td>
+<td class="r data" nowrap>-0.12486</td>
+<td class="r data">0.15928</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">112</th>
+<td class="l data">v115</td>
+<td class="r data" nowrap>-0.16218</td>
+<td class="r data" nowrap>-0.25311</td>
+<td class="r data" nowrap>-0.05888</td>
+<td class="r data" nowrap>-0.03333</td>
+<td class="r data">0.04478</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">113</th>
+<td class="l data">v116</td>
+<td class="r data" nowrap>-0.05524</td>
+<td class="r data" nowrap>-0.20070</td>
+<td class="r data" nowrap>-0.00012</td>
+<td class="r data">0.02958</td>
+<td class="r data">0.01967</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">114</th>
+<td class="l data">v117</td>
+<td class="r data">0.14106</td>
+<td class="r data" nowrap>-0.18836</td>
+<td class="r data" nowrap>-0.13917</td>
+<td class="r data">0.02992</td>
+<td class="r data">0.22370</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">115</th>
+<td class="l data">v118</td>
+<td class="r data">0.06563</td>
+<td class="r data" nowrap>-0.12080</td>
+<td class="r data">0.00352</td>
+<td class="r data">0.09150</td>
+<td class="r data">0.05476</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">116</th>
+<td class="l data">v119</td>
+<td class="r data" nowrap>-0.12351</td>
+<td class="r data" nowrap>-0.17044</td>
+<td class="r data">0.10075</td>
+<td class="r data" nowrap>-0.15916</td>
+<td class="r data">0.19980</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">117</th>
+<td class="l data">v120</td>
+<td class="r data" nowrap>-0.01507</td>
+<td class="r data" nowrap>-0.31885</td>
+<td class="r data">0.04033</td>
+<td class="r data">0.11218</td>
+<td class="r data">0.48963</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">118</th>
+<td class="l data">v121</td>
+<td class="r data">0.06130</td>
+<td class="r data" nowrap>-0.05213</td>
+<td class="r data" nowrap>-0.02411</td>
+<td class="r data">0.01201</td>
+<td class="r data">0.11989</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">119</th>
+<td class="l data">v122</td>
+<td class="r data" nowrap>-0.00494</td>
+<td class="r data" nowrap>-0.20279</td>
+<td class="r data">0.02241</td>
+<td class="r data">0.12385</td>
+<td class="r data">0.18725</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">120</th>
+<td class="l data">v123</td>
+<td class="r data" nowrap>-0.03843</td>
+<td class="r data" nowrap>-0.17360</td>
+<td class="r data" nowrap>-0.01170</td>
+<td class="r data">0.02850</td>
+<td class="r data">0.54255</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f5</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">121</th>
+<td class="l data">v124</td>
+<td class="r data">0.01393</td>
+<td class="r data">0.02842</td>
+<td class="r data">0.34773</td>
+<td class="r data">0.00251</td>
+<td class="r data" nowrap>-0.23065</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">122</th>
+<td class="l data">v125</td>
+<td class="r data">0.18341</td>
+<td class="r data" nowrap>-0.00348</td>
+<td class="r data" nowrap>-0.00913</td>
+<td class="r data">0.04404</td>
+<td class="r data" nowrap>-0.01566</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">123</th>
+<td class="l data">v126</td>
+<td class="r data">0.03098</td>
+<td class="r data" nowrap>-0.01455</td>
+<td class="r data">0.17329</td>
+<td class="r data" nowrap>-0.01147</td>
+<td class="r data">0.02867</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">124</th>
+<td class="l data">v127</td>
+<td class="r data">0.33414</td>
+<td class="r data">0.07545</td>
+<td class="r data">0.26766</td>
+<td class="r data" nowrap>-0.10696</td>
+<td class="r data">0.22484</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">125</th>
+<td class="l data">v128</td>
+<td class="r data">0.40278</td>
+<td class="r data">0.02971</td>
+<td class="r data" nowrap>-0.10235</td>
+<td class="r data" nowrap>-0.05576</td>
+<td class="r data" nowrap>-0.16445</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">126</th>
+<td class="l data">v130</td>
+<td class="r data">0.02911</td>
+<td class="r data" nowrap>-0.00938</td>
+<td class="r data">0.27995</td>
+<td class="r data" nowrap>-0.18318</td>
+<td class="r data">0.12835</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">127</th>
+<td class="l data">v131</td>
+<td class="r data">0.26168</td>
+<td class="r data" nowrap>-0.02437</td>
+<td class="r data" nowrap>-0.08841</td>
+<td class="r data">0.05128</td>
+<td class="r data">0.26723</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">128</th>
+<td class="l data">v132</td>
+<td class="r data" nowrap>-0.08145</td>
+<td class="r data" nowrap>-0.02145</td>
+<td class="r data">0.53628</td>
+<td class="r data" nowrap>-0.06969</td>
+<td class="r data">0.03427</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">129</th>
+<td class="l data">v133</td>
+<td class="r data" nowrap>-0.12528</td>
+<td class="r data">0.10499</td>
+<td class="r data">0.46418</td>
+<td class="r data">0.16110</td>
+<td class="r data" nowrap>-0.08956</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">130</th>
+<td class="l data">v134</td>
+<td class="r data">0.00065</td>
+<td class="r data" nowrap>-0.03903</td>
+<td class="r data">0.11291</td>
+<td class="r data" nowrap>-0.03008</td>
+<td class="r data">0.02935</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">131</th>
+<td class="l data">v135</td>
+<td class="r data" nowrap>-0.02613</td>
+<td class="r data">0.07376</td>
+<td class="r data">0.26143</td>
+<td class="r data">0.00519</td>
+<td class="r data">0.03230</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">132</th>
+<td class="l data">v136</td>
+<td class="r data">0.25796</td>
+<td class="r data" nowrap>-0.02360</td>
+<td class="r data" nowrap>-0.09080</td>
+<td class="r data">0.05249</td>
+<td class="r data">0.26712</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">133</th>
+<td class="l data">v137</td>
+<td class="r data">0.03632</td>
+<td class="r data">0.01933</td>
+<td class="r data">0.08879</td>
+<td class="r data">0.03286</td>
+<td class="r data" nowrap>-0.24856</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">134</th>
+<td class="l data">v138</td>
+<td class="r data" nowrap>-0.06790</td>
+<td class="r data" nowrap>-0.05856</td>
+<td class="r data">0.78300</td>
+<td class="r data">0.03076</td>
+<td class="r data" nowrap>-0.19001</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">135</th>
+<td class="l data">v139</td>
+<td class="r data">0.07889</td>
+<td class="r data">0.07092</td>
+<td class="r data" nowrap>-0.06801</td>
+<td class="r data">0.04801</td>
+<td class="r data" nowrap>-0.22572</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">136</th>
+<td class="l data">v140</td>
+<td class="r data">0.23114</td>
+<td class="r data">0.00362</td>
+<td class="r data" nowrap>-0.12817</td>
+<td class="r data">0.03313</td>
+<td class="r data" nowrap>-0.24552</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">137</th>
+<td class="l data">v141</td>
+<td class="r data">0.46037</td>
+<td class="r data">0.36451</td>
+<td class="r data">0.16436</td>
+<td class="r data" nowrap>-0.06104</td>
+<td class="r data">0.27375</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">138</th>
+<td class="l data">v145</td>
+<td class="r data">0.06520</td>
+<td class="r data" nowrap>-0.01127</td>
+<td class="r data" nowrap>-0.04969</td>
+<td class="r data" nowrap>-0.02444</td>
+<td class="r data">0.03937</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">139</th>
+<td class="l data">v146</td>
+<td class="r data">0.07189</td>
+<td class="r data" nowrap>-0.03723</td>
+<td class="r data">0.04650</td>
+<td class="r data">0.01802</td>
+<td class="r data">0.01691</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">140</th>
+<td class="l data">v147</td>
+<td class="r data" nowrap>-0.00306</td>
+<td class="r data">0.03678</td>
+<td class="r data" nowrap>-0.02416</td>
+<td class="r data">0.18248</td>
+<td class="r data" nowrap>-0.08481</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">141</th>
+<td class="l data">v148</td>
+<td class="r data">0.22665</td>
+<td class="r data">0.35612</td>
+<td class="r data">0.06208</td>
+<td class="r data" nowrap>-0.04536</td>
+<td class="r data" nowrap>-0.11984</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">142</th>
+<td class="l data">v149</td>
+<td class="r data">0.02491</td>
+<td class="r data">0.11568</td>
+<td class="r data" nowrap>-0.00581</td>
+<td class="r data">0.07576</td>
+<td class="r data" nowrap>-0.00653</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">143</th>
+<td class="l data">v150</td>
+<td class="r data">0.01676</td>
+<td class="r data">0.04187</td>
+<td class="r data">0.02812</td>
+<td class="r data">0.13592</td>
+<td class="r data" nowrap>-0.05334</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">144</th>
+<td class="l data">v152</td>
+<td class="r data">0.03015</td>
+<td class="r data" nowrap>-0.00855</td>
+<td class="r data" nowrap>-0.04421</td>
+<td class="r data">0.06081</td>
+<td class="r data" nowrap>-0.01293</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">145</th>
+<td class="l data">v153</td>
+<td class="r data">0.06402</td>
+<td class="r data" nowrap>-0.02590</td>
+<td class="r data">0.01005</td>
+<td class="r data">0.00576</td>
+<td class="r data" nowrap>-0.02150</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">146</th>
+<td class="l data">v154</td>
+<td class="r data" nowrap>-0.01132</td>
+<td class="r data">0.01112</td>
+<td class="r data">0.00789</td>
+<td class="r data">0.05672</td>
+<td class="r data">0.13298</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">147</th>
+<td class="l data">v155</td>
+<td class="r data" nowrap>-0.06753</td>
+<td class="r data" nowrap>-0.12281</td>
+<td class="r data" nowrap>-0.02722</td>
+<td class="r data" nowrap>-0.02228</td>
+<td class="r data" nowrap>-0.09617</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">148</th>
+<td class="l data">v156</td>
+<td class="r data" nowrap>-0.21531</td>
+<td class="r data" nowrap>-0.54522</td>
+<td class="r data">0.05674</td>
+<td class="r data">0.03555</td>
+<td class="r data" nowrap>-0.23356</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f2</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">149</th>
+<td class="l data">v157</td>
+<td class="r data">0.07114</td>
+<td class="r data">0.01956</td>
+<td class="r data" nowrap>-0.04679</td>
+<td class="r data">0.08100</td>
+<td class="r data" nowrap>-0.11150</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">150</th>
+<td class="l data">v158</td>
+<td class="r data">0.02304</td>
+<td class="r data">0.02763</td>
+<td class="r data" nowrap>-0.04039</td>
+<td class="r data">0.11639</td>
+<td class="r data">0.06023</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">151</th>
+<td class="l data">v159</td>
+<td class="r data">0.71503</td>
+<td class="r data">0.05917</td>
+<td class="r data" nowrap>-0.06789</td>
+<td class="r data">0.07447</td>
+<td class="r data">0.03766</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">152</th>
+<td class="l data">v160</td>
+<td class="r data" nowrap>-0.01742</td>
+<td class="r data">0.09996</td>
+<td class="r data" nowrap>-0.05159</td>
+<td class="r data">0.19762</td>
+<td class="r data" nowrap>-0.17669</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">153</th>
+<td class="l data">v161</td>
+<td class="r data" nowrap>-0.20779</td>
+<td class="r data" nowrap>-0.13187</td>
+<td class="r data" nowrap>-0.00467</td>
+<td class="r data">0.08530</td>
+<td class="r data">0.12619</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">154</th>
+<td class="l data">v162</td>
+<td class="r data">0.12980</td>
+<td class="r data">0.07801</td>
+<td class="r data" nowrap>-0.01001</td>
+<td class="r data">0.17725</td>
+<td class="r data" nowrap>-0.05629</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">155</th>
+<td class="l data">v165</td>
+<td class="r data" nowrap>-0.45670</td>
+<td class="r data">0.25733</td>
+<td class="r data" nowrap>-0.18424</td>
+<td class="r data" nowrap>-0.37445</td>
+<td class="r data">0.05917</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">156</th>
+<td class="l data">v166</td>
+<td class="r data">0.41788</td>
+<td class="r data">0.13876</td>
+<td class="r data">0.18542</td>
+<td class="r data" nowrap>-0.45375</td>
+<td class="r data" nowrap>-0.06614</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">157</th>
+<td class="l data">v167</td>
+<td class="r data" nowrap>-0.39324</td>
+<td class="r data">0.35585</td>
+<td class="r data" nowrap>-0.15489</td>
+<td class="r data" nowrap>-0.33529</td>
+<td class="r data">0.06267</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">158</th>
+<td class="l data">v168</td>
+<td class="r data" nowrap>-0.00944</td>
+<td class="r data">0.18620</td>
+<td class="r data" nowrap>-0.01101</td>
+<td class="r data">0.10656</td>
+<td class="r data">0.02301</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">159</th>
+<td class="l data">v170</td>
+<td class="r data">0.05571</td>
+<td class="r data">0.18865</td>
+<td class="r data" nowrap>-0.01988</td>
+<td class="r data">0.11723</td>
+<td class="r data" nowrap>-0.02918</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">160</th>
+<td class="l data">v171</td>
+<td class="r data" nowrap>-0.19160</td>
+<td class="r data">0.12576</td>
+<td class="r data" nowrap>-0.03705</td>
+<td class="r data" nowrap>-0.37316</td>
+<td class="r data">0.20245</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">161</th>
+<td class="l data">v172</td>
+<td class="r data" nowrap>-0.09846</td>
+<td class="r data">0.07287</td>
+<td class="r data">0.06682</td>
+<td class="r data" nowrap>-0.35069</td>
+<td class="r data">0.06178</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data" nowrap>-1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">162</th>
+<td class="l data">v173</td>
+<td class="r data">0.03167</td>
+<td class="r data">0.05614</td>
+<td class="r data" nowrap>-0.00589</td>
+<td class="r data">0.50191</td>
+<td class="r data">0.08045</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">163</th>
+<td class="l data">v174</td>
+<td class="r data">0.02090</td>
+<td class="r data">0.18247</td>
+<td class="r data">0.09633</td>
+<td class="r data">0.45957</td>
+<td class="r data" nowrap>-0.00468</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">164</th>
+<td class="l data">v175</td>
+<td class="r data" nowrap>-0.05175</td>
+<td class="r data" nowrap>-0.01855</td>
+<td class="r data" nowrap>-0.00566</td>
+<td class="r data">0.31876</td>
+<td class="r data">0.01530</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f4</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">165</th>
+<td class="l data">v176</td>
+<td class="r data" nowrap>-0.01933</td>
+<td class="r data" nowrap>-0.13135</td>
+<td class="r data">0.04743</td>
+<td class="r data">0.02971</td>
+<td class="r data">0.08236</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">166</th>
+<td class="l data">v178</td>
+<td class="r data">0.49108</td>
+<td class="r data" nowrap>-0.03436</td>
+<td class="r data" nowrap>-0.14036</td>
+<td class="r data" nowrap>-0.00118</td>
+<td class="r data" nowrap>-0.05845</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">167</th>
+<td class="l data">v179</td>
+<td class="r data">0.38796</td>
+<td class="r data">0.04310</td>
+<td class="r data">0.03963</td>
+<td class="r data">0.05868</td>
+<td class="r data">0.19803</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">168</th>
+<td class="l data">v180</td>
+<td class="r data">0.23585</td>
+<td class="r data" nowrap>-0.04946</td>
+<td class="r data" nowrap>-0.00914</td>
+<td class="r data" nowrap>-0.06435</td>
+<td class="r data" nowrap>-0.02430</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">169</th>
+<td class="l data">v181</td>
+<td class="r data">0.21654</td>
+<td class="r data" nowrap>-0.02799</td>
+<td class="r data" nowrap>-0.05411</td>
+<td class="r data">0.08108</td>
+<td class="r data">0.13906</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">170</th>
+<td class="l data">v189</td>
+<td class="r data">0.67641</td>
+<td class="r data">0.02192</td>
+<td class="r data" nowrap>-0.06336</td>
+<td class="r data">0.07752</td>
+<td class="r data">0.15706</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">171</th>
+<td class="l data">v190</td>
+<td class="r data">0.39040</td>
+<td class="r data" nowrap>-0.07371</td>
+<td class="r data" nowrap>-0.03557</td>
+<td class="r data" nowrap>-0.00492</td>
+<td class="r data" nowrap>-0.03440</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">172</th>
+<td class="l data">v191</td>
+<td class="r data">0.10703</td>
+<td class="r data">0.05014</td>
+<td class="r data">0.05171</td>
+<td class="r data" nowrap>-0.01100</td>
+<td class="r data">0.01136</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">173</th>
+<td class="l data">v192</td>
+<td class="r data">0.13190</td>
+<td class="r data" nowrap>-0.00711</td>
+<td class="r data" nowrap>-0.02199</td>
+<td class="r data">0.07545</td>
+<td class="r data" nowrap>-0.11206</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">174</th>
+<td class="l data">v193</td>
+<td class="r data">0.00731</td>
+<td class="r data" nowrap>-0.03715</td>
+<td class="r data">0.29628</td>
+<td class="r data" nowrap>-0.13450</td>
+<td class="r data">0.04537</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">175</th>
+<td class="l data">v194</td>
+<td class="r data">0.03012</td>
+<td class="r data" nowrap>-0.01244</td>
+<td class="r data">0.10528</td>
+<td class="r data" nowrap>-0.00735</td>
+<td class="r data">0.00230</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">176</th>
+<td class="l data">v195</td>
+<td class="r data">0.03115</td>
+<td class="r data">0.02472</td>
+<td class="r data">0.07234</td>
+<td class="r data">0.02187</td>
+<td class="r data" nowrap>-0.02600</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">177</th>
+<td class="l data">v196</td>
+<td class="r data" nowrap>-0.14759</td>
+<td class="r data">0.04247</td>
+<td class="r data">0.75890</td>
+<td class="r data">0.05539</td>
+<td class="r data">0.01420</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f3</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">178</th>
+<td class="l data">v198</td>
+<td class="r data">0.02217</td>
+<td class="r data" nowrap>-0.04566</td>
+<td class="r data">0.06101</td>
+<td class="r data">0.01940</td>
+<td class="r data">0.10588</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">179</th>
+<td class="l data">v199</td>
+<td class="r data">0.01600</td>
+<td class="r data" nowrap>-0.00355</td>
+<td class="r data">0.02474</td>
+<td class="r data">0.04911</td>
+<td class="r data">0.07151</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">180</th>
+<td class="l data">v202</td>
+<td class="r data" nowrap>-0.02953</td>
+<td class="r data" nowrap>-0.04088</td>
+<td class="r data">0.10095</td>
+<td class="r data">0.05495</td>
+<td class="r data" nowrap>-0.04116</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">181</th>
+<td class="l data">v203</td>
+<td class="r data" nowrap>-0.04550</td>
+<td class="r data" nowrap>-0.12380</td>
+<td class="r data">0.28987</td>
+<td class="r data">0.03201</td>
+<td class="r data" nowrap>-0.19888</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">182</th>
+<td class="l data">v205</td>
+<td class="r data" nowrap>-0.04708</td>
+<td class="r data">0.00984</td>
+<td class="r data">0.01511</td>
+<td class="r data">0.01775</td>
+<td class="r data" nowrap>-0.02915</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">183</th>
+<td class="l data">v206</td>
+<td class="r data">0.45382</td>
+<td class="r data">0.22146</td>
+<td class="r data">0.01424</td>
+<td class="r data" nowrap>-0.08985</td>
+<td class="r data" nowrap>-0.23081</td>
+<td class="r data">1</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">f1</td>
+<td class="r data">1</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">184</th>
+<td class="l data">v207</td>
+<td class="r data">0.13003</td>
+<td class="r data" nowrap>-0.02309</td>
+<td class="r data">0.29177</td>
+<td class="r data" nowrap>-0.19734</td>
+<td class="r data" nowrap>-0.17951</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">185</th>
+<td class="l data">v208</td>
+<td class="r data">0.15569</td>
+<td class="r data">0.09635</td>
+<td class="r data">0.00695</td>
+<td class="r data" nowrap>-0.01848</td>
+<td class="r data" nowrap>-0.16065</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">186</th>
+<td class="l data">v210</td>
+<td class="r data">0.07878</td>
+<td class="r data">0.04711</td>
+<td class="r data" nowrap>-0.03980</td>
+<td class="r data">0.04754</td>
+<td class="r data" nowrap>-0.12091</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">187</th>
+<td class="l data">v211</td>
+<td class="r data">0.08287</td>
+<td class="r data">0.22569</td>
+<td class="r data" nowrap>-0.03055</td>
+<td class="r data">0.14220</td>
+<td class="r data" nowrap>-0.19963</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">188</th>
+<td class="l data">v212</td>
+<td class="r data" nowrap>-0.01367</td>
+<td class="r data">0.14788</td>
+<td class="r data">0.00990</td>
+<td class="r data">0.03616</td>
+<td class="r data" nowrap>-0.12473</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">189</th>
+<td class="l data">v213</td>
+<td class="r data" nowrap>-0.03904</td>
+<td class="r data">0.07896</td>
+<td class="r data" nowrap>-0.05434</td>
+<td class="r data">0.04749</td>
+<td class="r data" nowrap>-0.08990</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">190</th>
+<td class="l data">v214</td>
+<td class="r data" nowrap>-0.02487</td>
+<td class="r data">0.00761</td>
+<td class="r data" nowrap>-0.03479</td>
+<td class="r data" nowrap>-0.01737</td>
+<td class="r data" nowrap>-0.00437</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">191</th>
+<td class="l data">v216</td>
+<td class="r data">0.01819</td>
+<td class="r data">0.00326</td>
+<td class="r data" nowrap>-0.00706</td>
+<td class="r data" nowrap>-0.02946</td>
+<td class="r data">0.05645</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">192</th>
+<td class="l data">v219</td>
+<td class="r data" nowrap>-0.02547</td>
+<td class="r data">0.04870</td>
+<td class="r data" nowrap>-0.11142</td>
+<td class="r data">0.03016</td>
+<td class="r data" nowrap>-0.08759</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">193</th>
+<td class="l data">v220</td>
+<td class="r data" nowrap>-0.04921</td>
+<td class="r data">0.00566</td>
+<td class="r data" nowrap>-0.02783</td>
+<td class="r data">0.01767</td>
+<td class="r data" nowrap>-0.04131</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">194</th>
+<td class="l data">v223</td>
+<td class="r data" nowrap>-0.05934</td>
+<td class="r data">0.29603</td>
+<td class="r data" nowrap>-0.14179</td>
+<td class="r data">0.11125</td>
+<td class="r data" nowrap>-0.26850</td>
+<td class="r data">0</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="r data">.</td>
+<td class="l data">&nbsp;</td>
+<td class="r data">.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br>
+</div>
+</body>
+</html>
