@@ -25,14 +25,14 @@
 
 %macro verify_directory(dirname=, label=);
     data _null_;
-        rc=filename('verifydir', "&whereisit/&dirname");
-        did=dopen('verifydir');
+        rc=filename('verifdir', "&whereisit/&dirname");
+        did=dopen('verifdir');
         if did=0 then do;
             put "ERROR: Create the &label directory &whereisit/&dirname before running this programme.";
             abort cancel;
         end;
         rc=dclose(did);
-        rc=filename('verifydir');
+        rc=filename('verifdir');
     run;
 %mend verify_directory;
 

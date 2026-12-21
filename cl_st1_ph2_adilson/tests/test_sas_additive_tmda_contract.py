@@ -1,5 +1,6 @@
 import csv
 import math
+import re
 import statistics
 import unittest
 from pathlib import Path
@@ -19,6 +20,26 @@ def read_csv(path, delimiter=","):
 
 
 class SasAdditiveTmdaContractTests(unittest.TestCase):
+    def test_directory_checks_use_a_consistent_valid_fileref(self):
+        source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
+        macro_start = source.index("%macro verify_directory")
+        macro_end = source.index("%mend verify_directory;", macro_start)
+        directory_macro = source[macro_start:macro_end]
+
+        filerefs = re.findall(
+            r"(?:filename|dopen)\s*\(\s*'([^']+)'", directory_macro
+        )
+        self.assertEqual(len(filerefs), 3)
+        self.assertEqual(len(set(filerefs)), 1)
+        self.assertLessEqual(len(filerefs[0]), 8)
+        self.assertIn("if did=0 then do;", directory_macro)
+        self.assertIn("abort cancel;", directory_macro)
+
+        for directory in ("inputfolder", "referencefolder", "myfolder"):
+            self.assertIn(
+                f"%verify_directory(dirname=&{directory}", source
+            )
+
     def test_reference_scores_reconstruct_from_base_matrices(self):
         base_rows = []
         for filename in ("didactic_1_counts.tsv", "spontaneous_counts.tsv"):
