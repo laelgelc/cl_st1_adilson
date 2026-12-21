@@ -1,0 +1,575 @@
+ 
+ 1          OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 68         
+ 69         /* Create a non-destructive ZIP archive of the folder containing this saved
+ 70            SAS Studio programme. Configure the SAS OnDemand username below. */
+ 71         
+ 72         %let zip_sas_user = u63529080;
+ 73         
+ 74         %let zip_utility_error=0;
+ 75         
+ 76         data _null_;
+ 77             length program_path source_dir home_dir archive_dir archive_path $4096
+ 78                    folder_name home_user $512;
+ 79             program_path=strip(symget('_SASPROGRAMFILE'));
+ 80             home_user=strip(symget('zip_sas_user'));
+ 81         
+ 82             if missing(home_user) or not prxmatch('/^[A-Za-z0-9_]+$/', strip(home_user)) then do;
+ 83                 putlog 'ERROR: Configure zip_sas_user as a valid SAS OnDemand account name.';
+ 84                 call symputx('zip_utility_error', 1, 'G');
+ 85                 stop;
+ 86             end;
+ 87         
+ 88             if missing(program_path) then do;
+ 89                 putlog 'ERROR: Save this programme on the SAS server and run it from SAS Studio.';
+ 90                 call symputx('zip_utility_error', 1, 'G');
+ 91                 stop;
+ 92             end;
+ 93         
+ 94             invalid_path=0;
+ 95             if substr(program_path, 1, 1) ne '/' then invalid_path=1;
+ 96             if scan(program_path, 1, '/') ne 'home' then invalid_path=1;
+ 97             do path_part=1 to countw(program_path, '/');
+ 98                 if scan(program_path, path_part, '/') in ('.', '..') then invalid_path=1;
+ 99             end;
+ 100        
+ 101            home_dir=cats('/home/', strip(home_user));
+ 102            if index(program_path, cats(home_dir, '/')) ne 1 then do;
+ 103                putlog 'ERROR: The saved programme path must be inside the configured account home: ' home_dir;
+ 104                call symputx('zip_utility_error', 1, 'G');
+ 105                stop;
+ 106            end;
+ 107        
+ 108            last_separator=findc(program_path, '/', 'b');
+ 109            if last_separator <= 1 then invalid_path=1;
+ 110        
+ 111            if invalid_path then do;
+ 112                putlog 'ERROR: The saved programme path must be a normalised absolute path under /home/<user>/.';
+ 113                call symputx('zip_utility_error', 1, 'G');
+ 114                stop;
+ 115            end;
+ 116        
+ 117            source_dir=substr(program_path, 1, last_separator-1);
+ 118            last_separator=findc(source_dir, '/', 'b');
+ 119            if last_separator < 1 then do;
+ 120                putlog 'ERROR: Could not determine the folder containing this programme.';
+ 121                call symputx('zip_utility_error', 1, 'G');
+ 122                stop;
+ 123            end;
+ 124        
+ 125            folder_name=substr(source_dir, last_separator+1);
+ 126            if missing(folder_name) or missing(home_user)
+ 127               or source_dir=home_dir
+ 128               or index(source_dir, cats(home_dir, '/')) ne 1 then do;
+ 129                putlog 'ERROR: The programme must be saved inside a named folder under /home/<user>/.';
+ 130                call symputx('zip_utility_error', 1, 'G');
+ 131                stop;
+ 132            end;
+ 133        
+ 134            archive_dir=cats(home_dir, '/zip');
+ 135            archive_path=cats(archive_dir, '/output_', strip(folder_name), '.zip');
+ 136            if source_dir=archive_dir
+ 137               or index(archive_dir, cats(source_dir, '/'))=1 then do;
+ 138                putlog 'ERROR: The archive destination must not be inside the folder being archived.';
+ 139                call symputx('zip_utility_error', 1, 'G');
+ 140                stop;
+ 141            end;
+ 142        
+ 143            call symputx('zip_program_path', program_path, 'G');
+ 144            call symputx('zip_source_dir', source_dir, 'G');
+ 145            call symputx('zip_archive_dir', archive_dir, 'G');
+ 146            call symputx('zip_archive_path', archive_path, 'G');
+ 147        run;
+ 
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              830.96k
+       OS Memory           20128.00k
+       Timestamp           21/12/2026 11:35:17 PM
+       Step Count                        24  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     168
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           8
+       
+ 
+ 148        
+ 149        %if &syserr > 4 or &zip_utility_error ne 0 %then %do;
+ 150            %abort cancel;
+ 151        %end;
+ 152        
+ 153        /* Require accessible source and destination directories. Do not create the
+ 154           destination directory or replace an existing archive. */
+ 155        %let zip_preflight_ok=0;
+ 156        data _null_;
+ 157            length program_path source_dir archive_dir archive_path $4096 message $512;
+ 158            preflight_ok=1;
+ 159            program_path=symget('zip_program_path');
+ 160            source_dir=symget('zip_source_dir');
+ 161            archive_dir=symget('zip_archive_dir');
+ 162            archive_path=symget('zip_archive_path');
+ 163        
+ 164            rc=filename('prgref', program_path);
+ 165            if rc ne 0 or fexist('prgref')=0 then do;
+ 166                putlog 'ERROR: The saved programme file cannot be verified.';
+ 167                preflight_ok=0;
+ 168                call symputx('zip_utility_error', 1, 'G');
+ 169            end;
+ 170            rc=filename('prgref');
+ 171        
+ 172            rc=filename('srcdir', source_dir);
+ 173            did=dopen('srcdir');
+ 174            if rc ne 0 or did=0 then do;
+ 175                putlog 'ERROR: The source folder cannot be opened: ' source_dir;
+ 176                preflight_ok=0;
+ 177                call symputx('zip_utility_error', 1, 'G');
+ 178            end;
+ 179            else rc=dclose(did);
+ 180            rc=filename('srcdir');
+ 181        
+ 182            rc=filename('zipdir', archive_dir);
+ 183            did=dopen('zipdir');
+ 184            if rc ne 0 or did=0 then do;
+ 185                putlog 'ERROR: Create the destination folder before running this programme: ' archive_dir;
+ 186                preflight_ok=0;
+ 187                call symputx('zip_utility_error', 1, 'G');
+ 188            end;
+ 189            else rc=dclose(did);
+ 190            rc=filename('zipdir');
+ 191        
+ 192            rc=filename('archref', archive_path);
+ 193            did=dopen('archref');
+ 194            if fexist('archref') ne 0 or did ne 0 then do;
+ 195                putlog 'ERROR: Refusing to overwrite the existing archive or destination: ' archive_path;
+ 196                preflight_ok=0;
+ 197                call symputx('zip_utility_error', 1, 'G');
+ 198            end;
+ 199            if did ne 0 then rc=dclose(did);
+ 200            rc=filename('archref');
+ 201            call symputx('zip_preflight_ok', preflight_ok, 'G');
+ 202        run;
+ 
+ NOTE: Variable message is uninitialized.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              579.73k
+       OS Memory           20384.00k
+       Timestamp           21/12/2026 11:35:17 PM
+       Step Count                        25  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     28
+       Page Swaps                        0
+       Voluntary Context Switches        8
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           8
+       
+ 
+ 203        
+ 204        %if &zip_utility_error ne 0 or &zip_preflight_ok ne 1 %then %do;
+ 205            %abort cancel;
+ 206        %end;
+ 207        
+ 208        %put NOTE: Source folder: &zip_source_dir;
+ NOTE: Source folder: /home/u63529080/cl_st1_ph2_adilson_additive_step3
+ 209        %put NOTE: New archive: &zip_archive_path;
+ NOTE: New archive: /home/u63529080/zip/output_cl_st1_ph2_adilson_additive_step3.zip
+ 210        
+ 211        /* Discard temporary tables left by an earlier invocation in this SAS session. */
+ 212        %if %sysfunc(exist(work.zip_tree)) %then %do;
+ 213            proc datasets library=work nolist;
+ 214                delete zip_tree;
+ 215            quit;
+ 216        %end;
+ 217        %if %sysfunc(exist(work.zip_manifest)) %then %do;
+ 218            proc datasets library=work nolist;
+ 219                delete zip_manifest;
+ 220            quit;
+ 221        %end;
+ 222        %if %sysfunc(exist(work.zip_archive_members)) %then %do;
+ 223            proc datasets library=work nolist;
+ 224                delete zip_archive_members;
+ 225            quit;
+ 226        %end;
+ 227        
+ 228        /* Build a queue of directories and files. The MODIFY/OUTPUT pattern appends
+ 229           discovered entries so nested folders are visited without shell commands. */
+ 230        data zip_tree;
+ 231            length root $4096 relative_dir $4096 entry $512 is_directory level 8;
+ 232            root=symget('zip_source_dir');
+ 233            relative_dir='';
+ 234            entry='';
+ 235            is_directory=1;
+ 236            level=0;
+ 237            output;
+ 238            stop;
+ 239        run;
+ 
+ NOTE: The data set WORK.ZIP_TREE has 1 observations and 5 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              679.20k
+       OS Memory           20644.00k
+       Timestamp           21/12/2026 11:35:17 PM
+       Step Count                        26  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     81
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ 240        
+ 241        %if &syserr > 4 %then %do;
+ 242            %put ERROR: Could not initialise the source directory queue.;
+ 243            %abort cancel;
+ 244        %end;
+ 245        
+ 246        data zip_tree;
+ 247            modify zip_tree;
+ 248            length full_path $8192;
+ 249        
+ 250            full_path=catx('/', root, relative_dir, entry);
+ 251            rc=filename('entryref', full_path);
+ 252            did=dopen('entryref');
+ 253        
+ 254            if did=0 then do;
+ 255                if missing(entry) then do;
+ 256                    putlog 'ERROR: A source directory could not be opened: ' full_path;
+ 257                    abort cancel;
+ 258                end;
+ 259        
+ 260                fid=fopen('entryref', 'I', 1, 'B');
+ 261                if fid=0 then do;
+ 262                    putlog 'ERROR: A source entry is inaccessible or not a readable file: ' full_path;
+ 263                    abort cancel;
+ 264                end;
+ 265                rc=fclose(fid);
+ 266                is_directory=0;
+ 267                replace;
+ 268            end;
+ 269            else do;
+ 270                if level ge 64 then do;
+ 271                    putlog 'ERROR: The folder tree exceeds the supported depth of 64: ' full_path;
+ 272                    abort cancel;
+ 273                end;
+ 274        
+ 275                if not missing(entry) then do;
+ 276                    relative_dir=catx('/', relative_dir, entry);
+ 277                    entry='';
+ 278                    is_directory=1;
+ 279                    level=level+1;
+ 280                end;
+ 281                replace;
+ 282        
+ 283                do i=1 to dnum(did);
+ 284                    entry=dread(did, i);
+ 285                    if missing(entry) then do;
+ 286                        putlog 'ERROR: SAS could not read an entry in source directory: ' full_path;
+ 287                        abort cancel;
+ 288                    end;
+ 289                    if entry not in ('.', '..') then do;
+ 290                        is_directory=0;
+ 291                        output;
+ 292                    end;
+ 293                end;
+ 294                rc=dclose(did);
+ 295            end;
+ 296        
+ 297            rc=filename('entryref');
+ 298        run;
+ 
+ NOTE: The data set WORK.ZIP_TREE has been updated.  There were 93 observations rewritten, 92 observations added and 0 observations 
+       deleted.
+ NOTE: DATA statement used (Total process time):
+       real time           0.06 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.01 seconds
+       memory              1841.06k
+       OS Memory           22180.00k
+       Timestamp           21/12/2026 11:35:17 PM
+       Step Count                        27  Switch Count  3
+       Page Faults                       0
+       Page Reclaims                     328
+       Page Swaps                        0
+       Voluntary Context Switches        196
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           1552
+       
+ 
+ 299        
+ 300        %if &syserr > 4 %then %do;
+ 301            %put ERROR: Could not complete source directory traversal.;
+ 302            %abort cancel;
+ 303        %end;
+ 304        
+ 305        /* ZIP member names are passed through the FILENAME ZIP host options. Refuse
+ 306           quote and line-break characters rather than misaddressing an archive entry. */
+ 307        data zip_manifest;
+ 308            set zip_tree(where=(is_directory=0));
+ 309            length source_path member_path $8192;
+ 310            source_path=catx('/', root, relative_dir, entry);
+ 311            member_path=catx('/', relative_dir, entry);
+ 312        
+ 313            if index(member_path, "'") ne 0
+ 314               or index(member_path, '"') ne 0
+ 315               or indexc(member_path, '0A0D'x) ne 0 then do;
+ 316                putlog 'ERROR: A source filename contains a character unsupported by this utility: ' member_path;
+ 317                abort cancel;
+ 318            end;
+ 319            keep source_path member_path;
+ 320        run;
+ 
+ NOTE: There were 92 observations read from the data set WORK.ZIP_TREE.
+       WHERE is_directory=0;
+ NOTE: The data set WORK.ZIP_MANIFEST has 92 observations and 2 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              3048.59k
+       OS Memory           24104.00k
+       Timestamp           21/12/2026 11:35:17 PM
+       Step Count                        28  Switch Count  3
+       Page Faults                       0
+       Page Reclaims                     405
+       Page Swaps                        0
+       Voluntary Context Switches        16
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           3592
+       
+ 
+ 321        
+ 322        %if &syserr > 4 %then %do;
+ 323            %put ERROR: Could not build the source file manifest.;
+ 324            %abort cancel;
+ 325        %end;
+ 326        
+ 327        %let zip_file_count=-1;
+ 328        proc sql noprint;
+ 329            select count(*) into :zip_file_count trimmed
+ 330            from zip_manifest;
+ 331        quit;
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              6945.90k
+       OS Memory           28328.00k
+       Timestamp           21/12/2026 11:35:17 PM
+       Step Count                        29  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     247
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           8
+       
+ 
+ 332        
+ 333        %if &sqlrc ne 0 or &zip_file_count < 0 %then %do;
+ 334            %put ERROR: Could not count files in the source manifest.;
+ 335            %abort cancel;
+ 336        %end;
+ 337        
+ 338        %if &zip_file_count=0 %then %do;
+ 339            %put ERROR: No source files were found; no archive was created.;
+ 340            %abort cancel;
+ 341        %end;
+ 342        
+ 343        /* FCOPY streams each source file into a member while retaining the source.
+ 344           A failed copy is reported; any partial archive is deliberately left in
+ 345           place for inspection rather than being removed automatically. */
+ 346        %let zip_copy_failures=0;
+ 347        %let zip_copied_count=0;
+ 348        
+ 349        data _null_;
+ 350            set zip_manifest end=last;
+ 351            length archive_path $4096 options message $8192;
+ 352            retain copied_count failure_count 0;
+ 353            archive_path=symget('zip_archive_path');
+ 354        
+ 355            in_rc=filename('zipin', strip(source_path), 'DISK', 'lrecl=1 recfm=n');
+ 356            if in_rc ne 0 then do;
+ 357                message=sysmsg();
+ 358                putlog 'ERROR: Could not assign the source file: ' source_path in_rc= message=;
+ 359                failure_count=failure_count+1;
+ 360            end;
+ 361            else do;
+ 362                options=cats("lrecl=1 recfm=n member='", strip(member_path), "'");
+ 363                out_rc=filename('zipout', strip(archive_path), 'ZIP', strip(options));
+ 364                if out_rc ne 0 then do;
+ 365                    message=sysmsg();
+ 366                    putlog 'ERROR: Could not assign the archive member: ' member_path out_rc= message=;
+ 367                    failure_count=failure_count+1;
+ 368                end;
+ 369                else do;
+ 370                    copy_rc=fcopy('zipin', 'zipout');
+ 371                    if copy_rc ne 0 then do;
+ 372                        message=sysmsg();
+ 373                        putlog 'ERROR: Copy to archive failed for: ' member_path copy_rc= message=;
+ 374                        failure_count=failure_count+1;
+ 375                    end;
+ 376                    else copied_count=copied_count+1;
+ 377                end;
+ 378            end;
+ 379        
+ 380            rc=filename('zipin');
+ 381            rc=filename('zipout');
+ 382        
+ 383            if last then do;
+ 384                call symputx('zip_copy_failures', failure_count, 'G');
+ 385                call symputx('zip_copied_count', copied_count, 'G');
+ 386            end;
+ 387        run;
+ 
+ NOTE: There were 92 observations read from the data set WORK.ZIP_MANIFEST.
+ NOTE: DATA statement used (Total process time):
+       real time           4.73 seconds
+       user cpu time       1.35 seconds
+       system cpu time     0.69 seconds
+       memory              2976.35k
+       OS Memory           23972.00k
+       Timestamp           21/12/2026 11:35:22 PM
+       Step Count                        30  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     1924
+       Page Swaps                        0
+       Voluntary Context Switches        20470
+       Involuntary Context Switches      4
+       Block Input Operations            771920
+       Block Output Operations           782392
+       
+ 
+ 388        
+ 389        %if &syserr > 4 or &zip_copy_failures ne 0 or &zip_copied_count ne &zip_file_count %then %do;
+ 390            %put ERROR: File copying did not complete successfully. Failed copies: &zip_copy_failures; copied: &zip_copied_count
+ 390      ! of &zip_file_count.;
+ 391            %put ERROR: The archive may be incomplete: &zip_archive_path;
+ 392            %abort cancel;
+ 393        %end;
+ 394        
+ 395        /* Reopen the archive and compare its file members with the source manifest. */
+ 396        data zip_archive_members;
+ 397            length archive_path $4096 member_path $8192;
+ 398            archive_path=symget('zip_archive_path');
+ 399            rc=filename('ziplist', strip(archive_path), 'ZIP');
+ 400            if rc ne 0 then do;
+ 401                putlog 'ERROR: Could not reopen the created ZIP archive for verification.';
+ 402                abort cancel;
+ 403            end;
+ 404        
+ 405            did=dopen('ziplist');
+ 406            if did=0 then do;
+ 407                putlog 'ERROR: The created ZIP archive could not be read: ' archive_path;
+ 408                abort cancel;
+ 409            end;
+ 410        
+ 411            do i=1 to dnum(did);
+ 412                member_path=dread(did, i);
+ 413                if missing(member_path) then do;
+ 414                    putlog 'ERROR: SAS could not read an archive member name.';
+ 415                    abort cancel;
+ 416                end;
+ 417                if substr(strip(member_path), lengthn(strip(member_path)), 1) ne '/' then output;
+ 418            end;
+ 419            rc=dclose(did);
+ 420            rc=filename('ziplist');
+ 421            keep member_path;
+ 422        run;
+ 
+ NOTE: The data set WORK.ZIP_ARCHIVE_MEMBERS has 92 observations and 1 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.01 seconds
+       memory              1764.43k
+       OS Memory           23204.00k
+       Timestamp           21/12/2026 11:35:22 PM
+       Step Count                        31  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     64
+       Page Swaps                        0
+       Voluntary Context Switches        50
+       Involuntary Context Switches      0
+       Block Input Operations            872
+       Block Output Operations           1800
+       
+ 
+ 423        
+ 424        %if &syserr > 4 %then %do;
+ 425            %put ERROR: Could not read the archive member list for verification.;
+ 426            %abort cancel;
+ 427        %end;
+ 428        
+ 429        %let zip_archive_count=-1;
+ 430        %let zip_missing_count=-1;
+ 431        %let zip_extra_count=-1;
+ 432        proc sql noprint;
+ 433            select count(*) into :zip_archive_count trimmed
+ 434            from zip_archive_members;
+ 435        
+ 436            select count(*) into :zip_missing_count trimmed
+ 437            from zip_manifest as expected
+ 438            left join zip_archive_members as actual
+ 439                on expected.member_path=actual.member_path
+ 440            where missing(actual.member_path);
+ 441        
+ 442            select count(*) into :zip_extra_count trimmed
+ 443            from zip_archive_members as actual
+ 444            left join zip_manifest as expected
+ 445                on actual.member_path=expected.member_path
+ 446            where missing(expected.member_path);
+ 447        quit;
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.01 seconds
+       memory              9833.54k
+       OS Memory           33840.00k
+       Timestamp           21/12/2026 11:35:22 PM
+       Step Count                        32  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     3570
+       Page Swaps                        0
+       Voluntary Context Switches        101
+       Involuntary Context Switches      5
+       Block Input Operations            0
+       Block Output Operations           5136
+       
+ 
+ 448        
+ 449        %if &sqlrc ne 0
+ 450            or &zip_archive_count < 0
+ 451            or &zip_missing_count < 0
+ 452            or &zip_extra_count < 0
+ 453            or &zip_archive_count ne &zip_file_count
+ 454            or &zip_missing_count ne 0
+ 455            or &zip_extra_count ne 0 %then %do;
+ 456            %put ERROR: ZIP membership verification failed. Expected &zip_file_count files; found &zip_archive_count, missing
+ 456      ! &zip_missing_count, extra &zip_extra_count.;
+ 457            %put ERROR: The archive may be incomplete and was not deleted: &zip_archive_path;
+ 458            %abort cancel;
+ 459        %end;
+ 460        
+ 461        %put NOTE: ZIP creation and member-list verification succeeded for &zip_copied_count files.;
+ NOTE: ZIP creation and member-list verification succeeded for 92 files.
+ 462        %put NOTE: Archive: &zip_archive_path;
+ NOTE: Archive: /home/u63529080/zip/output_cl_st1_ph2_adilson_additive_step3.zip
+ 463        
+ 464        OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 474        
