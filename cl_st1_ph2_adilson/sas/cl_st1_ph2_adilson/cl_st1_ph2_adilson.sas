@@ -2233,10 +2233,22 @@ run;
         drop _type_ _freq_;
     run;
 
+    proc sql noprint;
+        select count(*) into :r2_schema_count trimmed
+        from dictionary.columns
+        where libname='WORK'
+          and memname=upcase('ANOVA_FIT_F&i')
+          and upcase(name)='RSQUARE'
+          and type='num';
+    quit;
+
+    %if &r2_schema_count ne 1 %then %do;
+        %put ERROR: The numeric RSquare column was not found in the fit-statistics table for factor &i.;
+        %abort cancel;
+    %end;
+
     data r2_subcorpus_f&i (keep=RSquare);
-        set anova_fit_f&i;
-        if upcase(strip(Label1))='R-SQUARE' then RSquare=nValue1;
-        else if upcase(strip(Label2))='R-SQUARE' then RSquare=nValue2;
+        set anova_fit_f&i (keep=RSquare);
         if not missing(RSquare);
     run;
 

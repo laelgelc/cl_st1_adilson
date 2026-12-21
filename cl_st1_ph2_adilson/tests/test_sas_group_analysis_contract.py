@@ -90,8 +90,13 @@ class SasGroupAnalysisContractTests(unittest.TestCase):
             "std=standard_deviation",
             "minimum",
             "maximum",
-            "if upcase(strip(label1))='r-square' then rsquare=nvalue1;",
-            "else if upcase(strip(label2))='r-square' then rsquare=nvalue2;",
+            "from dictionary.columns",
+            "memname=upcase('anova_fit_f&i')",
+            "and upcase(name)='rsquare'",
+            "and type='num'",
+            "r2_schema_count ne 1",
+            "set anova_fit_f&i (keep=rsquare);",
+            "if not missing(rsquare);",
             "r2_row_count ne 1",
             "anova_overall_f&i..csv",
             "anova_subcorpus_f&i..csv",
@@ -108,6 +113,8 @@ class SasGroupAnalysisContractTests(unittest.TestCase):
             self.source,
             r"%macro run_group_anova\(howmany\);\s*%do i=1 %to &howmany;",
         )
+        self.assertIn("the numeric rsquare column was not found", self.source)
+        self.assertNotRegex(self.source, r"\b(?:label1|label2|nvalue1|nvalue2)\b")
 
     def test_boxplots_and_mosaics_use_all_scores_and_classify_zero_separately(self):
         self.assertIn("proc sgplot data=additive_scores;", self.source)

@@ -16,9 +16,13 @@ class SasZipUtilityContractTests(unittest.TestCase):
         cls.pipeline = PIPELINE.read_text(encoding="utf-8").lower()
 
     def test_discovers_a_saved_server_program_and_derives_archive_path(self):
+        self.assertIn("%let zip_sas_user = u63529080;", self.source_lower)
         self.assertIn("symget('_sasprogramfile')", self.source_lower)
         self.assertIn("scan(program_path, 1, '/') ne 'home'", self.source_lower)
-        self.assertIn("scan(program_path, 2, '/')", self.source_lower)
+        self.assertIn("home_user=strip(symget('zip_sas_user'));", self.source_lower)
+        self.assertIn("not prxmatch('/^[a-za-z0-9_]+$/', strip(home_user))", self.source_lower)
+        self.assertIn("home_dir=cats('/home/', strip(home_user));", self.source_lower)
+        self.assertIn("index(program_path, cats(home_dir, '/')) ne 1", self.source_lower)
         self.assertIn("source_dir", self.source_lower)
         self.assertIn("archive_dir=cats(home_dir, '/zip')", self.source_lower)
         self.assertIn("archive_path=cats(archive_dir, '/', strip(folder_name), '.zip')", self.source_lower)
@@ -61,7 +65,8 @@ class SasZipUtilityContractTests(unittest.TestCase):
     def test_pipeline_documents_execution_safeguards_and_limits(self):
         self.assertIn("optional standalone zip utility", self.pipeline)
         self.assertIn("_sasprogramfile", self.pipeline)
-        self.assertIn("/home/<user>/zip/", self.pipeline)
+        self.assertIn("/home/u63529080/zip/", self.pipeline)
+        self.assertIn("saved programme path is under `/home/u63529080/`", self.pipeline)
         self.assertIn("must not already exist", self.pipeline)
         self.assertIn("never deletes or changes source files", self.pipeline)
         self.assertIn("symbolic links or special files", self.pipeline)

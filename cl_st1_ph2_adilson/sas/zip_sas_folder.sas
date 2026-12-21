@@ -1,5 +1,7 @@
 /* Create a non-destructive ZIP archive of the folder containing this saved
-   SAS Studio programme. The archive is written to /home/u63529080/zip/. */
+   SAS Studio programme. Configure the SAS OnDemand username below. */
+
+%let zip_sas_user = u63529080;
 
 %let zip_utility_error=0;
 
@@ -7,6 +9,13 @@ data _null_;
     length program_path source_dir home_dir archive_dir archive_path $4096
            folder_name home_user $512;
     program_path=strip(symget('_SASPROGRAMFILE'));
+    home_user=strip(symget('zip_sas_user'));
+
+    if missing(home_user) or not prxmatch('/^[A-Za-z0-9_]+$/', strip(home_user)) then do;
+        putlog 'ERROR: Configure zip_sas_user as a valid SAS OnDemand account name.';
+        call symputx('zip_utility_error', 1, 'G');
+        stop;
+    end;
 
     if missing(program_path) then do;
         putlog 'ERROR: Save this programme on the SAS server and run it from SAS Studio.';
@@ -21,11 +30,18 @@ data _null_;
         if scan(program_path, path_part, '/') in ('.', '..') then invalid_path=1;
     end;
 
+    home_dir=cats('/home/', strip(home_user));
+    if index(program_path, cats(home_dir, '/')) ne 1 then do;
+        putlog 'ERROR: The saved programme path must be inside the configured account home: ' home_dir;
+        call symputx('zip_utility_error', 1, 'G');
+        stop;
+    end;
+
     last_separator=findc(program_path, '/', 'b');
     if last_separator <= 1 then invalid_path=1;
 
     if invalid_path then do;
-        putlog 'ERROR: The saved programme path must be a normalised absolute path under /home/u63529080/.';
+        putlog 'ERROR: The saved programme path must be a normalised absolute path under /home/<user>/.';
         call symputx('zip_utility_error', 1, 'G');
         stop;
     end;
@@ -39,13 +55,10 @@ data _null_;
     end;
 
     folder_name=substr(source_dir, last_separator+1);
-    home_user=scan(program_path, 2, '/');
-    home_dir=cats('/home/', strip(home_user));
-
     if missing(folder_name) or missing(home_user)
        or source_dir=home_dir
        or index(source_dir, cats(home_dir, '/')) ne 1 then do;
-        putlog 'ERROR: The programme must be saved inside a named folder under /home/u63529080/.';
+        putlog 'ERROR: The programme must be saved inside a named folder under /home/<user>/.';
         call symputx('zip_utility_error', 1, 'G');
         stop;
     end;
