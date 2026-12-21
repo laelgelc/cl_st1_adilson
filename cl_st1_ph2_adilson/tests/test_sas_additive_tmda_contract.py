@@ -114,11 +114,52 @@ class SasAdditiveTmdaContractTests(unittest.TestCase):
         self.assertIn("by feature;", source)
         self.assertIn("current_pole ne reference_pole", source)
         self.assertIn("abs(current_values[factor_index]", source)
-        self.assertIn("%macro import_and_validate_reference_exports;", source)
-        self.assertIn("reference_assignment_numeric_columns ne 2", source)
-        self.assertIn("reference_score_numeric_columns ne 5", source)
+        self.assertIn("%macro import_ref_exports;", source)
+        self.assertIn("ref_asgn_num_cols ne 2", source)
+        self.assertIn("ref_score_num_cols ne 5", source)
         self.assertIn("data scores_combined;\n    set scores;", source)
         self.assertIn("data scores_only_combined;\n    set scores_only;", source)
+
+    def test_reference_import_validation_fails_closed(self):
+        source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
+        macro_start = source.index("%macro import_ref_exports;")
+        macro_end = source.index("%mend import_ref_exports;", macro_start)
+        import_macro = source[macro_start:macro_end]
+
+        self.assertLessEqual(len("import_ref_exports"), 32)
+        macro_variables = re.findall(r"into\s+:([a-z0-9_]+)", import_macro)
+        self.assertEqual(
+            set(macro_variables),
+            {
+                "ref_asgn_num_cols",
+                "ref_asgn_char_cols",
+                "ref_score_num_cols",
+                "ref_score_id_cols",
+                "ref_rotated_rows",
+                "ref_score_rows",
+            },
+        )
+        self.assertTrue(all(len(name) <= 32 for name in macro_variables))
+
+        reset_index = source.index("%let reference_exports_valid=0;")
+        clear_index = source.index(
+            "delete reference_rotated reference_scores;", reset_index
+        )
+        import_index = source.index("%import_ref_exports;", clear_index)
+        ready_macro_index = source.index("%macro require_ref_exports;")
+        ready_call_index = source.index("%require_ref_exports;", ready_macro_index)
+        assignments_index = source.index("data reference_assignments;")
+        comparison_index = source.index("data assignment_mismatches;")
+
+        self.assertLess(reset_index, clear_index)
+        self.assertLess(clear_index, import_index)
+        self.assertIn("%let reference_exports_valid=1;", import_macro)
+        self.assertIn("or &ref_rotated_rows=0", import_macro)
+        self.assertIn("or &ref_score_rows=0", import_macro)
+        self.assertIn("%if &reference_exports_valid ne 1", source[ready_macro_index:])
+        self.assertLess(import_index, ready_call_index)
+        self.assertLess(ready_call_index, assignments_index)
+        self.assertLess(assignments_index, comparison_index)
 
     def test_additive_exports_are_isolated_and_cleanup_is_removed(self):
         source = SAS_SCRIPT.read_text(encoding="utf-8").lower()

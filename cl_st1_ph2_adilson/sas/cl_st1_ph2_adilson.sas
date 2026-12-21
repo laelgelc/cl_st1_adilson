@@ -1529,7 +1529,14 @@ run;
 %require_reference_file(filename=rotated.csv);
 %require_reference_file(filename=base_corpus_scores_only.csv);
 
-%macro import_and_validate_reference_exports;
+/* Do not allow this run to reuse a reference table left in WORK. */
+%let reference_exports_valid=0;
+proc datasets library=work nolist;
+    delete reference_rotated reference_scores;
+quit;
+
+%macro import_ref_exports;
+    %global reference_exports_valid;
     proc import datafile="&whereisit/&referencefolder/rotated.csv"
         out=reference_rotated dbms=csv replace;
         getnames=yes;
@@ -1551,33 +1558,48 @@ run;
     %end;
 
     proc sql noprint;
-        select count(*) into :reference_assignment_numeric_columns trimmed
+        select count(*) into :ref_asgn_num_cols trimmed
         from dictionary.columns
         where libname='WORK' and memname='REFERENCE_ROTATED'
             and upcase(name) in ('LOADED', 'POLE') and type='num';
-        select count(*) into :reference_assignment_character_columns trimmed
+        select count(*) into :ref_asgn_char_cols trimmed
         from dictionary.columns
         where libname='WORK' and memname='REFERENCE_ROTATED'
             and upcase(name) in ('_NAME_', 'FACTOR') and type='char';
-        select count(*) into :reference_score_numeric_columns trimmed
+        select count(*) into :ref_score_num_cols trimmed
         from dictionary.columns
         where libname='WORK' and memname='REFERENCE_SCORES'
             and upcase(name) in ('F1', 'F2', 'F3', 'F4', 'F5') and type='num';
-        select count(*) into :reference_score_identifier_columns trimmed
+        select count(*) into :ref_score_id_cols trimmed
         from dictionary.columns
         where libname='WORK' and memname='REFERENCE_SCORES'
             and upcase(name)='FILENAME' and type='char';
+        select count(*) into :ref_rotated_rows trimmed
+        from reference_rotated;
+        select count(*) into :ref_score_rows trimmed
+        from reference_scores;
     quit;
 
-    %if &reference_assignment_numeric_columns ne 2
-        or &reference_assignment_character_columns ne 2
-        or &reference_score_numeric_columns ne 5
-        or &reference_score_identifier_columns ne 1 %then %do;
+    %if &ref_asgn_num_cols ne 2
+        or &ref_asgn_char_cols ne 2
+        or &ref_score_num_cols ne 5
+        or &ref_score_id_cols ne 1
+        or &ref_rotated_rows=0
+        or &ref_score_rows=0 %then %do;
         %put ERROR: Base reference exports have missing or incompatible columns.;
         %abort cancel;
     %end;
-%mend import_and_validate_reference_exports;
-%import_and_validate_reference_exports;
+    %let reference_exports_valid=1;
+%mend import_ref_exports;
+%import_ref_exports;
+
+%macro require_ref_exports;
+    %if &reference_exports_valid ne 1 %then %do;
+        %put ERROR: Base reference imports were not validated; comparisons are stopped.;
+        %abort cancel;
+    %end;
+%mend require_ref_exports;
+%require_ref_exports;
 
 data reference_assignments;
     set reference_rotated;
