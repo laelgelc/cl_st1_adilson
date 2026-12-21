@@ -10,7 +10,9 @@ PHASE_DIR = Path(__file__).resolve().parents[1]
 REFERENCE_DIR = (
     PHASE_DIR / "sas_base_corpus" / "output_cl_st1_ph2_adilson"
 )
-SAS_SCRIPT = PHASE_DIR / "sas" / "cl_st1_ph2_adilson.sas"
+SAS_SCRIPT = (
+    PHASE_DIR / "sas" / "cl_st1_ph2_adilson" / "cl_st1_ph2_adilson.sas"
+)
 SCORE_TOLERANCE = 5e-8
 
 

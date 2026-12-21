@@ -9,13 +9,15 @@ from pathlib import Path
 
 PHASE_DIR = Path(__file__).resolve().parents[1]
 ROOT_DIR = PHASE_DIR.parent
-SAS_SCRIPT = PHASE_DIR / "sas" / "cl_st1_ph2_adilson.sas"
+SAS_SCRIPT = (
+    PHASE_DIR / "sas" / "cl_st1_ph2_adilson" / "cl_st1_ph2_adilson.sas"
+)
 TAGSET = PHASE_DIR / "gelc_llm_taggers" / "tagset_es.md"
 FIXTURE_SCRIPT = PHASE_DIR / "tests" / "create_sas_ingestion_fixture.py"
 MATRIX_PATHS = (
-    PHASE_DIR / "sas" / "didactic_1_counts.tsv",
-    PHASE_DIR / "sas" / "didactic_2_counts.tsv",
-    PHASE_DIR / "sas" / "spontaneous_counts.tsv",
+    PHASE_DIR / "sas" / "cl_st1_ph2_adilson" / "didactic_1_counts.tsv",
+    PHASE_DIR / "sas" / "cl_st1_ph2_adilson" / "didactic_2_counts.tsv",
+    PHASE_DIR / "sas" / "cl_st1_ph2_adilson" / "spontaneous_counts.tsv",
 )
 TAG_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\.\s+", re.MULTILINE)
 
@@ -82,8 +84,37 @@ class SasIngestionContractTests(unittest.TestCase):
         self.assertIn("data all_subcorpora;", source)
         self.assertIn("set didactic_1 didactic_2 spontaneous;", source)
         self.assertIn("having count(*) > 1", source)
-        self.assertIn("%let tmda_mode = full;", source)
-        self.assertIn("proc factor data=tmda_factor_source", source)
+        self.assertRegex(
+            source,
+            r"data\s+base_corpus_no_sum_v\s*\(\s*drop\s*=\s*wcount\s+v900-v919\s*\)\s*;"
+            r"\s*set\s+base_corpus\s*;",
+        )
+        self.assertRegex(
+            source,
+            r"data\s+base_corpus_factor_input\s*;\s*"
+            r"set\s+base_corpus_no_sum_v\s*;\s*drop\s+&zerovar\s+v142\s+v143\s*;",
+        )
+        self.assertRegex(
+            source,
+            r"(?s)proc\s+factor\s+outstat\s*=\s*fout\s+"
+            r"data\s*=\s*base_corpus_factor_input\s+"
+            r"method\s*=\s*principal\s+scree.*?nfactors\s*=\s*100",
+        )
+        self.assertRegex(
+            source,
+            r"data\s+base_corpus_no_low_c\s*;\s*"
+            r"set\s+base_corpus_factor_input\s*;\s*drop\s+&names\s*;",
+        )
+        self.assertRegex(
+            source,
+            r"data\s+base_corpus_sum_check\s*;\s*"
+            r"set\s+base_corpus_no_low_c\s*;",
+        )
+        self.assertRegex(
+            source,
+            r"(?s)proc\s+factor\s+outstat\s*=\s*rotatedfinal\s+"
+            r"data\s*=\s*base_corpus_sum_check.*?rotate\s*=\s*promax",
+        )
         self.assertIn("rotate=promax", source)
         self.assertNotRegex(source, r"\bproc\s+(corr|reg)\b")
         self.assertNotRegex(source, r"\bproc\s+zip\b|\bfdelete\s*\(")

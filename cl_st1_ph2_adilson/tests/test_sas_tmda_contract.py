@@ -9,7 +9,9 @@ from pathlib import Path
 
 PHASE_DIR = Path(__file__).resolve().parents[1]
 ROOT_DIR = PHASE_DIR.parent
-SAS_SCRIPT = PHASE_DIR / "sas" / "cl_st1_ph2_adilson.sas"
+SAS_SCRIPT = (
+    PHASE_DIR / "sas" / "cl_st1_ph2_adilson" / "cl_st1_ph2_adilson.sas"
+)
 TAGSET = PHASE_DIR / "gelc_llm_taggers" / "tagset_es.md"
 FIXTURE_SCRIPT = PHASE_DIR / "tests" / "create_sas_tmda_fixture.py"
 TAG_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\.\s+", re.MULTILINE)
@@ -90,32 +92,57 @@ class SasTmdaContractTests(unittest.TestCase):
     def test_analysis_isolated_from_didactic_2_and_uses_reference_logic(self):
         source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
 
-        self.assertIn("%let tmda_mode = full;", source)
-        self.assertIn("%let extractfactors = 9;", source)
-        self.assertIn("data tmda_base_corpus;", source)
-        self.assertIn("set base_corpus;", source)
-        self.assertIn("if not missing(wcount) and wcount > 0;", source)
-        self.assertIn("data zero_denominator_rows;", source)
-        self.assertIn("set all_subcorpora;", source)
-        self.assertIn("didactic2_count ne &didactic2_combined_count", source)
-        self.assertIn("where subcorpus not in ('didactic_1', 'spontaneous')", source)
-        self.assertIn("drop wcount v900-v919;", source)
-        self.assertIn("method=principal scree", source)
-        self.assertIn("priors=smc", source)
-        self.assertIn("rotate=promax", source)
-        self.assertIn("communalcutoff = .15", source)
-        self.assertIn("minloading = .3", source)
-        self.assertIn("pole=sign(primary_loading);", source)
-        self.assertIn("selection_status='tied'", source)
-        self.assertIn("proc stdize data=tmda_score_source method=std", source)
-        self.assertIn("if &score_count ne &model_count", source)
-        self.assertIn("by subcorpus filename;", source)
-        self.assertIn("vbox f&outlier_index / category=subcorpus;", source)
-        self.assertIn("if not missing(wcount) and wcount > 0;", source)
-        self.assertNotIn("if sum(of v001-v223)=0", source)
-        self.assertEqual(len(re.findall(r"proc factor data=", source)), 3)
+        self.assertRegex(source, r"%let extractfactors\s*=\s*5\s*;")
+        self.assertRegex(
+            source,
+            r"data\s+base_corpus\s*;\s*set\s+didactic_1\s+spontaneous\s*;",
+        )
+        self.assertRegex(
+            source,
+            r"data\s+all_subcorpora\s*;\s*"
+            r"set\s+didactic_1\s+didactic_2\s+spontaneous\s*;",
+        )
+        self.assertRegex(
+            source,
+            r"data\s+base_corpus_no_sum_v\s*\(\s*drop\s*=\s*"
+            r"wcount\s+v900-v919\s*\)\s*;\s*set\s+base_corpus\s*;",
+        )
+        self.assertIn("drop &zerovar v142 v143;", source)
+        self.assertRegex(
+            source,
+            r"(?s)proc factor\s+outstat\s*=\s*fout\s+"
+            r"data\s*=\s*base_corpus_factor_input.*?"
+            r"method\s*=\s*principal scree.*?nfactors\s*=\s*100.*?"
+            r"priors\s*=\s*smc.*?heywood;",
+        )
+        self.assertIn("where communal < &communalcutoff", source)
+        self.assertIn("%let communalcutoff = .15", source)
+        self.assertRegex(
+            source,
+            r"(?s)proc factor\s+outstat\s*=\s*rotatedfinal\s+"
+            r"data\s*=\s*base_corpus_sum_check.*?"
+            r"nfactors\s*=\s*&extractfactors.*?rotate\s*=\s*promax",
+        )
+        self.assertIn("%let minloading = .3", source)
+        self.assertIn("if loaded = 1;", source)
+        self.assertIn("pole = 1", source)
+        self.assertIn("pole = -1", source)
+        self.assertIn("var pole;", source)
+        self.assertIn(
+            "proc stdize data=base_corpus_sum_check method=std "
+            "out=mdz outstat=meta_stats;",
+            source,
+        )
+        self.assertIn("proc score data=mdz score=score out=scores;", source)
+        self.assertRegex(
+            source,
+            r"data\s+didactic2_score_source\s*;\s*set\s+all_subcorpora\s*;\s*"
+            r"where subcorpus='didactic_2';",
+        )
+        self.assertIn("method=in(meta_stats)", source)
+        self.assertIn("proc score data=didactic2_mdz score=score", source)
+        self.assertIn("data base_scores_by_subcorpus", source)
         self.assertIn("if %sysfunc(fileexist(", source)
-        self.assertIn("%let export_results = n;", source)
         self.assertNotRegex(source, r"\bproc\s+zip\b|\bfdelete\s*\(")
 
     def test_passive_subtypes_are_dropped_and_manifested_separately(self):
@@ -158,39 +185,42 @@ class SasTmdaContractTests(unittest.TestCase):
     def test_reference_sections_include_scree_and_labelled_interpretation(self):
         source = SAS_SCRIPT.read_text(encoding="utf-8").lower()
         section_markers = [
-            "section 1 — environment setup",
-            "section 2 — data ingestion",
-            "section 3 — base corpus preparation",
-            "section 4 — unrotated factor analysis",
-            "section 5 — initial rotated analysis",
-            "section 6 — final rotated factor analysis",
-            "section 6 — spanish feature labels",
-            "section 7 — scoring",
-            "section 8 — outlier identification",
-            "section 9 — corpus-wide factor boxplots",
+            "section 1: environment setup and macros",
+            "section 2 — data ingestion: three spanish subcorpora",
+            "section 3: base corpus preparation & initial exports",
+            "section 4: unrotated factor analysis & communality cutoff",
+            "section 5: initial rotated factor analysis & var selection placeholder",
+            "section 6: final rotated factor analysis & loadings table",
+            "section 6a: feature labels",
+            "section 6b: loadings tables",
+            "section 7: scoring",
+            "section 8: outlier identification for diagnostic inspection",
+            "section 9: corpus-wide factor boxplots",
         ]
         section_positions = [source.index(marker) for marker in section_markers]
         self.assertEqual(section_positions, sorted(section_positions))
 
-        self.assertIn("scree_plot_count=%sysfunc(min(20,&scree_factor_count))", source)
-        self.assertIn("where upcase(_type_)='eigenval'", source)
-        self.assertIn("missing_scree_count > 0", source)
+        self.assertIn('set fout (where=(_type_="eigenval"));', source)
+        self.assertIn("if factor <= 20 ;", source)
         self.assertIn(
-            "series x=factor y=eigenvalue / markers datalabel=factor;", source
+            "series x=factor y=eigenval / datalabel=factor;", source
         )
-        self.assertIn("proc sgplot data=tmda_scree;", source)
-        self.assertIn("data tmda_primary_loadings_labelled;", source)
-        self.assertIn("data loadtable_for_interpretation;", source)
-        self.assertIn("loading_role='tied'", source)
-        self.assertIn("loading_role='secondary'", source)
-        self.assertIn("by factor descending pole descending abs_loading;", source)
-        self.assertIn("proc export data=loadtable_for_interpretation dbms=csv", source)
-        self.assertIn("proc export data=tmda_outliers_long dbms=csv", source)
-        self.assertIn("proc export data=tmda_outlier_documents dbms=csv", source)
-        self.assertIn("tmda_preliminary_outstat.csv", source)
+        self.assertIn("proc sgplot data=fout4 ;", source)
+        self.assertIn("value $featurelabels", source)
+        self.assertIn("format _name_ $featurelabels.;", source)
+        self.assertIn("data rotatedinterpr (drop = factor pole)", source)
+        self.assertIn("type = 'primary';", source)
+        self.assertIn("type = 'secondary';", source)
+        self.assertIn("data loadtableinterpr (drop = factor pole)", source)
         self.assertIn(
-            'fileexist("&export_dir./tmda_loadtable_for_interpretation.csv")', source
+            'outfile="&whereisit/&myfolder/loadtable_for_interpretation.csv"',
+            source,
         )
+        self.assertIn("proc univariate data=temp noprint;", source)
+        self.assertIn("q1 - &multipl * iqr", source)
+        self.assertIn("or &variableofinterest lt &lowerfence", source)
+        self.assertIn('outfile="&whereisit/&myfolder/outliers_all.csv"', source)
+        self.assertIn("vbox f&i;", source)
 
     def test_spanish_feature_labels_cover_every_tagset_column(self):
         source = SAS_SCRIPT.read_text(encoding="utf-8")

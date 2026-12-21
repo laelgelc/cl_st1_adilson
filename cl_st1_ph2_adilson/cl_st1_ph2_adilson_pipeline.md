@@ -101,7 +101,7 @@ From the phase directory, compute one matrix for each tagged subcorpus:
 ```shell
 python compute_dfm_normalised.py \
   --input-dir corpus/03_dialogues_tagged_gpt/didactic_1 \
-  --output-dir sas/didactic_1_counts.tsv \
+  --output-dir sas/cl_st1_ph2_adilson/didactic_1_counts.tsv \
   --tagset gelc_llm_taggers/tagset_es.md \
   --extensions .txt
 ```
@@ -109,7 +109,7 @@ python compute_dfm_normalised.py \
 ```shell
 python compute_dfm_normalised.py \
   --input-dir corpus/03_dialogues_tagged_gpt/didactic_2 \
-  --output-dir sas/didactic_2_counts.tsv \
+  --output-dir sas/cl_st1_ph2_adilson/didactic_2_counts.tsv \
   --tagset gelc_llm_taggers/tagset_es.md \
   --extensions .txt
 ```
@@ -117,7 +117,7 @@ python compute_dfm_normalised.py \
 ```shell
 python compute_dfm_normalised.py \
   --input-dir corpus/03_dialogues_tagged_gpt/spontaneous \
-  --output-dir sas/spontaneous_counts.tsv \
+  --output-dir sas/cl_st1_ph2_adilson/spontaneous_counts.tsv \
   --tagset gelc_llm_taggers/tagset_es.md \
   --extensions .txt
 ```
@@ -130,11 +130,11 @@ The tagged corpus has three subcorpora with 1,953 files each. The warning manife
 
 ## 4. Run SAS
 
-The working copy `sas/cl_st1_ph2_adilson.sas` now contains the additive extension described below. The researcher reports that the earlier base-corpus execution went well. The comparison below is a static review against the reference script; neither it nor the reported execution independently validates the factor solution or its interpretation.
+The active programme and latest checked SAS log are `sas/cl_st1_ph2_adilson/cl_st1_ph2_adilson.sas` and `sas/cl_st1_ph2_adilson/cl_st1_ph2_adilson.log`. The three local matrices are in the same folder. The preserved base-corpus programme and results remain under `sas_base_corpus/`; the comparison below is a static review against that reference script and does not validate the factor solution or its interpretation. The SAS programme's macro values still expect separate input, reference and output folders directly under the SAS OnDemand home directory; the local nested folders described here are repository organisation, not a change to those remote folder names.
 
 ### Step 2 milestone: adaptation of the reference TMDA
 
-The Spanish programme is a substantial adaptation of `sas/cl_st2_ph1_ednalvo.sas`, the Brazilian Portuguese TMDA reference. It preserves principal factoring, the `.15` communality cutoff, the `.3` loading threshold, promax rotation and signed-feature scoring. The intentional data adaptations are to import the three Spanish subcorpora, fit the initial base model on `didactic_1` plus `spontaneous` while retaining `didactic_2` for later work, and use the Spanish feature schema and labels. Feature codes are not semantically interchangeable across tagsets (for example, `v003` has different meanings in Spanish and Brazilian Portuguese), so interpret results using `gelc_llm_taggers/tagset_es.md`.
+The Spanish programme is a substantial adaptation of `sas_base_corpus/cl_st2_ph1_ednalvo.sas`, the preserved Brazilian Portuguese TMDA reference. It preserves principal factoring, the `.15` communality cutoff, the `.3` loading threshold, promax rotation and signed-feature scoring. The intentional data adaptations are to import the three Spanish subcorpora, fit the initial base model on `didactic_1` plus `spontaneous` while retaining `didactic_2` for later work, and use the Spanish feature schema and labels. Feature codes are not semantically interchangeable across tagsets (for example, `v003` has different meanings in Spanish and Brazilian Portuguese), so interpret results using `gelc_llm_taggers/tagset_es.md`.
 
 The Spanish script retains `v062` and drops passive subtype features `v142` and `v143` to avoid their exact linear dependency in the base input (`v062 = v142 + v143`). It also removes zero-variance features before factor extraction. A previously reviewed log recorded 1,953 imported rows per subcorpus and a 3,906-row base; after excluding `v900`–`v919`, `v142`, `v143` and zero-variance `v217`, `v218` and `v222`, the factor input had 222 numeric features and two text identifiers. That log is no longer present locally, so these are historical run observations rather than independently rechecked evidence for the latest execution. Section 6A maps all 247 feature codes to Spanish labels from `tagset_es.md`; the local contract test checks the mapping, but accented-label rendering in SAS OnDemand remains unverified.
 
@@ -142,43 +142,50 @@ One deliberate model-setting difference remains: the Spanish script configures f
 
 The comparison also identified shared limitations in the original scripts: factor assignment is hard-coded to inspect only factors 1–9, and exact ties for the strongest loading are left without a primary factor. Both retain outliers in their final corpus-wide boxplots; these are not group-specific subcorpus visualisations. Both also delete `WORK` tables whose names begin with `TEMP_`, including tables not necessarily created by the current run. The preserved base script still has its archive-and-delete block; that block has been removed from the additive working copy. The additive copy uses distinct input, reference and output folders, but its `REPLACE` exports and HTML/PNG outputs will overwrite matching files in its dedicated output folder.
 
-The local count matrices show the exact passive-feature dependency described above, but uploaded files should still be confirmed to match them. The researcher-reported latest run has not been independently reviewed; neither the final selected dimensions nor interpretation are validated here. The additive programme below checks the newly generated base assignments and scores against saved reference exports, but this reproducibility check does not itself validate the dimensions linguistically. The existing corpus-wide boxplots do not complete step 5.
+The local count matrices and the two local reference CSVs are byte-for-byte identical to their preserved copies under `sas_base_corpus/`; this does not prove that the files uploaded to SAS OnDemand were identical. The checked additive run completed without SAS `ERROR:` or `WARNING:` messages. Its reference-validation export records 54 matching feature assignments, zero mismatches, and zero score mismatches for both the 3,906-document standardised base scores and the independent base reprojection (absolute tolerance `0.00000005`). These checks establish reproducibility against the saved exports, not linguistic validity of the dimensions or their interpretation. Existing corpus-wide boxplots are base-only and do not complete step 5.
 
-### Step 3: additive projection of `didactic_2` (implemented, not run)
+### Step 3: additive projection of `didactic_2` (run and checked)
 
 The programme keeps the TMDA base as `didactic_1` plus `spontaneous`. It derives means and sample standard deviations from the same base feature set used for scoring, applies those saved base statistics to `didactic_2` with `PROC STDIZE METHOD=IN(meta_stats)`, and scores it with the unchanged signed primary-feature coefficients. It does not refit the factor model on `didactic_2` or on all three subcorpora. Register means are arithmetic means of document scores grouped by `subcorpus`.
 
-Before additive projection, the programme compares the regenerated primary feature assignments (feature, factor and pole) with `rotated.csv`, then checks base document scores against `base_corpus_scores_only.csv` by filename. The standardised base run and an independent `METHOD=IN(meta_stats)` base reprojection must both match all five reference scores within absolute tolerance `0.00000005`; row counts, unique filenames and assignments must also match. If assignment or score comparisons fail, the programme exports `base_reference_validation.csv` and stops before scoring `didactic_2`. If a reference import fails or its schema/data are invalid, it stops before those comparisons and before exporting a new validation CSV. The saved statistics, selected assignments and signed coefficients are exported for audit only after the comparison stage.
+Before additive projection, the programme compares regenerated primary feature assignments (feature, factor and pole) with `rotated.csv`, then checks base document scores against `base_corpus_scores_only.csv` by filename. Both the standardised base run and an independent `METHOD=IN(meta_stats)` base reprojection must match all five reference scores within absolute tolerance `0.00000005`; row counts, unique filenames and assignments must also match. If assignment or score comparisons fail, the programme exports `base_reference_validation.csv` and stops before scoring `didactic_2`. If a reference import fails or its schema/data are invalid, it stops before those comparisons and before exporting a new validation CSV. The saved statistics, selected assignments and signed coefficients are exported for audit only after the comparison stage. The two reference files are used for reproduction checks; the programme recalculates the base means and standard deviations and does not use the reference score CSV to score `didactic_2`.
 
-The latest recorded SAS run failed at this import stage: SAS rejected the overlong `import_and_validate_reference_exports` macro name, and the three overlong macro-variable names made the reference checks invalid. The 54 reported assignment mismatches were therefore against an empty reference, not the preserved base solution; the resulting validation CSV is incomplete. That run also wrote or replaced files in the additive output directory. The script now uses valid shorter identifiers, clears stale reference tables from `WORK`, rejects empty imports, and requires a validation-success marker before comparisons. These safeguards have not yet been verified in SAS OnDemand. Treat any files from the failed run as stale; only interpret a validation CSV when the current log confirms both reference imports and its current export.
+The latest checked log records successful reference imports, all three validation checks passing, scoring of 1,953 `didactic_2` texts, and export of 5,859 combined document scores and three subcorpus means. The local `base_reference_validation.csv` contains three `PASS` rows and zero mismatches. An earlier run failed before valid reference comparison because of overlong SAS identifiers; the identifiers and fail-closed checks were corrected before this successful run. On later runs, conditional mismatch files may remain from an earlier failure if the current run has no mismatches to export, so assess the current log and validation CSV rather than file presence alone.
 
 #### Prerequisites and safeguards
 
-The SAS program is run in SAS OnDemand for Academics, not from a local shell. Confirm that permissions allow the research matrices and reference exports to be uploaded to SAS OnDemand. Create these three distinct directories under `/home/&sasusername/` (or change the macros in the SAS file without making them overlap):
+The SAS programme is run in SAS OnDemand for Academics, not from a local shell. Confirm that permissions allow the research matrices and reference exports to be uploaded to SAS OnDemand. Create these three distinct directories under `/home/&sasusername/` (or change the macros in the SAS file without making them overlap):
 
-- `cl_st1_ph2_adilson/` — the three count matrices `didactic_1_counts.tsv`, `didactic_2_counts.tsv` and `spontaneous_counts.tsv`.
-- `cl_st1_ph2_adilson_base_reference/` — copies of the preserved `rotated.csv` and `base_corpus_scores_only.csv` from `sas_base_corpus/output_cl_st1_ph2_adilson/`.
-- `cl_st1_ph2_adilson_additive_step3/` — the additive run's dedicated output directory.
+- `cl_st1_ph2_adilson/` — the three count matrices `didactic_1_counts.tsv`, `didactic_2_counts.tsv` and `spontaneous_counts.tsv`; the local copies are in `sas/cl_st1_ph2_adilson/`.
+- `cl_st1_ph2_adilson_base_reference/` — copies of the preserved `rotated.csv` and `base_corpus_scores_only.csv` from local `sas_base_corpus/output_cl_st1_ph2_adilson/`; the uploaded local copies are staged in `sas/cl_st1_ph2_adilson_base_reference/`.
+- `cl_st1_ph2_adilson_additive_step3/` — the additive run's dedicated output directory. The downloaded output files are stored locally in `sas/cl_st1_ph2_adilson_additive_step3/`.
 
 The programme checks that the directories exist and are distinct. It requires exactly 1,953 unique `didactic_2` documents. It also reruns the base TMDA and its existing descriptive outputs; this is not a dry run. Existing exports, HTML and PNG files in the additive output directory may be replaced (`REPLACE`); back up anything needed there first. The base input and reference directories are read-only to this programme. The inherited archive and deletion block has been removed, so it no longer packages or deletes top-level files. Do not execute until the saved five-factor base solution has been reviewed and accepted and the remote inputs/references have been checked.
 
 #### Run and outputs
 
-In SAS Studio, open and run `sas/cl_st1_ph2_adilson.sas` after completing the prerequisites above. The macro paths at the top of the file define the input, reference and output directories. There is no dry-run or test-run mode; local tests do not execute SAS. SAS OnDemand execution and its output have not been independently verified.
+In SAS Studio, open and run `sas/cl_st1_ph2_adilson/cl_st1_ph2_adilson.sas` after completing the prerequisites above. The macro paths at the top of the file define the input, reference and output directories. There is no dry-run or test-run mode; local tests do not execute SAS. The latest recorded SAS OnDemand run is evidenced by the local log at `sas/cl_st1_ph2_adilson/cl_st1_ph2_adilson.log` and the downloaded CSVs; uploaded file identity and linguistic interpretation remain unverified.
 
-The dedicated output directory includes `base_reference_validation.csv`, `base_feature_assignments.csv`, `base_feature_statistics.csv`, `base_signed_score_coefficients.csv`, `didactic_2_additive_scores.csv`, `additive_scores_all_subcorpora.csv` and `additive_register_means.csv`, as well as outputs from the base TMDA workflow. The `additive_scores_all_subcorpora.csv` file retains each document's `subcorpus`; the pre-existing base diagnostic datasets remain base-only. Step 4 ANOVA and step 5 subcorpus-specific boxplots and mosaics are not implemented by this change.
+Download the following seven additive files from the SAS OnDemand `&myfolder` directory (currently `cl_st1_ph2_adilson_additive_step3/`); the local copies are in `sas/cl_st1_ph2_adilson_additive_step3/`:
 
-## 5. Generate Markdown example extracts
+**Results**
 
-After retrieving and checking this phase's SAS scores and loadtable, place them in `sas/output_cl_st2_ph1_ednalvo/` as `cl_st2_ph1_ednalvo_scores_only.csv` and `loadtable_for_interpretation.csv`. From the phase directory, with `pandas` installed:
+- `didactic_2_additive_scores.csv` — scores for the 1,953 added texts.
+- `additive_scores_all_subcorpora.csv` — scores for all 5,859 texts, retaining each document's `subcorpus` identifier.
+- `additive_register_means.csv` — arithmetic mean scores for the three subcorpora.
 
-```shell
-python examples_md.py --examples-per-pole 20
-```
+**Validation and scoring audit**
 
-Use `--scores-file`, `--loadtable-file`, `--reviewed-file`, `--corpus-dir` or `--output-dir` to override paths. Examples in `examples_md/` are ranked across the whole corpus: descending scores for the positive pole and ascending for the negative pole. Zero scores are skipped, but a score need not have the pole's sign. Primary loading features are shown by default; `--include-secondary-loadings` includes secondary ones. Text comes from the working corpus; original filename and repository-relative filepath come from the reviewed manifest, with the working document ID retained. Treat outputs as restricted because they contain texts and identifying filenames.
+- `base_reference_validation.csv` — pass/fail results for primary feature assignments, base scores and independent base reprojection.
+- `base_feature_assignments.csv` — the selected 54 feature-to-factor and pole assignments.
+- `base_feature_statistics.csv` — the base `PROC STDIZE` reference statistics used for projection, in SAS's wide `OUTSTAT` format.
+- `base_signed_score_coefficients.csv` — signed coefficients used to score the selected features.
 
-Review warnings about invalid scores, missing or ambiguous mappings and missing texts; selection can yield fewer than the quota. Only candidates examined before a quota is filled are checked for mapping and text issues. A generated-file manifest protects edited or untracked files from overwriting; use a fresh output directory if there are conflicting existing files. Inspect the examples and factor solution before interpretation.
+The current local copies contain 1,953 `didactic_2` score rows, 5,859 combined score rows and three subcorpus-mean rows; the validation file has three rows. The other base-workflow outputs are also regenerated in the additive output folder; pre-existing base diagnostics and corpus-wide boxplots remain base-only. Step 4 ANOVA and step 5 subcorpus-specific boxplots and mosaics are not implemented yet. Matching exports in the dedicated output folder may be overwritten, so preserve any files needed before rerunning.
+
+## 5. Generate Markdown example extracts (not ready for this study)
+
+Do not run `examples_md.py` for this study yet. Its defaults and content assumptions are from a different project: it looks for `corpus/01_composicoes`, expects composition headings such as `Redação`, and its current pipeline instructions refer to `cl_st2_ph1_ednalvo` files. The Spanish dialogue corpus, score-file mapping and reviewed-text manifest have not been integrated or verified. Adapt and test those inputs before documenting a usable command; no examples run is validated by the SAS milestone above.
 
 ## 6. Generate Markdown ANOVA table
 
