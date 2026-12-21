@@ -1,4 +1,0 @@
-check,status,reference_rows,current_rows,mismatches,tolerance
-Primary feature assignments,PASS,54,54,0,
-"Base scores, METHOD=STD",PASS,3906,3906,0,5E-8
-"Base reprojection, METHOD=IN",PASS,3906,3906,0,5E-8

@@ -25,7 +25,7 @@ class SasZipUtilityContractTests(unittest.TestCase):
         self.assertIn("index(program_path, cats(home_dir, '/')) ne 1", self.source_lower)
         self.assertIn("source_dir", self.source_lower)
         self.assertIn("archive_dir=cats(home_dir, '/zip')", self.source_lower)
-        self.assertIn("archive_path=cats(archive_dir, '/', strip(folder_name), '.zip')", self.source_lower)
+        self.assertIn("archive_path=cats(archive_dir, '/output_', strip(folder_name), '.zip')", self.source_lower)
         self.assertIn("%if &zip_utility_error ne 0 %then %abort cancel", self.source_lower)
 
     def test_requires_existing_directories_and_refuses_existing_archive(self):
@@ -66,6 +66,7 @@ class SasZipUtilityContractTests(unittest.TestCase):
         self.assertIn("optional standalone zip utility", self.pipeline)
         self.assertIn("_sasprogramfile", self.pipeline)
         self.assertIn("/home/u63529080/zip/", self.pipeline)
+        self.assertIn("/home/u63529080/zip/output_sas.zip", self.pipeline)
         self.assertIn("saved programme path is under `/home/u63529080/`", self.pipeline)
         self.assertIn("must not already exist", self.pipeline)
         self.assertIn("never deletes or changes source files", self.pipeline)

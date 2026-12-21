@@ -64,7 +64,7 @@ data _null_;
     end;
 
     archive_dir=cats(home_dir, '/zip');
-    archive_path=cats(archive_dir, '/', strip(folder_name), '.zip');
+    archive_path=cats(archive_dir, '/output_', strip(folder_name), '.zip');
     if source_dir=archive_dir
        or index(archive_dir, cats(source_dir, '/'))=1 then do;
         putlog 'ERROR: The archive destination must not be inside the folder being archived.';
