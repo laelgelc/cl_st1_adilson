@@ -257,3 +257,21 @@ python anova_table_md.py
 The helper requires one matching Type III (`HypothesisType=3`) `subcorpus` row for each dependent factor `f1`–`f5`, and one finite R² value per factor. It stops on missing or duplicate rows/files, a factor mismatch, or invalid statistics, and validates all ten exports before writing. The report retains the F, p and R² percentage columns; it summarises the ordinary one-way Type III ANOVA only, not Welch tests or Tukey-adjusted pairwise comparisons. SAS p-value inequalities such as `<.0001` are preserved. The helper cannot establish that the exports came from the same SAS run or validate model assumptions or interpretation.
 
 The command creates `anova_table_md/anova_by_subcorpus.md` only after successful validation and refuses to replace an existing report at that path. Choose a new `--output-dir` or preserve the previous report before rerunning. Local synthetic tests cover parsing and safeguards; the helper has not been run on the research exports.
+
+## 8. Interpret the factor poles
+
+### Step 1: build TMDA interpretation prompts (implemented; research run pending)
+
+`interpretation_prompts.py` reads the five-factor `loadtable_for_interpretation.csv`, the three-row `additive_register_means.csv`, the Spanish tagset, the Section 6 Markdown examples, and the external prompt template at `prompts/tmda_interpretation_prompt.txt`. By default, its SAS input is the extracted additive output folder used in Sections 6–7, and its example directory is `examples_md_section6/`. It validates the CSV schemas, factor/pole labels, numeric values, template placeholders, and each example's subcorpus metadata and paired text sections before creating output. It writes ten files, `f1_pos.txt`–`f5_pos.txt` and `f1_neg.txt`–`f5_neg.txt`, to the new `interpretation_prompts_section8/` directory. The supplied loading export has no features on `f3_neg`; its prompt states this explicitly and presents positive-pole features only as contrastive context.
+
+Run from the Phase 2 directory, after confirming the SAS exports, Section 6 examples and tagset are the intended versions:
+
+```shell
+python interpretation_prompts.py \
+  --examples-dir examples_md_section6 \
+  --output-dir interpretation_prompts_section8
+```
+
+All available examples are included by default, grouped by the three subcorpora with filename, score, loading-feature metadata, source paths, and both original and tagged text. The builder does not reselect examples. Optional `--examples-per-subcorpus N` limits the number of examples included per group and pole; optional `--text-lines N` independently limits each original and tagged section. Limits are disclosed in the generated prompt, and available group coverage is listed. Missing groups/pole examples are reported rather than silently represented as complete evidence. Existing output paths are refused; choose a fresh `--output-dir` for each run. Input validation happens before output creation, but review the resulting files and protect them as sensitive research material because they contain dialogue excerpts and source metadata.
+
+This step only writes local prompt text; it makes no API calls and does not interpret the dimensions. Confirm permissions to create and store these files, and use an access-controlled destination. The current SAS means/loadings and tagset were checked against the builder, but the Section 6 research examples have not been processed here. Local tests use synthetic examples; no research prompts have been generated. Step 2—submitting reviewed prompts to a configurable GPT model, with `gpt-6.2-sol` proposed as the default—has not been implemented or run. Before any such external submission, verify model availability and obtain explicit authorisation for sending the included dialogue data.

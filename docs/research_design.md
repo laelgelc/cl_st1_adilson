@@ -28,6 +28,8 @@ The second phase, **Traditional Multi-Dimensional Analysis**, `cl_st1_ph2_adilso
 
 The Phase 2 pipeline's Section 7 helper formats the ordinary Type III one-way ANOVA results by factor (F, p and R²) from the SAS exports. It checks all five factor export pairs and refuses to overwrite a report; local checks use synthetic CSVs, and the helper has not been run on the research exports.
 
+Section 8, Step 1 adapts `interpretation_prompts.py` to render one TMDA interpretation prompt per factor pole from the SAS loadings and means, the Spanish tagset, the Section 6 examples containing original and tagged excerpts, and an external prompt template. The prompts are intended to support researcher-reviewed interpretations of communicative purpose; they do not themselves establish dimension labels or functions. The builder has passed synthetic CLI tests and its CSV reader has been checked against the saved SAS means/loadings and tagset, but it has not processed research examples or generated prompts. It makes no API calls. Step 2, submitting approved prompts to a configurable GPT model (proposed default `gpt-6.2-sol`), remains future work and requires explicit permission before dialogue text is sent externally. See the [Phase 2 pipeline](../cl_st1_ph2_adilson/cl_st1_ph2_adilson_pipeline.md) for inputs and safeguards.
+
 Phase 0, `cl_st1_ph0_adilson`, was a preliminary phase that involved testing text encoding conversion of samples from the data sources.
 
 ## Phase 1: Target Corpus Compilation
