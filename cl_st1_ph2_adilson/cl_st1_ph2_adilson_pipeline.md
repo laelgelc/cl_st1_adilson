@@ -226,7 +226,7 @@ The script creates five PNG boxplots, `group_boxplot_f1.png`–`group_boxplot_f5
 
 Zero is the base-referenced score point, not an absolute linguistic threshold or a neutral/absence category. The mosaic describes the distribution of document scores around that point; it does not identify linguistic features or establish why a group differs. Review the plot labels and exported counts after the SAS run before interpretation.
 
-## 6. Generate Markdown dialogue examples (adapted; research run pending)
+## 6. Generate Markdown dialogue examples (adapted; outputs present)
 
 `examples_md.py` is adapted to the three Spanish subcorpora and the additive outputs. From the Phase 2 directory, it reads `additive_scores_all_subcorpora.csv`, `loadtable_for_interpretation.csv`, the Spanish tagset, tagged dialogues under `corpus/03_dialogues_tagged_gpt/<subcorpus>/` and their original untagged counterparts under `corpus/01_dialogues/<subcorpus>/`. Originals are matched by exact subcorpus and filename. The default SAS output path is `sas/cl_st1_ph2_adilson_additive_step3/output_cl_st1_ph2_adilson_additive_step3/`; inputs can be overridden with command-line options.
 
@@ -244,7 +244,7 @@ python examples_md.py \
   --output-dir examples_md_section6
 ```
 
-The programme validates the factor scores, unique filenames, the three expected subcorpora and safe source paths in both corpora. Missing, unreadable or empty tagged dialogues are skipped with warnings; a missing, unreadable or empty original is reported and marked unavailable in the example, without dropping its tagged dialogue. Any quota shortfall is reported. In both text sections, each non-empty source line is rendered as its own Markdown paragraph, with one blank line between lines; existing blank lines do not add extra spacing. The destination must not already exist: the programme refuses an existing file, directory or symbolic link and never replaces or deletes existing output. It writes one Markdown file per selected example under `fN_pos/` and `fN_neg/`, with the subcorpus, filename, both source paths, score, Spanish-labelled loading features, and separately labelled original untagged and tagged text. At the default quotas, at most 400 example files are written. These files contain research dialogue text, including untagged originals and tagged annotations; confirm permissions for both sources and use an access-controlled destination before running. There is no dry-run mode. Local tests use synthetic data only; the programme has not yet been run against the study corpus, and example selection does not validate the factor interpretation.
+The programme validates the factor scores, unique filenames, the three expected subcorpora and safe source paths in both corpora. Missing, unreadable or empty tagged dialogues are skipped with warnings; a missing, unreadable or empty original is reported and marked unavailable in the example, without dropping its tagged dialogue. Any quota shortfall is reported. In both text sections, each non-empty source line is rendered as its own Markdown paragraph, with one blank line between lines; existing blank lines do not add extra spacing. The destination must not already exist: the programme refuses an existing file, directory or symbolic link and never replaces or deletes existing output. It writes one Markdown file per selected example under `fN_pos/` and `fN_neg/`, with the subcorpus, filename, both source paths, score, Spanish-labelled loading features, and separately labelled original untagged and tagged text. At the default quotas, at most 400 example files are written. These files contain research dialogue text, including untagged originals and tagged annotations; confirm permissions for both sources and use an access-controlled destination before running. There is no dry-run mode. The researcher reports successful generation; the local `examples_md_section6/` folder contains 400 example files (40 for each factor pole). Their saved structure was checked against the prompts below, but no run log or command was supplied to establish exact run provenance or input versions. The generated examples do not validate the factor interpretation.
 
 ## 7. Generate Markdown ANOVA table
 
@@ -256,11 +256,11 @@ python anova_table_md.py
 
 The helper requires one matching Type III (`HypothesisType=3`) `subcorpus` row for each dependent factor `f1`–`f5`, and one finite R² value per factor. It stops on missing or duplicate rows/files, a factor mismatch, or invalid statistics, and validates all ten exports before writing. The report retains the F, p and R² percentage columns; it summarises the ordinary one-way Type III ANOVA only, not Welch tests or Tukey-adjusted pairwise comparisons. SAS p-value inequalities such as `<.0001` are preserved. The helper cannot establish that the exports came from the same SAS run or validate model assumptions or interpretation.
 
-The command creates `anova_table_md/anova_by_subcorpus.md` only after successful validation and refuses to replace an existing report at that path. Choose a new `--output-dir` or preserve the previous report before rerunning. Local synthetic tests cover parsing and safeguards; the helper has not been run on the research exports.
+The command creates `anova_table_md/anova_by_subcorpus.md` only after successful validation and refuses to replace an existing report at that path. A report file is present at this location, but its contents and provenance from the intended five SAS export pairs have not been independently reviewed; do not treat file presence as validation of the research results. Choose a new `--output-dir` or preserve the previous report before rerunning. Local synthetic tests cover parsing and safeguards.
 
 ## 8. Interpret the factor poles
 
-### Step 1: build TMDA interpretation prompts (implemented; research run pending)
+### Step 1: build TMDA interpretation prompts (implemented; outputs present)
 
 `interpretation_prompts.py` reads the five-factor `loadtable_for_interpretation.csv`, the three-row `additive_register_means.csv`, the Spanish tagset, the Section 6 Markdown examples, and the external prompt template at `prompts/tmda_interpretation_prompt.txt`. By default, its SAS input is the extracted additive output folder used in Sections 6–7, and its example directory is `examples_md_section6/`. It validates the CSV schemas, factor/pole labels, numeric values, template placeholders, and each example's subcorpus metadata and paired text sections before creating output. It writes ten files, `f1_pos.txt`–`f5_pos.txt` and `f1_neg.txt`–`f5_neg.txt`, to the new `interpretation_prompts_section8/` directory. The supplied loading export has no features on `f3_neg`; its prompt states this explicitly and presents positive-pole features only as contrastive context.
 
@@ -274,4 +274,40 @@ python interpretation_prompts.py \
 
 All available examples are included by default, grouped by the three subcorpora with filename, score, loading-feature metadata, source paths, and both original and tagged text. The builder does not reselect examples. Optional `--examples-per-subcorpus N` limits the number of examples included per group and pole; optional `--text-lines N` independently limits each original and tagged section. Limits are disclosed in the generated prompt, and available group coverage is listed. Missing groups/pole examples are reported rather than silently represented as complete evidence. Existing output paths are refused; choose a fresh `--output-dir` for each run. Input validation happens before output creation, but review the resulting files and protect them as sensitive research material because they contain dialogue excerpts and source metadata.
 
-This step only writes local prompt text; it makes no API calls and does not interpret the dimensions. Confirm permissions to create and store these files, and use an access-controlled destination. The current SAS means/loadings and tagset were checked against the builder, but the Section 6 research examples have not been processed here. Local tests use synthetic examples; no research prompts have been generated. Step 2—submitting reviewed prompts to a configurable GPT model, with `gpt-6.2-sol` proposed as the default—has not been implemented or run. Before any such external submission, verify model availability and obtain explicit authorisation for sending the included dialogue data.
+The researcher reports successful prompt generation. The builder writes local prompt text and contains no API-submission step; it does not interpret the dimensions. The saved `interpretation_prompts_section8/` folder contains all ten factor-pole prompts. A structural check found 40 paired original/tagged example blocks in each prompt; the group counts match the subcorpus metadata in all 40 corresponding Section 6 example files. The `f3_neg` prompt explicitly states that no features load on that pole. This check does not establish exact command options, same-run input provenance, the correctness of the selections, or the linguistic validity of any interpretation. Confirm permissions to create and store these files, and use an access-controlled destination.
+
+### Step 2: submit prompts for researcher-reviewed interpretations (implemented; API run pending)
+
+`generate_interpretation_gpt.py` submits one complete factor-pole prompt per Responses API request. It defaults to `gpt-6.2-sol`, `interpretation_prompts_section8/` and the separate `interpretation_results_section8/` directory; `--model`, `--input-dir` and `--output-dir` configure these values. The model name is a requested default, not a verified availability claim. Requests omit `temperature` and set `store=False`; this setting does not establish the provider's full data-retention or processing practices.
+
+The prompts contain both original and tagged Spanish dialogue excerpts and associated metadata. Before any live run, verify the permissions that apply to both text versions, the organisation's approval for sending them to OpenAI, the provider's current data-handling terms, and the selected model's availability. A live submission is external and may be billable; retries can create further requests. Do not rely on `--authorise-api` as a substitute for these checks: add it only after the researcher has explicitly authorised this data transfer. The programme requires that flag before it creates result files or makes requests, and it does not log prompts, responses, credentials or raw exception messages. A live environment needs the `openai`, `python-dotenv` and `openpyxl` packages, plus `OPENAI_API_KEY` from the process environment or the access-controlled Phase 2 `env/.env`; never print or expose the key, and verify that the dotenv file is excluded from version control.
+
+Run all commands from the Phase 2 directory. First perform an offline check; it reads prompt files but makes no API call and writes no files:
+
+```shell
+python generate_interpretation_gpt.py --dry-run
+```
+
+For a limited live check, review the selected prompt, then submit only one pole. This command makes a real external request and requires the permissions and authorisation above:
+
+```shell
+python generate_interpretation_gpt.py \
+  --pole f1_pos \
+  --limit 1 \
+  --authorise-api
+```
+
+After reviewing that response, a full run can submit all ten prompts; the default worker count is one. The same authorisation, permission and model checks apply:
+
+```shell
+python generate_interpretation_gpt.py \
+  --model gpt-6.2-sol \
+  --workers 1 \
+  --authorise-api
+```
+
+Existing response files are skipped by default. `--overwrite` opts into reprocessing; each old response is replaced only after a new completed, non-refusal response with non-empty text has been received and atomically written. Incomplete and empty responses are retried up to `--retries` (two retries by default); refusals are recorded and not retried. API errors are retried only when recognised as transient. An unsuccessful overwrite leaves the previous response unchanged. Use `--pole fN_pos` or `--pole fN_neg` for one selected prompt, and `--limit N` for the first N sorted prompt files; review the reported selection before live submission.
+
+The result directory is created with owner-only access, or an existing directory must already have private permissions. Successful interpretations are Markdown files named for their pole. Each run also writes current and run-ID-stamped NDJSON, TSV and XLSX manifests (`run_manifest.*` and `run_manifest_<run-id>.*`), plus the corresponding `failed_cases.*` manifests, and `generate_interpretation_gpt.log`. Manifests contain prompt filenames, SHA-256 hashes, model, status, attempts and safe failure categories; they do not contain prompt or response text. The output folder contains sensitive research results and must remain access-controlled. Concurrent programme runs into one output directory are unsupported.
+
+The implementation has only been checked locally with fake Responses API clients and synthetic prompt files. No prompt has been submitted to an external service; API/model availability, permissions, provider retention, live response behaviour and linguistic interpretations remain unverified. Review generated interpretations critically: they are proposals for researcher assessment, not validated dimension functions or conclusions.
