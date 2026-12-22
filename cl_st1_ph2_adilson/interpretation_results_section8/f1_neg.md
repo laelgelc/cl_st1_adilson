@@ -1,0 +1,25 @@
+## f1 negative pole: Context-dependent economy in dialogue
+
+**Tentative communicative function.** Speakers make a question, answer, request or acknowledgement with less overt clause structure when the preceding turn, the immediate situation or a familiar routine supplies enough information. The pole is therefore better described as **context-dependent economy** than as ‘greeting language’ or simply ‘short turns’. Greetings illustrate the pattern, but so do corrections, location checks and requests. The loadings support the structural interpretation directly; the communicative function is an inference from how those structures work in context.
+
+### Supporting features
+
+| Status | Code and feature | Loading | Contribution to the interpretation |
+|---|---|---:|---|
+| Primary | **v165 — oraciones sin verbo o elípticas** (verbless or elliptical utterances) | −0.457 | The strongest negative loading. It covers both conventional verbless expressions and fragments whose interpretation depends on context. |
+| Primary | **v092 — elipsis** (ellipsis) | −0.397 | Captures the broader omission pattern, including responses such as *Sí* or *No* whose propositional content can be supplied by the preceding question. |
+| Primary | **v167 — elipsis de otros constituyentes** (ellipsis of other constituents) | −0.393 | Reinforces the pattern of leaving material unexpressed beyond mere subject omission. |
+
+There are **no supplied negative secondary loadings**. The three primary categories overlap and are often assigned to the same expression, so they are not three independent indicators. For contrast only, the positive pole has strong primary loadings for **v085**, *que*-complement clauses (+0.771), and **v159**, complementising conjunctions (+0.715). This suggests a contrast with overt clausal embedding, not with the absence of ellipsis altogether: **v166**, subject ellipsis or tacit subject, has a positive **secondary** loading (+0.418).
+
+### Evidence in context
+
+- **didactic_1 — `ESP_FE_L030_D013.txt` (−25.36).** After *¿Está encima de la mesa?*, the questions *¿En este cajón?* and *¿Al lado de la calculadora?* change the proposed location without repeating *está*. The bare *No* and *¡Sí!* take their content from the questions. All three negative codes are attached to the response particles and to tokens within the follow-up fragments. In **`ESP_CL_L017_D006.txt` (−27.94)**, *Muy bien, ¿y tú?* similarly relies on the preceding enquiry, but *buenos días*, tagged v165, is better treated as a conventional greeting than as a clause with uniquely recoverable missing words.
+- **didactic_2 — `ESP_GE_L010_D013.txt` (−23.76).** In *¿Has leído El País? — Sí, claro. — ¿Y La Vanguardia? — También*, the initial question supplies the reading predicate for the newspaper follow-up and the final answer. The three codes occur on *Sí*, *Vanguardia* and *También*: the token *Vanguardia* anchors the annotation, but the elliptical unit is the whole follow-up question. In **`ESP_CL_L067_D006.txt` (−19.87)**, *Yo, un café* and *¿Algo más? — Nada más* show the same economy in ordering and closing, alongside the fully verbal opening question.
+- **spontaneous — `CON_ES_C002_D301.txt` (−20.20).** The speakers use *¿Quién?*, *Claudia, la sobrina* and *la hija de Carola* to establish a referent. These fragments receive the three codes, but the exchange also contains the fully verbal *¿Quién es Claudia?* when the first identification is insufficient. In **`CON_ES_C002_D569.txt` (−17.66)**, tagged fragments such as *qué bueno* and *sí* coexist with finite clauses and with *felizmente que no*, where *que* is tagged v159. That complementiser analysis merits review in context; either way, a negative document score does not exclude opposite-pole features.
+
+### Relative means and researcher review
+
+On the same factor, **didactic_2** has the most negative mean (−1.116), followed closely by **didactic_1** (−1.011), while **spontaneous** has a positive mean (+1.011), with 1,953 documents in each group. The model was fitted to didactic_1 and spontaneous; didactic_2 was subsequently projected, not used to establish the loadings. The means describe relative positions, not significant differences, causes or communicative purposes. The strongly negative spontaneous examples also show why the means should not be read as uniform subcorpus behaviour.
+
+A narrower alternative label is **verbless and elliptical turn construction**. It makes fewer functional assumptions and may be preferable if review finds that formulae and standalone fragments account for much of the pattern. In particular, check the boundary between recoverable omission and conventional verbless expressions, whether overlapping codes repeatedly count the same construction, and how length normalisation affects very short dialogues. The excerpts are selected by relative score order and illustrate possible readings rather than their prevalence; zero is not an absolute linguistic threshold. This remains a tentative **factor-pole** interpretation pending researcher review.

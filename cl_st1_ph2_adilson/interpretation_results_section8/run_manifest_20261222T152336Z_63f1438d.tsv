@@ -1,0 +1,2 @@
+run_id	started_at	finished_at	model	prompt_file	prompt_sha256	status	attempts	response_status	output_file	failure_type
+20261222T152336Z_63f1438d	2026-12-22T15:23:36Z	2026-12-22T15:24:19Z	gpt-6.2-sol	f1_pos.txt	357c260afc2de30e1098ac4efbd07c07c5ceb90cf19ef1bde27c6d064d1d12a8	success	1	completed	f1_pos.md	
