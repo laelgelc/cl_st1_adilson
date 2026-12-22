@@ -362,9 +362,14 @@ def write_md_example(
     """Write one Markdown example file."""
     features_str = ", ".join(features)
     original_section = (
-        original_text.rstrip()
+        "\n\n".join(
+            line for line in original_text.rstrip().splitlines() if line.strip()
+        )
         if original_text is not None
         else "> Original untagged dialogue unavailable (missing, empty or unreadable source)."
+    )
+    tagged_section = "\n\n".join(
+        line for line in tagged_text.rstrip().splitlines() if line.strip()
     )
 
     content = (
@@ -378,7 +383,7 @@ def write_md_example(
         f"## Original untagged text\n\n"
         f"{original_section}\n\n"
         f"## Tagged text\n\n"
-        f"{tagged_text.rstrip()}\n"
+        f"{tagged_section}\n"
     )
 
     out_file.write_text(content, encoding="utf-8")

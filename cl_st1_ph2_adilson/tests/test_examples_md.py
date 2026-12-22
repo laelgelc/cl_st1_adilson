@@ -108,10 +108,14 @@ class ExamplesMdCliTests(unittest.TestCase):
             if row["f1"] != 0:
                 self.write_dialogue(row["subcorpus"], row["filename"])
         self.write_dialogue(
-            "didactic_1", "D1_A.txt", "Texto en español: artículo definido.\n"
+            "didactic_1",
+            "D1_A.txt",
+            "Texto en español: artículo definido.\n\nSegunda línea etiquetada.\n",
         )
         self.write_original_dialogue(
-            "didactic_1", "D1_A.txt", "Diálogo original sin etiquetas.\n"
+            "didactic_1",
+            "D1_A.txt",
+            "Primera línea original.\nSegunda línea original.\n\nTercera línea original.\n",
         )
 
         result = self.run_cli()
@@ -124,11 +128,18 @@ class ExamplesMdCliTests(unittest.TestCase):
         self.assertIn("Filename:** D1_A.txt", positive[0].read_text(encoding="utf-8"))
         self.assertIn("Subcorpus:** didactic_1", positive[0].read_text(encoding="utf-8"))
         self.assertIn("## Original untagged text", positive[0].read_text(encoding="utf-8"))
-        self.assertIn("Diálogo original sin etiquetas.", positive[0].read_text(encoding="utf-8"))
-        self.assertIn("## Tagged text", positive[0].read_text(encoding="utf-8"))
-        self.assertIn("Texto en español: artículo definido.", positive[0].read_text(encoding="utf-8"))
-        self.assertIn("original/didactic_1/D1_A.txt", positive[0].read_text(encoding="utf-8"))
-        self.assertIn("artículos definidos", positive[0].read_text(encoding="utf-8"))
+        example = positive[0].read_text(encoding="utf-8")
+        self.assertIn(
+            "Primera línea original.\n\nSegunda línea original.\n\nTercera línea original.",
+            example,
+        )
+        self.assertIn(
+            "Texto en español: artículo definido.\n\nSegunda línea etiquetada.",
+            example,
+        )
+        self.assertIn("## Tagged text", example)
+        self.assertIn("original/didactic_1/D1_A.txt", example)
+        self.assertIn("artículos definidos", example)
         self.assertIn("v008_1 (0.410; determinantes numerales cardinales)", positive[0].read_text(encoding="utf-8"))
         self.assertNotIn("v003", positive[0].read_text(encoding="utf-8"))
         self.assertIn("Filename:** S_HIGH.txt", positive[2].read_text(encoding="utf-8"))
