@@ -14,6 +14,7 @@ SCORES_CSV = (
     PHASE_DIR
     / "sas"
     / "cl_st1_ph2_adilson_additive_step3"
+    / "output_cl_st1_ph2_adilson_additive_step3"
     / "additive_scores_all_subcorpora.csv"
 )
 
@@ -138,6 +139,46 @@ class SasGroupAnalysisContractTests(unittest.TestCase):
             "zero is a standardised reference, not an absolute linguistic cutoff",
             self.source,
         )
+
+    def test_outlier_lists_use_validated_pooled_scores_and_keep_subcorpus(self):
+        validation_call = self.source.index("%validate_group_scores;")
+        outlier_call = self.source.index("%identify_outliers(&extractfactors);")
+        self.assertLess(validation_call, outlier_call)
+
+        self.assertRegex(
+            self.source,
+            r"%let dsn=additive_scores;\s*data temp;\s*set &dsn;",
+        )
+        self.assertIn("q1 - &multipl * iqr", self.source)
+        self.assertIn("q3 + &multipl * iqr", self.source)
+        self.assertIn(
+            "if &variableofinterest gt &upperfence\n"
+            "            or &variableofinterest lt &lowerfence;",
+            self.source,
+        )
+        self.assertRegex(
+            self.source,
+            r"data outliers_f&i\s*\(keep=filename subcorpus f&i\);",
+        )
+        self.assertRegex(
+            self.source,
+            r"data outliers_to_del\s*\(keep=filename subcorpus &factorvars\);",
+        )
+        self.assertIn("proc sort data=outliers_to_del nodupkey;", self.source)
+        self.assertRegex(
+            self.source,
+            r"proc sort data=outliers_to_del nodupkey;\s*by filename;",
+        )
+
+        bypass_start = self.source.index("optional bypass: outlier removal")
+        bypass = self.source[bypass_start:]
+        self.assertRegex(
+            bypass,
+            r"data base_corpus_no_outliers;\s*set scores_combined;\s*run;",
+        )
+        self.assertIn("proc sgplot data=base_corpus_no_outliers;", bypass)
+        self.assertIn("proc glm data=additive_scores;", self.source)
+        self.assertIn("proc sgplot data=additive_scores;", self.source)
 
 
 if __name__ == "__main__":

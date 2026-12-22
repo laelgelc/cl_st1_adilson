@@ -1934,7 +1934,8 @@ RUN;
    Outlier handling
 
    Outliers are identified separately for each factor score using the IQR rule.
-   The outlier lists are exported for qualitative inspection.
+   Fences are pooled across all three subcorpora, and the outlier lists are
+   exported with subcorpus labels for qualitative inspection.
 
    IMPORTANT:
    In this version of the script, the outlier-removal bypass is intentionally
@@ -1943,6 +1944,49 @@ RUN;
 
    The exported outlier files should be interpreted as diagnostic files.
    -------------------------------------------------------------------------- */
+
+/* Validate the complete three-subcorpus score table before calculating pooled
+   diagnostic fences or exporting outlier lists. */
+proc sql noprint;
+    select count(*), count(distinct filename),
+           sum(missing(filename)), sum(missing(subcorpus)),
+           sum(missing(f1) or missing(f2) or missing(f3)
+               or missing(f4) or missing(f5)),
+           sum(case when missing(subcorpus)
+                         or subcorpus not in
+                            ('didactic_1', 'didactic_2', 'spontaneous')
+                    then 1 else 0 end),
+           sum(case when subcorpus='didactic_1' then 1 else 0 end),
+           sum(case when subcorpus='didactic_2' then 1 else 0 end),
+           sum(case when subcorpus='spontaneous' then 1 else 0 end)
+        into :group_score_rows trimmed,
+             :group_score_unique trimmed,
+             :group_missing_ids trimmed,
+             :group_missing_labels trimmed,
+             :group_missing_scores trimmed,
+             :group_invalid_labels trimmed,
+             :group_didactic1_rows trimmed,
+             :group_didactic2_rows trimmed,
+             :group_spontaneous_rows trimmed
+    from additive_scores;
+quit;
+
+%macro validate_group_scores;
+    %if &group_score_rows ne 5859
+        or &group_score_unique ne &group_score_rows
+        or &group_missing_ids ne 0
+        or &group_missing_labels ne 0
+        or &group_missing_scores ne 0
+        or &group_invalid_labels ne 0
+        or &group_didactic1_rows ne 1953
+        or &group_didactic2_rows ne 1953
+        or &group_spontaneous_rows ne 1953 %then %do;
+        %put ERROR: Pooled outlier and group analyses require 5,859 uniquely identified complete scores, with 1,953 texts in each expected subcorpus.;
+        %abort cancel;
+    %end;
+    %put NOTE: Three-subcorpus score input validated: 5,859 complete scores and 1,953 texts per subcorpus.;
+%mend validate_group_scores;
+%validate_group_scores;
 
 %let multipl=1;
 
@@ -1953,7 +1997,7 @@ RUN;
 %do i=1 %to &howmany;
 
     %let VariableOfInterest=f&i;
-    %let dsn=scores_combined;
+    %let dsn=additive_scores;
 
     data temp;
         set &dsn;
@@ -1995,7 +2039,7 @@ quit;
 
 /* Isolate all outlier texts for possible removal */
 data outliers_to_del
-    (keep=filename &factorvars);
+    (keep=filename subcorpus &factorvars);
     set outliers_f1 - outliers_f&extractfactors;
 run;
 
@@ -2025,7 +2069,7 @@ quit;
 %do i=1 %to &howmany;
 
     data outliers_f&i
-        (keep=filename f&i);
+        (keep=filename subcorpus f&i);
         set outliers_f&i;
     run;
 
@@ -2112,49 +2156,6 @@ ODS EXCLUDE ALL;
    ========================================================================== */
 
 ODS EXCLUDE NONE;
-
-/* Confirm that the additive score table is complete and unambiguous before
-   running any between-subcorpus analysis. */
-proc sql noprint;
-    select count(*), count(distinct filename),
-           sum(missing(filename)), sum(missing(subcorpus)),
-           sum(missing(f1) or missing(f2) or missing(f3)
-               or missing(f4) or missing(f5)),
-           sum(case when missing(subcorpus)
-                         or subcorpus not in
-                            ('didactic_1', 'didactic_2', 'spontaneous')
-                    then 1 else 0 end),
-           sum(case when subcorpus='didactic_1' then 1 else 0 end),
-           sum(case when subcorpus='didactic_2' then 1 else 0 end),
-           sum(case when subcorpus='spontaneous' then 1 else 0 end)
-        into :group_score_rows trimmed,
-             :group_score_unique trimmed,
-             :group_missing_ids trimmed,
-             :group_missing_labels trimmed,
-             :group_missing_scores trimmed,
-             :group_invalid_labels trimmed,
-             :group_didactic1_rows trimmed,
-             :group_didactic2_rows trimmed,
-             :group_spontaneous_rows trimmed
-    from additive_scores;
-quit;
-
-%macro validate_group_scores;
-    %if &group_score_rows ne 5859
-        or &group_score_unique ne &group_score_rows
-        or &group_missing_ids ne 0
-        or &group_missing_labels ne 0
-        or &group_missing_scores ne 0
-        or &group_invalid_labels ne 0
-        or &group_didactic1_rows ne 1953
-        or &group_didactic2_rows ne 1953
-        or &group_spontaneous_rows ne 1953 %then %do;
-        %put ERROR: Group analysis requires 5,859 uniquely identified complete scores, with 1,953 texts in each expected subcorpus.;
-        %abort cancel;
-    %end;
-    %put NOTE: Group-analysis input validated: 5,859 complete scores and 1,953 texts per subcorpus.;
-%mend validate_group_scores;
-%validate_group_scores;
 
 proc sql;
     create table group_analysis_sample_counts as
