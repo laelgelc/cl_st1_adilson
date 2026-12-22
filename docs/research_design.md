@@ -24,7 +24,7 @@ The second phase, **Traditional Multi-Dimensional Analysis**, `cl_st1_ph2_adilso
 2. Additive Multi-Dimensional Analysis (Berber Sardinha et al., 2019), `docs/Berber_Sardinha_et_al_2019_Adding_Registers_to_a_Previous_Multi-Dimensional_Analysis.pdf`, projects **didactic_2** onto the identified dimensions without refitting them.
 3. One-way group comparisons analyse each of the five document factor scores by subcorpus, with descriptives, ordinary ANOVA, Levene and Welch tests, and Tukey-adjusted pairwise comparisons.
 4. Group boxplots and mosaics show score distributions and the proportions of documents below, exactly at, or above the base-referenced zero point.
-5. A Markdown example extractor ranks the subcorpora by mean score for each factor pole and selects non-zero-scoring dialogues for qualitative inspection. The adapted programme has only been checked with synthetic data; it has not yet been run on the research corpus or used to validate factor interpretations.
+5. A Markdown example extractor ranks the subcorpora by mean score for each factor pole and selects non-zero-scoring dialogues for qualitative inspection. It includes the corresponding original untagged text matched by subcorpus and filename alongside the tagged dialogue. The adapted programme has only been checked with synthetic data; it has not yet been run on the research corpus or used to validate factor interpretations.
 
 Phase 0, `cl_st1_ph0_adilson`, was a preliminary phase that involved testing text encoding conversion of samples from the data sources.
 

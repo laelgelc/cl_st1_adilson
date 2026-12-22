@@ -18,6 +18,7 @@ import pandas as pd
 
 DEFAULT_PROJECT = "cl_st1_ph2_adilson"
 DEFAULT_CORPUS_DIR = Path("corpus") / "03_dialogues_tagged_gpt"
+DEFAULT_ORIGINAL_CORPUS_DIR = Path("corpus") / "01_dialogues"
 DEFAULT_OUTPUT_DIR = Path("examples_md")
 DEFAULT_LOADTABLE_FILENAME = "loadtable_for_interpretation.csv"
 DEFAULT_TAGSET_FILE = Path("gelc_llm_taggers") / "tagset_es.md"
@@ -55,6 +56,11 @@ def parse_args() -> argparse.Namespace:
         "--corpus-dir",
         default=str(DEFAULT_CORPUS_DIR),
         help="Root containing the three tagged dialogue subcorpora. Default: corpus/03_dialogues_tagged_gpt.",
+    )
+    parser.add_argument(
+        "--original-corpus-dir",
+        default=str(DEFAULT_ORIGINAL_CORPUS_DIR),
+        help="Root containing the three untagged dialogue subcorpora. Default: corpus/01_dialogues.",
     )
     parser.add_argument(
         "--loadtable-file",
@@ -345,23 +351,34 @@ def write_md_example(
         *,
         subcorpus: str,
         filename: str,
-        filepath: str,
+        tagged_filepath: str,
+        original_filepath: str,
+        original_text: str | None,
         score: float,
         label: str,
         features: list[str],
-        raw_text: str,
+        tagged_text: str,
 ) -> None:
     """Write one Markdown example file."""
     features_str = ", ".join(features)
+    original_section = (
+        original_text.rstrip()
+        if original_text is not None
+        else "> Original untagged dialogue unavailable (missing, empty or unreadable source)."
+    )
 
     content = (
         f"**Subcorpus:** {subcorpus}  \n"
         f"**Filename:** {filename}  \n"
-        f"**Filepath:** {filepath}  \n"
+        f"**Tagged filepath:** {tagged_filepath}  \n"
+        f"**Original filepath:** {original_filepath}  \n"
         f"**Score ({label}):** {score:.2f}  \n"
         f"**Loading features ({label}), N={len(features)}:** {features_str}  \n\n"
         f"---\n\n"
-        f"{raw_text.rstrip()}\n"
+        f"## Original untagged text\n\n"
+        f"{original_section}\n\n"
+        f"## Tagged text\n\n"
+        f"{tagged_text.rstrip()}\n"
     )
 
     out_file.write_text(content, encoding="utf-8")
@@ -393,15 +410,24 @@ def main() -> None:
     sas_output_dir = resolve_sas_output_dir(project, args.sas_output_dir)
     scores_file = resolve_scores_file(sas_output_dir, args.scores_file)
     corpus_dir = Path(args.corpus_dir)
+    original_corpus_dir = Path(args.original_corpus_dir)
     loadtable_file = resolve_loadtable_file(sas_output_dir, args.loadtable_file)
     output_dir = Path(args.output_dir)
 
     ensure_new_output_directory(output_dir)
     if not corpus_dir.is_dir():
         raise FileNotFoundError(f"Tagged dialogue corpus directory not found: {corpus_dir}")
+    if not original_corpus_dir.is_dir():
+        raise FileNotFoundError(
+            f"Original dialogue corpus directory not found: {original_corpus_dir}"
+        )
     for subcorpus in DEFAULT_SUBCORPORA:
         if not (corpus_dir / subcorpus).is_dir():
             raise FileNotFoundError(f"Subcorpus directory not found: {corpus_dir / subcorpus}")
+        if not (original_corpus_dir / subcorpus).is_dir():
+            raise FileNotFoundError(
+                f"Original subcorpus directory not found: {original_corpus_dir / subcorpus}"
+            )
 
     scores_df, factor_columns = validate_scores(scores_file)
     feature_descriptions = load_tagset_features(Path(args.tagset_file))
@@ -412,6 +438,7 @@ def main() -> None:
 
     print(f"Scores: {scores_file}")
     print(f"Tagged dialogue corpus: {corpus_dir}")
+    print(f"Original dialogue corpus: {original_corpus_dir}")
     print(f"Loadtable: {loadtable_file}")
     print(f"Spanish tagset: {args.tagset_file}")
     print(f"Factors: {', '.join(factor_columns)}")
@@ -480,17 +507,49 @@ def main() -> None:
                         )
                         continue
 
+                    try:
+                        original_path = resolve_source_text_path(
+                            original_corpus_dir, subcorpus, filename
+                        )
+                    except (OSError, ValueError) as exc:
+                        raise ValueError(
+                            f"Unsafe original dialogue path for {subcorpus}/{filename}: {exc}"
+                        ) from exc
+
+                    original_text = None
+                    original_filepath = "unavailable"
+                    if original_path is None:
+                        warnings.add(
+                            f"Missing original dialogue file: {subcorpus}/{filename}"
+                        )
+                    else:
+                        original_filepath = relative_path(original_path)
+                        try:
+                            original_text = original_path.read_text(encoding="utf-8")
+                        except (OSError, UnicodeError) as exc:
+                            warnings.add(
+                                f"Unreadable original dialogue file "
+                                f"{subcorpus}/{filename}: {exc}"
+                            )
+                        if original_text is not None and not original_text.strip():
+                            warnings.add(
+                                f"Empty original dialogue file: {subcorpus}/{filename}"
+                            )
+                            original_text = None
+
                     name = f"{label}/{label}_{example_number:03d}.md"
                     planned.append(
                         {
                             "name": name,
                             "subcorpus": subcorpus,
                             "filename": filename,
-                            "filepath": relative_path(source_path),
+                            "tagged_filepath": relative_path(source_path),
+                            "original_filepath": original_filepath,
+                            "original_text": original_text,
                             "score": float(row[factor]),
                             "label": label,
                             "features": features.get(label, []),
-                            "text": text,
+                            "tagged_text": text,
                         }
                     )
                     selected += 1
@@ -518,11 +577,13 @@ def main() -> None:
             target,
             subcorpus=example["subcorpus"],
             filename=example["filename"],
-            filepath=example["filepath"],
+            tagged_filepath=example["tagged_filepath"],
+            original_filepath=example["original_filepath"],
+            original_text=example["original_text"],
             score=example["score"],
             label=example["label"],
             features=example["features"],
-            raw_text=example["text"],
+            tagged_text=example["tagged_text"],
         )
 
     print(f"Wrote {len(planned)} examples to {output_dir}")

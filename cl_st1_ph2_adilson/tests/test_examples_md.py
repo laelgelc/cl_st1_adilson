@@ -15,8 +15,10 @@ class ExamplesMdCliTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.root = Path(self.temp_dir.name)
         self.corpus_dir = self.root / "tagged"
+        self.original_corpus_dir = self.root / "original"
         for subcorpus in ("didactic_1", "didactic_2", "spontaneous"):
             (self.corpus_dir / subcorpus).mkdir(parents=True)
+            (self.original_corpus_dir / subcorpus).mkdir(parents=True)
         self.scores_file = self.root / "scores.csv"
         self.loadtable_file = self.root / "loadtable.csv"
         self.tagset_file = self.root / "tagset_es.md"
@@ -54,6 +56,11 @@ class ExamplesMdCliTests(unittest.TestCase):
         path.write_text(text or f"Diálogo sintético: {filename}\n", encoding="utf-8")
         return path
 
+    def write_original_dialogue(self, subcorpus, filename, text=None):
+        path = self.original_corpus_dir / subcorpus / filename
+        path.write_text(text or f"Diálogo original sintético: {filename}\n", encoding="utf-8")
+        return path
+
     def run_cli(self, *, extra_args=(), output_dir=None):
         output_dir = output_dir or self.output_dir
         command = [
@@ -65,6 +72,8 @@ class ExamplesMdCliTests(unittest.TestCase):
             str(self.loadtable_file),
             "--corpus-dir",
             str(self.corpus_dir),
+            "--original-corpus-dir",
+            str(self.original_corpus_dir),
             "--tagset-file",
             str(self.tagset_file),
             "--output-dir",
@@ -101,6 +110,9 @@ class ExamplesMdCliTests(unittest.TestCase):
         self.write_dialogue(
             "didactic_1", "D1_A.txt", "Texto en español: artículo definido.\n"
         )
+        self.write_original_dialogue(
+            "didactic_1", "D1_A.txt", "Diálogo original sin etiquetas.\n"
+        )
 
         result = self.run_cli()
 
@@ -111,6 +123,11 @@ class ExamplesMdCliTests(unittest.TestCase):
         self.assertEqual(len(negative), 3)
         self.assertIn("Filename:** D1_A.txt", positive[0].read_text(encoding="utf-8"))
         self.assertIn("Subcorpus:** didactic_1", positive[0].read_text(encoding="utf-8"))
+        self.assertIn("## Original untagged text", positive[0].read_text(encoding="utf-8"))
+        self.assertIn("Diálogo original sin etiquetas.", positive[0].read_text(encoding="utf-8"))
+        self.assertIn("## Tagged text", positive[0].read_text(encoding="utf-8"))
+        self.assertIn("Texto en español: artículo definido.", positive[0].read_text(encoding="utf-8"))
+        self.assertIn("original/didactic_1/D1_A.txt", positive[0].read_text(encoding="utf-8"))
         self.assertIn("artículos definidos", positive[0].read_text(encoding="utf-8"))
         self.assertIn("v008_1 (0.410; determinantes numerales cardinales)", positive[0].read_text(encoding="utf-8"))
         self.assertNotIn("v003", positive[0].read_text(encoding="utf-8"))
@@ -137,6 +154,72 @@ class ExamplesMdCliTests(unittest.TestCase):
         self.assertIn("Missing dialogue file: didactic_1/MISSING.txt", result.stdout)
         self.assertIn("Quota shortfall for f1_pos/didactic_1: selected 0 of 2", result.stdout)
         self.assertEqual(len(list((self.output_dir / "f1_pos").glob("*.md"))), 2)
+
+    def test_missing_original_is_reported_without_dropping_tagged_example(self):
+        rows = [
+            {"filename": "D1.txt", "subcorpus": "didactic_1", "f1": 8},
+            {"filename": "D2.txt", "subcorpus": "didactic_2", "f1": 4},
+            {"filename": "S.txt", "subcorpus": "spontaneous", "f1": -4},
+        ]
+        self.write_scores(rows)
+        for row in rows:
+            self.write_dialogue(row["subcorpus"], row["filename"])
+        self.write_original_dialogue("didactic_2", "D2.txt")
+        self.write_original_dialogue("spontaneous", "S.txt")
+
+        result = self.run_cli()
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Missing original dialogue file: didactic_1/D1.txt", result.stdout)
+        example = (self.output_dir / "f1_pos" / "f1_pos_001.md").read_text(encoding="utf-8")
+        self.assertIn("**Original filepath:** unavailable", example)
+        self.assertIn("Original untagged dialogue unavailable", example)
+        self.assertIn("## Tagged text", example)
+        self.assertIn("Diálogo sintético: D1.txt", example)
+
+    def test_empty_and_unreadable_originals_are_marked_unavailable(self):
+        rows = [
+            {"filename": "D1.txt", "subcorpus": "didactic_1", "f1": 8},
+            {"filename": "D2.txt", "subcorpus": "didactic_2", "f1": 4},
+            {"filename": "S.txt", "subcorpus": "spontaneous", "f1": -4},
+        ]
+        self.write_scores(rows)
+        for row in rows:
+            self.write_dialogue(row["subcorpus"], row["filename"])
+        self.write_original_dialogue("didactic_1", "D1.txt", "   \n")
+        unreadable_path = self.original_corpus_dir / "didactic_2" / "D2.txt"
+        unreadable_path.write_bytes(b"\xff")
+        self.write_original_dialogue("spontaneous", "S.txt")
+
+        result = self.run_cli()
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Empty original dialogue file: didactic_1/D1.txt", result.stdout)
+        self.assertIn("Unreadable original dialogue file didactic_2/D2.txt", result.stdout)
+        for example_name in ("f1_pos_001.md", "f1_pos_002.md"):
+            example = (self.output_dir / "f1_pos" / example_name).read_text(encoding="utf-8")
+            self.assertIn("Original untagged dialogue unavailable", example)
+            self.assertIn("## Tagged text", example)
+
+    def test_original_symlink_cannot_escape_its_subcorpus(self):
+        rows = [
+            {"filename": "linked.txt", "subcorpus": "didactic_1", "f1": 3},
+            {"filename": "d2.txt", "subcorpus": "didactic_2", "f1": 2},
+            {"filename": "s.txt", "subcorpus": "spontaneous", "f1": 1},
+        ]
+        self.write_scores(rows)
+        for row in rows:
+            self.write_dialogue(row["subcorpus"], row["filename"])
+        outside = self.root / "outside.txt"
+        outside.write_text("Not a source dialogue", encoding="utf-8")
+        (self.original_corpus_dir / "didactic_1" / "linked.txt").symlink_to(outside)
+
+        result = self.run_cli()
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unsafe original dialogue path", result.stderr)
+        self.assertIn("escapes its subcorpus", result.stderr)
+        self.assertFalse(self.output_dir.exists())
 
     def test_equal_group_means_use_stable_subcorpus_order(self):
         rows = [
