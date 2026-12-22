@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""
-Generate whole-corpus Markdown examples for each factor pole.
-"""
+"""Generate stratified Markdown examples for the Spanish dialogue factor poles."""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
-import json
 import math
 import re
 from pathlib import Path
@@ -20,14 +16,14 @@ import pandas as pd
 # DEFAULTS
 # =============================================================================
 
-DEFAULT_PROJECT = Path.cwd().name
-DEFAULT_CORPUS_DIR = Path("corpus") / "01_composicoes"
+DEFAULT_PROJECT = "cl_st1_ph2_adilson"
+DEFAULT_CORPUS_DIR = Path("corpus") / "03_dialogues_tagged_gpt"
 DEFAULT_OUTPUT_DIR = Path("examples_md")
 DEFAULT_LOADTABLE_FILENAME = "loadtable_for_interpretation.csv"
-DEFAULT_REVIEWED_FILE = Path("corpus/00_fontes/composicoes_de_admissao_universitaria_revisado.ndjson")
+DEFAULT_TAGSET_FILE = Path("gelc_llm_taggers") / "tagset_es.md"
+DEFAULT_SUBCORPORA = ("didactic_1", "didactic_2", "spontaneous")
 
 SUPPORTED_TEXT_SUFFIXES = (".txt", ".md", ".markdown")
-MARKDOWN_COMPOSITION_HEADING = "Redação"
 
 
 # =============================================================================
@@ -37,28 +33,28 @@ MARKDOWN_COMPOSITION_HEADING = "Redação"
 def parse_args() -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
-        description="Generate Markdown example files for Phase 3 TMDA factor poles."
+        description="Generate Spanish dialogue examples for Phase 2 TMDA factor poles."
     )
 
     parser.add_argument(
         "--project",
         default=DEFAULT_PROJECT,
-        help="Project name. Default: current directory name.",
+        help=f"Project name used to resolve default SAS files. Default: {DEFAULT_PROJECT}.",
     )
     parser.add_argument(
         "--sas-output-dir",
         default=None,
-        help="Directory containing SAS outputs. Default: sas/output_<project>.",
+        help="Directory containing SAS outputs. Defaults to the local additive Section 3 output folder.",
     )
     parser.add_argument(
         "--scores-file",
         default=None,
-        help="Scores CSV file. Default: <sas-output-dir>/<project>_scores_only.csv.",
+        help="Scores CSV file. Default: <sas-output-dir>/additive_scores_all_subcorpora.csv.",
     )
     parser.add_argument(
         "--corpus-dir",
         default=str(DEFAULT_CORPUS_DIR),
-        help="Directory containing working compositions. Default: corpus/01_composicoes.",
+        help="Root containing the three tagged dialogue subcorpora. Default: corpus/03_dialogues_tagged_gpt.",
     )
     parser.add_argument(
         "--loadtable-file",
@@ -74,15 +70,21 @@ def parse_args() -> argparse.Namespace:
         help="Directory where example Markdown files will be written. Default: examples_md.",
     )
     parser.add_argument(
-        "--examples-per-pole",
+        "--top-subcorpus-examples",
         type=int,
         default=20,
-        help="Maximum number of examples per pole (default: 20).",
+        help="Examples for the highest-ranked subcorpus for each factor pole (default: 20).",
     )
     parser.add_argument(
-        "--reviewed-file",
-        default=str(DEFAULT_REVIEWED_FILE),
-        help="Reviewed NDJSON inventory mapping document IDs to original paths.",
+        "--other-subcorpus-examples",
+        type=int,
+        default=10,
+        help="Examples for each other subcorpus for each factor pole (default: 10).",
+    )
+    parser.add_argument(
+        "--tagset-file",
+        default=str(DEFAULT_TAGSET_FILE),
+        help="Spanish tagset Markdown file used to label loading features.",
     )
     parser.add_argument(
         "--include-secondary-loadings",
@@ -96,18 +98,21 @@ def parse_args() -> argparse.Namespace:
 def resolve_sas_output_dir(project: str, sas_output_dir_arg: str | None) -> Path:
     """Resolve the SAS output directory."""
     if sas_output_dir_arg is None:
-        return Path("sas") / f"output_{project}"
+        return (
+            Path("sas")
+            / f"{project}_additive_step3"
+            / f"output_{project}_additive_step3"
+        )
     return Path(sas_output_dir_arg)
 
 
 def resolve_scores_file(
-        project: str,
         sas_output_dir: Path,
         scores_file_arg: str | None,
 ) -> Path:
     """Resolve the factor-scores file path."""
     if scores_file_arg is None:
-        return sas_output_dir / f"{project}_scores_only.csv"
+        return sas_output_dir / "additive_scores_all_subcorpora.csv"
     return Path(scores_file_arg)
 
 
@@ -131,14 +136,6 @@ def natural_sort_key(value: str) -> list[Any]:
         int(part) if part.isdigit() else part.lower()
         for part in re.split(r"(\d+)", value)
     ]
-
-
-def relpath(path: Path, base_dir: Path = Path.cwd()) -> str:
-    """Return a path relative to base_dir when possible."""
-    try:
-        return path.resolve().relative_to(base_dir.resolve()).as_posix()
-    except ValueError:
-        return path.as_posix()
 
 
 def detect_factor_columns(scores_df: pd.DataFrame) -> list[str]:
@@ -168,13 +165,12 @@ def table_label_to_factor_pole(table_value: str) -> str | None:
 
 def load_tagset_features(tagset_file: Path | None) -> dict[str, str]:
     """
-    Optionally parse tagset feature descriptions.
+    Parse Spanish tagset feature descriptions.
 
-    This is intentionally optional. If the tagset file is absent, the programme
-    still writes feature codes from the SAS loadtable.
+    Feature codes remain available in the output if a description is absent.
     """
-    if tagset_file is None or not tagset_file.exists():
-        return {}
+    if tagset_file is None or not tagset_file.is_file():
+        raise FileNotFoundError(f"Spanish tagset file not found: {tagset_file}")
 
     feature_lookup: dict[str, str] = {}
     pattern = re.compile(r"^\s*(\d+(?:\.\d+)?)\.\s+(.+?)\s*$")
@@ -187,7 +183,8 @@ def load_tagset_features(tagset_file: Path | None) -> dict[str, str]:
         raw_code = match.group(1)
         description = match.group(2).strip()
         if "." in raw_code:
-            code = f"v{raw_code.replace('.', '_')}"
+            major, minor = raw_code.split(".", maxsplit=1)
+            code = f"v{int(major):03d}_{minor}"
         else:
             code = f"v{int(raw_code):03d}"
 
@@ -240,7 +237,9 @@ def parse_loadtable(
             continue
 
         feature_code = str(row["_NAME_"]).strip()
-        loading = float(row["loading"])
+        loading = pd.to_numeric(row["loading"], errors="coerce")
+        if pd.isna(loading) or not math.isfinite(float(loading)):
+            raise ValueError(f"Invalid loading for feature {feature_code}: {row['loading']}")
         description = feature_descriptions.get(feature_code)
 
         if description:
@@ -253,53 +252,100 @@ def parse_loadtable(
     return features_lookup
 
 
-def extract_markdown_section(markdown_text: str, heading: str) -> str:
-    """
-    Extract contents under a level-2 Markdown heading until the next level-2 heading.
-
-    For generated compositions, this extracts the actual essay under:
-
-        ## Redação
-    """
-    heading_pattern = re.compile(
-        rf"^##[ \t]+{re.escape(heading)}[ \t]*#*[ \t]*$",
-        flags=re.MULTILINE,
-    )
-
-    match = heading_pattern.search(markdown_text)
-    if not match:
-        return markdown_text.strip()
-
-    section_start = match.end()
-
-    next_heading_pattern = re.compile(
-        r"^##[ \t]+.+$",
-        flags=re.MULTILINE,
-    )
-    next_match = next_heading_pattern.search(markdown_text, section_start)
-
-    if next_match:
-        return markdown_text[section_start:next_match.start()].strip()
-
-    return markdown_text[section_start:].strip()
+def validate_filename(filename: Any) -> str:
+    """Validate a score-export filename as a single supported path component."""
+    if not isinstance(filename, str) or not filename.strip():
+        raise ValueError(f"Invalid dialogue filename: {filename!r}")
+    filename = filename.strip()
+    path = Path(filename)
+    if (
+            path.is_absolute()
+            or path.name != filename
+            or "/" in filename
+            or "\\" in filename
+            or path.suffix.lower() not in SUPPORTED_TEXT_SUFFIXES
+    ):
+        raise ValueError(f"Unsafe or unsupported dialogue filename: {filename!r}")
+    return filename
 
 
-def read_source_text(path: Path) -> str:
-    """Read a source composition, extracting only ## Redação from Markdown files."""
-    raw_text = path.read_text(encoding="utf-8", errors="ignore")
+def validate_scores(scores_file: Path) -> tuple[pd.DataFrame, list[str]]:
+    """Load and validate the three-subcorpus additive score export."""
+    if not scores_file.is_file():
+        raise FileNotFoundError(f"Scores CSV file not found: {scores_file}")
 
-    if path.suffix.lower() in {".md", ".markdown"}:
-        return extract_markdown_section(raw_text, MARKDOWN_COMPOSITION_HEADING)
+    scores_df = pd.read_csv(scores_file, dtype={"filename": str, "subcorpus": str})
+    required_columns = {"filename", "subcorpus"}
+    missing_columns = required_columns - set(scores_df.columns)
+    if missing_columns:
+        raise ValueError(
+            f"{scores_file} is missing required columns: "
+            f"{', '.join(sorted(missing_columns))}"
+        )
 
-    return raw_text.strip()
+    factor_columns = detect_factor_columns(scores_df)
+    if scores_df.empty:
+        raise ValueError(f"Scores CSV file is empty: {scores_file}")
+
+    scores_df["filename"] = scores_df["filename"].map(validate_filename)
+    if scores_df["filename"].duplicated().any():
+        duplicate = scores_df.loc[scores_df["filename"].duplicated(), "filename"].iloc[0]
+        raise ValueError(f"Duplicate filename in scores CSV file: {duplicate}")
+
+    if scores_df["subcorpus"].isna().any():
+        raise ValueError("Scores CSV contains a missing subcorpus label")
+    scores_df["subcorpus"] = scores_df["subcorpus"].str.strip()
+    observed_subcorpora = set(scores_df["subcorpus"])
+    if observed_subcorpora != set(DEFAULT_SUBCORPORA):
+        raise ValueError(
+            "Scores CSV must contain exactly these subcorpora: "
+            f"{', '.join(DEFAULT_SUBCORPORA)}; found: "
+            f"{', '.join(sorted(observed_subcorpora))}"
+        )
+
+    for factor in factor_columns:
+        numeric = pd.to_numeric(scores_df[factor], errors="coerce")
+        valid = numeric.map(lambda value: pd.notna(value) and math.isfinite(value))
+        if not valid.all():
+            row = int(valid[~valid].index[0]) + 2
+            raise ValueError(f"Invalid or missing {factor} score in CSV row {row}")
+        scores_df[factor] = numeric.astype(float)
+
+    return scores_df, factor_columns
+
+
+def resolve_source_text_path(corpus_dir: Path, subcorpus: str, filename: str) -> Path | None:
+    """Resolve a dialogue under its subcorpus without following paths outside it."""
+    if subcorpus not in DEFAULT_SUBCORPORA:
+        raise ValueError(f"Unknown subcorpus: {subcorpus}")
+
+    corpus_root = corpus_dir.resolve(strict=True)
+    subcorpus_dir = (corpus_root / subcorpus).resolve(strict=True)
+    try:
+        subcorpus_dir.relative_to(corpus_root)
+    except ValueError as exc:
+        raise ValueError(f"Subcorpus directory escapes corpus root: {subcorpus}") from exc
+
+    candidate = subcorpus_dir / validate_filename(filename)
+    try:
+        resolved = candidate.resolve(strict=True)
+    except (FileNotFoundError, OSError):
+        return None
+
+    try:
+        resolved.relative_to(subcorpus_dir)
+    except ValueError as exc:
+        raise ValueError(f"Dialogue path escapes its subcorpus: {filename}") from exc
+
+    return resolved if resolved.is_file() else None
 
 
 def write_md_example(
         out_file: Path,
         *,
+        subcorpus: str,
         filename: str,
         filepath: str,
-        document_id: str,
         score: float,
         label: str,
         features: list[str],
@@ -309,7 +355,7 @@ def write_md_example(
     features_str = ", ".join(features)
 
     content = (
-        f"**Document ID:** {document_id}  \n"
+        f"**Subcorpus:** {subcorpus}  \n"
         f"**Filename:** {filename}  \n"
         f"**Filepath:** {filepath}  \n"
         f"**Score ({label}):** {score:.2f}  \n"
@@ -321,133 +367,165 @@ def write_md_example(
     out_file.write_text(content, encoding="utf-8")
 
 
-def load_reviewed(file: Path) -> dict[str, list[dict]]:
-    """Index only kept records; duplicate IDs remain ambiguous."""
-    records: dict[str, list[dict]] = {}
-    with file.open(encoding="utf-8") as stream:
-        for line in stream:
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            if row.get("decision") == "keep" and row.get("document_id"):
-                records.setdefault(row["document_id"], []).append(row)
-    return records
+def relative_path(path: Path) -> str:
+    """Return a project-relative source path when possible."""
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
 
 
-def file_hash(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def ensure_new_output_directory(output_dir: Path) -> None:
+    """Refuse existing directories, files and symbolic links as output targets."""
+    if output_dir.is_symlink() or output_dir.exists():
+        raise FileExistsError(
+            f"Output path already exists; choose a new path to avoid overwriting: {output_dir}"
+        )
 
 
 def main() -> None:
-    """Generate Markdown example extracts for all factors and poles."""
+    """Generate Markdown examples ranked within each factor pole and subcorpus."""
     args = parse_args()
-    if args.examples_per_pole < 0:
-        raise ValueError("--examples-per-pole must be nonnegative")
+    if args.top_subcorpus_examples < 0 or args.other_subcorpus_examples < 0:
+        raise ValueError("Example quotas must be nonnegative")
+
     project = args.project
     sas_output_dir = resolve_sas_output_dir(project, args.sas_output_dir)
-    scores_file = resolve_scores_file(project, sas_output_dir, args.scores_file)
+    scores_file = resolve_scores_file(sas_output_dir, args.scores_file)
     corpus_dir = Path(args.corpus_dir)
     loadtable_file = resolve_loadtable_file(sas_output_dir, args.loadtable_file)
     output_dir = Path(args.output_dir)
-    reviewed = load_reviewed(Path(args.reviewed_file))
+
+    ensure_new_output_directory(output_dir)
     if not corpus_dir.is_dir():
-        raise FileNotFoundError(f"Corpus directory not found: {corpus_dir}")
-    scores_df = pd.read_csv(scores_file, dtype={"filename": str})
-    missing_columns = {"filename"} - set(scores_df.columns)
-    if missing_columns:
-        raise ValueError(f"{scores_file} is missing required columns: {', '.join(sorted(missing_columns))}")
-    factor_columns = detect_factor_columns(scores_df)
+        raise FileNotFoundError(f"Tagged dialogue corpus directory not found: {corpus_dir}")
+    for subcorpus in DEFAULT_SUBCORPORA:
+        if not (corpus_dir / subcorpus).is_dir():
+            raise FileNotFoundError(f"Subcorpus directory not found: {corpus_dir / subcorpus}")
+
+    scores_df, factor_columns = validate_scores(scores_file)
+    feature_descriptions = load_tagset_features(Path(args.tagset_file))
     features = parse_loadtable(
         loadtable_file, include_secondary=args.include_secondary_loadings,
-        feature_descriptions=load_tagset_features(Path("gelc_llm_taggers") / "tagset_ptbr.md"),
+        feature_descriptions=feature_descriptions,
     )
 
-    # A manifest establishes ownership, and hashes protect subsequently edited files.
-    manifest_path = output_dir / ".examples_md_manifest.json"
-    if manifest_path.is_symlink():
-        raise RuntimeError(f"Refusing symlink manifest: {manifest_path}")
-    previous = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    if not isinstance(previous, dict):
-        raise ValueError("Invalid examples manifest")
-    for name, digest in previous.items():
-        path = Path(name)
-        if (path.is_absolute() or len(path.parts) != 2 or
-                not re.fullmatch(r"f[0-9]+_(pos|neg)", path.parts[0]) or
-                not re.fullmatch(rf"{path.parts[0]}_[0-9]+\.md", path.name) or
-                not isinstance(digest, str)):
-            raise ValueError(f"Invalid examples manifest entry: {name}")
-        target = output_dir / path
-        if target.parent.is_symlink():
-            raise RuntimeError(f"Refusing symlink output directory: {target.parent}")
-        if target.is_symlink() or (target.exists() and (not target.is_file() or file_hash(target) != digest)):
-            raise RuntimeError(f"Generated file was modified; refusing to overwrite or delete: {target}")
+    print(f"Scores: {scores_file}")
+    print(f"Tagged dialogue corpus: {corpus_dir}")
+    print(f"Loadtable: {loadtable_file}")
+    print(f"Spanish tagset: {args.tagset_file}")
+    print(f"Factors: {', '.join(factor_columns)}")
 
-    planned = []
-    issues: set[str] = set()
+    planned: list[dict[str, Any]] = []
+    warnings: set[str] = set()
+    group_means = scores_df.groupby("subcorpus")[factor_columns].mean()
+
     for factor in factor_columns:
-        numeric = pd.to_numeric(scores_df[factor], errors="coerce")
-        valid = numeric.map(lambda value: pd.notna(value) and math.isfinite(value))
-        for idx in scores_df.index[~valid]:
-            issues.add(f"Invalid score {factor} for {scores_df.at[idx, 'filename']}: {scores_df.at[idx, factor]}")
-        eligible = scores_df.loc[valid & (numeric != 0)].copy()
-        eligible[factor] = numeric[valid & (numeric != 0)]
         for pole, ascending in (("pos", False), ("neg", True)):
             label = f"{factor}_{pole}"
-            count = 0
-            for _, row in eligible.sort_values(factor, ascending=ascending, kind="stable").iterrows():
-                if count >= args.examples_per_pole:
-                    break
-                filename = row["filename"]
-                if not isinstance(filename, str) or Path(filename).name != filename or not filename.endswith(".txt"):
-                    issues.add(f"Invalid working filename: {filename}")
-                    continue
-                document_id = Path(filename).stem
-                matches = reviewed.get(document_id, [])
-                if len(matches) != 1:
-                    issues.add(f"{'Missing' if not matches else 'Ambiguous'} mapping for {document_id}")
-                    continue
-                record = matches[0]
-                original_name, original_path = record.get("filename"), record.get("filepath")
-                if not isinstance(original_name, str) or not original_name.strip() or not isinstance(original_path, str) or not original_path.strip() or Path(original_path).is_absolute() or ".." in Path(original_path).parts:
-                    issues.add(f"Invalid mapping for {document_id}")
-                    continue
-                source = corpus_dir / filename
-                try:
-                    text = read_source_text(source)
-                except OSError as exc:
-                    issues.add(f"Missing or unreadable working file {source}: {exc}")
-                    continue
-                if not text.strip():
-                    issues.add(f"Empty working file: {source}")
-                    continue
-                count += 1
-                name = f"{label}/{label}_{count:03d}.md"
-                planned.append((name, row, record, document_id, text, label, factor))
-            print(f"{label}: {count} examples")
+            ranked_subcorpora = sorted(
+                DEFAULT_SUBCORPORA,
+                key=lambda group: (
+                    float(group_means.at[group, factor]) * (-1 if not ascending else 1),
+                    group,
+                ),
+            )
+            print(f"{label} subcorpus ranking: {', '.join(ranked_subcorpora)}")
 
-    # Refuse to overwrite anything not explicitly owned by the previous run.
-    for name, *_ in planned:
-        target = output_dir / name
-        if target.parent.is_symlink():
-            raise RuntimeError(f"Refusing symlink output directory: {target.parent}")
-        if target.is_symlink() or (target.exists() and name not in previous):
-            raise FileExistsError(f"Refusing to overwrite user file: {target}")
-    for name in previous:
-        target = output_dir / name
-        if target.exists():
-            target.unlink()
-    output_dir.mkdir(parents=True, exist_ok=True)
-    generated = {}
-    for name, row, record, document_id, text, label, factor in planned:
-        target = output_dir / name
+            example_number = 1
+            for rank, subcorpus in enumerate(ranked_subcorpora):
+                quota = (
+                    args.top_subcorpus_examples
+                    if rank == 0
+                    else args.other_subcorpus_examples
+                )
+                group_rows = scores_df.loc[
+                    (scores_df["subcorpus"] == subcorpus)
+                    & (scores_df[factor] != 0)
+                ].sort_values(
+                    by=[factor, "filename"],
+                    ascending=[ascending, True],
+                    kind="stable",
+                )
+                selected = 0
+
+                for _, row in group_rows.iterrows():
+                    if selected >= quota:
+                        break
+                    filename = row["filename"]
+                    try:
+                        source_path = resolve_source_text_path(
+                            corpus_dir, subcorpus, filename
+                        )
+                    except (OSError, ValueError) as exc:
+                        raise ValueError(
+                            f"Unsafe source path for {subcorpus}/{filename}: {exc}"
+                        ) from exc
+
+                    if source_path is None:
+                        warnings.add(
+                            f"Missing dialogue file: {subcorpus}/{filename}"
+                        )
+                        continue
+                    try:
+                        text = source_path.read_text(encoding="utf-8")
+                    except (OSError, UnicodeError) as exc:
+                        warnings.add(
+                            f"Unreadable dialogue file {subcorpus}/{filename}: {exc}"
+                        )
+                        continue
+                    if not text.strip():
+                        warnings.add(
+                            f"Empty dialogue file: {subcorpus}/{filename}"
+                        )
+                        continue
+
+                    name = f"{label}/{label}_{example_number:03d}.md"
+                    planned.append(
+                        {
+                            "name": name,
+                            "subcorpus": subcorpus,
+                            "filename": filename,
+                            "filepath": relative_path(source_path),
+                            "score": float(row[factor]),
+                            "label": label,
+                            "features": features.get(label, []),
+                            "text": text,
+                        }
+                    )
+                    selected += 1
+                    example_number += 1
+
+                print(f"  {subcorpus}: {selected}/{quota} examples")
+                if selected < quota:
+                    warnings.add(
+                        f"Quota shortfall for {label}/{subcorpus}: "
+                        f"selected {selected} of {quota}"
+                    )
+
+    for warning in sorted(warnings):
+        print(f"Warning: {warning}")
+
+    if not planned:
+        raise RuntimeError("No examples were selected; output directory was not created")
+
+    ensure_new_output_directory(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=False)
+    for example in planned:
+        target = output_dir / example["name"]
         target.parent.mkdir(parents=True, exist_ok=True)
-        write_md_example(target, filename=record["filename"],
-                         filepath=record["filepath"], document_id=document_id,
-                         score=float(row[factor]), label=label, features=features.get(label, []), raw_text=text)
-        generated[name] = file_hash(target)
-    manifest_path.write_text(json.dumps(generated, indent=2) + "\n", encoding="utf-8")
-    for issue in sorted(issues):
-        print(f"Warning: {issue}")
+        write_md_example(
+            target,
+            subcorpus=example["subcorpus"],
+            filename=example["filename"],
+            filepath=example["filepath"],
+            score=example["score"],
+            label=example["label"],
+            features=example["features"],
+            raw_text=example["text"],
+        )
+
+    print(f"Wrote {len(planned)} examples to {output_dir}")
 
 
 if __name__ == "__main__":

@@ -226,9 +226,24 @@ The script creates five PNG boxplots, `group_boxplot_f1.png`–`group_boxplot_f5
 
 Zero is the base-referenced score point, not an absolute linguistic threshold or a neutral/absence category. The mosaic describes the distribution of document scores around that point; it does not identify linguistic features or establish why a group differs. Review the plot labels and exported counts after the SAS run before interpretation.
 
-## 6. Generate Markdown example extracts (not ready for this study)
+## 6. Generate Markdown dialogue examples (adapted; research run pending)
 
-Do not run `examples_md.py` for this study yet. Its defaults and content assumptions are from a different project: it looks for `corpus/01_composicoes`, expects composition headings such as `Redação`, and its current pipeline instructions refer to `cl_st2_ph1_ednalvo` files. The Spanish dialogue corpus, score-file mapping and reviewed-text manifest have not been integrated or verified. Adapt and test those inputs before documenting a usable command; no examples run is validated by the SAS milestone above.
+`examples_md.py` is adapted to the three Spanish subcorpora and the additive outputs. From the Phase 2 directory, it reads `additive_scores_all_subcorpora.csv`, `loadtable_for_interpretation.csv`, the Spanish tagset and the tagged dialogue files under `corpus/03_dialogues_tagged_gpt/<subcorpus>/`. The default SAS output path is `sas/cl_st1_ph2_adilson_additive_step3/output_cl_st1_ph2_adilson_additive_step3/`; inputs can be overridden with command-line options.
+
+For each factor and pole, the script ranks the three subcorpora by their mean score: descending for the positive pole and ascending for the negative pole. It then selects non-zero-scoring documents in the corresponding score order, with a default quota of 20 for the highest-ranked group and 10 for each other group. These are relative rankings; a negative score may be selected for the positive-pole ordering, and vice versa. Tied group means are resolved by subcorpus name; tied document scores are resolved by filename. Primary feature loadings are used by default; `--include-secondary-loadings` includes secondary loadings as well. Loading descriptions come from `gelc_llm_taggers/tagset_es.md`.
+
+Run from the Phase 2 directory, after confirming that the score export, loadtable and tagged dialogue files are the intended matching versions:
+
+```shell
+python examples_md.py \
+  --scores-file sas/cl_st1_ph2_adilson_additive_step3/output_cl_st1_ph2_adilson_additive_step3/additive_scores_all_subcorpora.csv \
+  --loadtable-file sas/cl_st1_ph2_adilson_additive_step3/output_cl_st1_ph2_adilson_additive_step3/loadtable_for_interpretation.csv \
+  --corpus-dir corpus/03_dialogues_tagged_gpt \
+  --tagset-file gelc_llm_taggers/tagset_es.md \
+  --output-dir examples_md_section6
+```
+
+The programme validates the factor scores, unique filenames, the three expected subcorpora and safe source paths. Missing, unreadable or empty dialogues are skipped with warnings, and any quota shortfall is reported. The destination must not already exist: the programme refuses an existing file, directory or symbolic link and never replaces or deletes existing output. It writes one Markdown file per selected example under `fN_pos/` and `fN_neg/`, with the subcorpus, filename, source path, score, Spanish-labelled loading features and dialogue text. At the default quotas, at most 400 excerpts are written. These files contain research dialogue text (including annotations from the tagged corpus); confirm permissions and use an access-controlled destination before running. There is no dry-run mode. Local tests use synthetic data only; the programme has not yet been run against the study corpus, and example selection does not validate the factor interpretation.
 
 ## 7. Generate Markdown ANOVA table
 
