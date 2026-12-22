@@ -26,6 +26,8 @@ The second phase, **Traditional Multi-Dimensional Analysis**, `cl_st1_ph2_adilso
 4. Group boxplots and mosaics show score distributions and the proportions of documents below, exactly at, or above the base-referenced zero point.
 5. A Markdown example extractor ranks the subcorpora by mean score for each factor pole and selects non-zero-scoring dialogues for qualitative inspection. It includes the corresponding original untagged text matched by subcorpus and filename alongside the tagged dialogue. The adapted programme has only been checked with synthetic data; it has not yet been run on the research corpus or used to validate factor interpretations.
 
+The Phase 2 pipeline's Section 7 helper formats the ordinary Type III one-way ANOVA results by factor (F, p and R²) from the SAS exports. It checks all five factor export pairs and refuses to overwrite a report; local checks use synthetic CSVs, and the helper has not been run on the research exports.
+
 Phase 0, `cl_st1_ph0_adilson`, was a preliminary phase that involved testing text encoding conversion of samples from the data sources.
 
 ## Phase 1: Target Corpus Compilation

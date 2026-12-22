@@ -248,12 +248,12 @@ The programme validates the factor scores, unique filenames, the three expected 
 
 ## 7. Generate Markdown ANOVA table
 
-After downloading and extracting the SAS ANOVA outputs, run from the phase directory. The explicit `--sas-output-dir` points the helper at the local extracted output folder; it reads `anova_subcorpus_fN.csv` and `r2_subcorpus_fN.csv`.
+Run from the Phase 2 directory after downloading and extracting the SAS outputs from the same run. By default, the helper reads the five `anova_subcorpus_fN.csv` and `r2_subcorpus_fN.csv` pairs in the extracted additive output folder. Use `--sas-output-dir` only when the files are stored elsewhere; the legacy `--project <name>` option still selects `sas/output_<name>` when supplied.
 
 ```shell script
-python anova_table_md.py \
-  --sas-output-dir sas/cl_st1_ph2_adilson_additive_step3/output_cl_st1_ph2_adilson_additive_step3 \
-  --output-dir anova_table_md
+python anova_table_md.py
 ```
 
-The command writes or replaces `anova_table_md/anova_by_subcorpus.md`; review and preserve any existing report before running.
+The helper requires one matching Type III (`HypothesisType=3`) `subcorpus` row for each dependent factor `f1`–`f5`, and one finite R² value per factor. It stops on missing or duplicate rows/files, a factor mismatch, or invalid statistics, and validates all ten exports before writing. The report retains the F, p and R² percentage columns; it summarises the ordinary one-way Type III ANOVA only, not Welch tests or Tukey-adjusted pairwise comparisons. SAS p-value inequalities such as `<.0001` are preserved. The helper cannot establish that the exports came from the same SAS run or validate model assumptions or interpretation.
+
+The command creates `anova_table_md/anova_by_subcorpus.md` only after successful validation and refuses to replace an existing report at that path. Choose a new `--output-dir` or preserve the previous report before rerunning. Local synthetic tests cover parsing and safeguards; the helper has not been run on the research exports.
